@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMAX — Parfums pour Hommes | Dominez</title>
+  <meta name="description" content="VMAX — Maison de parfumerie masculine de luxe. Fragrances intenses, boisées, orientales. Dominez avec style." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- VMAX ADD: Scroll Progress Bar -->
+  <div id="vmaxScrollBar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),var(--red));z-index:99999;transition:width .1s"></div>
+
+  <!-- VMAX ADD: Sticky Cart Bar Mobile -->
+  <div id="vmaxStickyCart" style="display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--gold);padding:14px 20px;z-index:9998;justify-content:space-between;align-items:center">
+    <div style="font-family:var(--font-display);letter-spacing:2px;color:var(--gold);font-size:14px"><span id="stickyCartCount">0</span> ARTICLE(S) · <span id="stickyCartTotal">0</span> MAD</div>
+    <button onclick="document.getElementById('cartDrawer')?.classList.add('open')" style="background:var(--red);color:#fff;border:none;padding:12px 22px;font-family:var(--font-display);letter-spacing:3px;font-size:13px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer">VOIR PANIER</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- LOADER -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="loader" class="loader" aria-hidden="true" style="display:none">
+    <div class="loader-inner">
+      <div class="loader-logo">VMAX</div>
+      <div class="loader-sub">POUR HOMMES</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- CURSEUR CUSTOM -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- NAVBAR -->
+  <!-- ═══════════════════════════════════════ -->
+  <!-- VMAX ADD: Navbar Lacoste-style -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+
+      <!-- GAUCHE : Logo texte avec effet shine -->
+      <a href="#" class="nav-logo" aria-label="VMAX — Accueil">
+        <span class="nav-logo-text">VMAX</span>
+        <span class="nav-logo-sub">POUR HOMMES</span>
+      </a>
+      <style>
+        .nav-logo {
+          text-decoration: none;
+          display: inline-flex;
+          flex-direction: column;
+          align-items: flex-start;
+          flex-shrink: 0;
+          position: relative;
+        }
+        .nav-logo-text {
+          font-family: 'Bebas Neue', sans-serif;
+          font-size: 28px;
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: 0.15em;
+          background: linear-gradient(90deg, #fff 0%, #fff 40%, #CC0000 50%, #fff 60%, #fff 100%);
+          background-size: 200% 100%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: logoShine 4s ease-in-out infinite;
+          filter: drop-shadow(0 0 8px rgba(204,0,0,0.3));
+          transition: filter 0.3s;
+        }
+        .nav-logo:hover .nav-logo-text {
+          filter: drop-shadow(0 0 16px rgba(204,0,0,0.6));
+        }
+        @keyframes logoShine {
+          0%, 100% { background-position: 200% 0; }
+          50% { background-position: -200% 0; }
+        }
+        .nav-logo-sub {
+          font-family: 'Rajdhani', sans-serif;
+          font-size: 9px;
+          letter-spacing: 0.4em;
+          color: #CC0000;
+          text-transform: uppercase;
+          margin-top: 2px;
+        }
+        @media (max-width: 768px) {
+          .nav-logo-text { font-size: 22px; }
+        }
+      </style>
+
+
+
+      <!-- CENTRE : Barre de recherche -->
+      <div class="nav-search-wrap" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          id="navSearchInput"
+          class="nav-search-input"
+          type="search"
+          placeholder="Rechercher un parfum VMAX..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          name="vmax-search-q-noautofill"
+          data-form-type="other"
+          aria-label="Rechercher un parfum"
+          aria-autocomplete="list"
+          aria-controls="searchSuggestions"
+          aria-expanded="false"
+        />
+        <button id="searchClear" class="search-clear" hidden aria-label="Effacer">✕</button>
+        <div id="searchSuggestions" class="search-suggestions" role="listbox" hidden></div>
+      </div>
+
+      <!-- DROITE : Icônes uniquement -->
+      <div class="nav-icons" role="toolbar" aria-label="Actions">
+
+        <!-- Trouver un magasin -->
+        <button class="nav-icon-btn" id="btnStore"
+                data-tooltip="Trouver un magasin" aria-label="Trouver un magasin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </button>
+
+        <!-- Mes Favoris -->
+        <button class="nav-icon-btn" id="btnWishlistNav"
+                data-tooltip="Mes favoris" aria-label="Mes favoris (0 article)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06
+                     a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78
+                     1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="nav-badge" id="wishlistCount" aria-hidden="true">0</span>
+        </button>
+
+        <!-- Mon Compte -->
+        <button class="nav-icon-btn" id="navAccount"
+                data-tooltip="Mon compte" aria-label="Se connecter / Mon compte">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+
+        <!-- Nous Contacter -->
+        <button class="nav-icon-btn" id="btnContact"
+                data-tooltip="Nous contacter" aria-label="Nous contacter"
+                onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14
+                     a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+
+        <!-- Séparateur -->
+        <div class="nav-sep" aria-hidden="true"></div>
+
+        <!-- Mon Panier -->
+        <button class="nav-icon-btn" id="navCart"
+                data-tooltip="Mon panier" aria-label="Mon panier (0 article)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="nav-badge" id="cartCount" aria-hidden="true">0</span>
+        </button>
+
+      </div>
+
+      <!-- MOBILE : Hamburger -->
+      <button class="hamburger" id="hamburger"
+              aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- VMAX: Boutiques section remplace l'ancien storeModal -->
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MOBILE MENU -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="#hero" class="mobile-link" onclick="closeMobile()">ACCUEIL</a>
+      <a href="#collection" class="mobile-link" onclick="closeMobile()">COLLECTION</a>
+      <a href="#bestseller" class="mobile-link" onclick="closeMobile()">BESTSELLER</a>
+      <a href="#pyramide" class="mobile-link" onclick="closeMobile()">PYRAMIDE</a>
+      <a href="#coffrets" class="mobile-link" onclick="closeMobile()">COFFRETS</a>
+      <a href="#contact" class="mobile-link" onclick="closeMobile()">CONTACT</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- AUTH MODAL -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="authOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-modal">
+      <button class="modal-close" id="authClose" aria-label="Fermer">✕</button>
+
+      <!-- VMAX ADD: Auth error message area -->
+      <div id="authError" class="auth-error" hidden></div>
+
+      <!-- STATE 1: Login -->
+      <div id="authLogin" class="auth-state">
+        <h2 id="authTitle" class="auth-heading">VOTRE ESPACE VMAX</h2>
+        <button class="google-btn" onclick="simulateGoogle()">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Se connecter avec Google
+        </button>
+        <div class="auth-divider"><span>ou</span></div>
+        <div class="auth-field">
+          <label for="loginEmail">E-mail *</label>
+          <input type="email" id="loginEmail" required placeholder="votre@email.com" />
+        </div>
+        <div class="auth-field">
+          <label for="loginPass">Mot de passe *</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPass" required placeholder="••••••••" />
+            <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)" aria-label="Afficher le mot de passe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <a href="#" class="auth-forgot" onclick="event.preventDefault(); showAuthState(5)">Mot de passe oublié ?</a>
+        <button class="auth-btn primary" onclick="handleLogin()">M'IDENTIFIER</button>
+        <div class="auth-divider-line"></div>
+        <p class="auth-switch-text">Nouveau client ?</p>
+        <button class="auth-btn secondary" onclick="showAuthState(2)">CRÉER MON COMPTE</button>
+      </div>
+
+      <!-- STATE 2: Register -->
+      <div id="authRegister" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">← Retour</button>
+        <h2 class="auth-heading">CRÉER MON COMPTE</h2>
+        <button class="google-btn" onclick="simulateGoogle()">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          S'inscrire avec Google
+        </button>
+        <div class="auth-divider"><span>ou</span></div>
+        <div class="auth-row">
+          <div class="auth-field"><label for="regFirst">Prénom *</label><input type="text" id="regFirst" required placeholder="Votre prénom" /></div>
+          <div class="auth-field"><label for="regLast">Nom *</label><input type="text" id="regLast" required placeholder="Votre nom" /></div>
+        </div>
+        <div class="auth-field"><label for="regEmail">E-mail *</label><input type="email" id="regEmail" required placeholder="votre@email.com" /></div>
+        <div class="auth-field">
+          <label for="regPass">Mot de passe * <small>(6 caractères min.)</small></label>
+          <div class="pass-wrap">
+            <input type="password" id="regPass" required oninput="checkPassStrength(this.value)" placeholder="••••••••" />
+            <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)" aria-label="Afficher"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="pass-strength" id="passStrength"><div class="pass-bar"></div><span class="pass-label"></span></div>
+        </div>
+        <div class="auth-field">
+          <label for="regPassConfirm">Confirmer MDP *</label>
+          <input type="password" id="regPassConfirm" required placeholder="••••••••" />
+        </div>
+        <label class="auth-check"><input type="checkbox" id="regCGV" /> J'accepte les CGV</label>
+        <button class="auth-btn primary" onclick="handleRegister()">CRÉER MON COMPTE</button>
+      </div>
+
+      <!-- STATE 3: OTP -->
+      <div id="authOTP" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">← Retour</button>
+        <h2 class="auth-heading">VÉRIFICATION EMAIL</h2>
+        <p class="otp-info">Un code à 6 chiffres a été envoyé à :<br><strong id="otpEmail">uti***@gmail.com</strong></p>
+
+        <!-- VMAX ADD: Persistent dev code banner — visible until SMTP is configured -->
+        <div id="devCodeBanner" class="dev-code-banner" hidden>
+          <span class="dev-code-label">CODE (mode dev) :</span>
+          <span class="dev-code-value" id="devCodeValue">------</span>
+        </div>
+
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 1" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 2" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 3" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 4" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 5" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 6" />
+        </div>
+        <p class="otp-resend">Renvoyer le code (dans <span id="otpCountdown">45</span>s)</p>
+        <button class="auth-btn primary" id="btnResend" disabled onclick="resendOTP()" style="display:none">RENVOYER LE CODE</button>
+        <button class="auth-btn primary" onclick="verifyOTP()">VÉRIFIER</button>
+        <p class="auth-hint">Vérifiez vos spams si vous ne trouvez pas le code.</p>
+      </div>
+
+      <!-- STATE 4: Success -->
+      <div id="authSuccess" class="auth-state" hidden>
+        <div class="auth-success-icon"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="26" cy="26" r="24" stroke="#2ecc71" stroke-width="2.5"/><path d="M15 26l8 8 14-16" stroke="#2ecc71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 class="auth-heading">BIENVENUE, <span id="authUserName">UTILISATEUR</span> !</h2>
+        <p class="auth-success-sub">Votre compte VMAX est actif et vérifié.</p>
+        <button class="auth-btn primary" id="btn-discover" onclick="discoverCollection()">DÉCOUVRIR LA COLLECTION</button>
+        <button class="auth-btn secondary" id="btn-logout" onclick="handleLogout()" style="margin-top:8px">SE DÉCONNECTER</button>
+      </div>
+
+      <!-- VMAX ADD: STATE 5: Forgot Password -->
+      <div id="authForgot" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">← Retour</button>
+        <h2 class="auth-heading">MOT DE PASSE OUBLIÉ</h2>
+        <p class="auth-success-sub" style="margin-bottom:20px">Entrez votre email pour recevoir un code de réinitialisation.</p>
+        <div class="auth-field">
+          <label for="forgotEmail">E-mail *</label>
+          <input type="email" id="forgotEmail" required placeholder="votre@email.com" />
+        </div>
+        <button class="auth-btn primary" onclick="handleForgotPassword()">ENVOYER LE CODE</button>
+      </div>
+
+      <!-- VMAX ADD: STATE 6: Reset Password -->
+      <div id="authReset" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(5)">← Retour</button>
+        <h2 class="auth-heading">NOUVEAU MOT DE PASSE</h2>
+        <p class="auth-success-sub" style="margin-bottom:20px">Entrez le code reçu par email et votre nouveau mot de passe.</p>
+        <div class="auth-field">
+          <label for="resetCode">Code de vérification *</label>
+          <input type="text" id="resetCode" required maxlength="6" inputmode="numeric" placeholder="123456" />
+        </div>
+        <div class="auth-field">
+          <label for="resetNewPass">Nouveau mot de passe *</label>
+          <div class="pass-wrap">
+            <input type="password" id="resetNewPass" required placeholder="••••••••" />
+            <button type="button" class="pass-toggle" onclick="togglePass('resetNewPass', this)" aria-label="Afficher"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="resetConfirmPass">Confirmer *</label>
+          <input type="password" id="resetConfirmPass" required placeholder="••••••••" />
+        </div>
+        <button class="auth-btn primary" onclick="handleResetPassword()">RÉINITIALISER</button>
+      </div>
+
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- HERO SECTION -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="hero" class="hero">
+      <style>
+        .hero {
+          position: relative;
+          width: 100%;
+          height: 100vh;
+          overflow: hidden;
+          background-color: #000;
+        }
+
+        /* Slider d'arrière-plan (Images .PNG) */
+        .hero-bg-container {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+        }
+
+        .hero-slide {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          transition: opacity 2s ease-in-out; /* Transition douce de 2s */
+          z-index: 1;
+        }
+
+        .hero-slide.active {
+          opacity: 1;
+          z-index: 2;
+        }
+
+        .hero-slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        /* Voile sombre pour la lisibilité (Radial-gradient pour le luxe) */
+        .hero-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+          z-index: 3;
+        }
+
+        /* Contenu Fixe au centre (Titre et Phrase) */
+        .hero-content {
+          position: relative;
+          z-index: 10;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: 100%;
+          text-align: center;
+          padding: 0 20px;
+        }
+
+        /* Le Titre qui change (H1) */
+        .hero-title {
+          font-size: 80px;
+          font-weight: bold;
+          text-transform: uppercase;
+          letter-spacing: 10px;
+          color: #fff;
+          margin: 20px 0;
+          transition: opacity 0.5s ease; /* Transition rapide pour le texte */
+        }
+
+        /* La Phrase qui change (P) */
+        .hero-subtitle {
+          font-size: 22px;
+          color: #ccc;
+          margin-bottom: 40px;
+          max-width: 800px;
+          min-height: 3em; /* Évite les sauts de contenu */
+          transition: opacity 0.5s ease; /* Transition rapide pour le texte */
+        }
+
+        .hero-subtitle em {
+          color: #ff0000; /* Rouge VMAX */
+          font-style: italic;
+          font-weight: bold;
+        }
+      </style>
+
+      <div class="hero-bg-container" id="heroSlider">
+        <div class="hero-slide active"><img src="./images/special1.png"></div>
+        <div class="hero-slide"><img src="./images/special2.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum boisé.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum oriental (chaud & mystérieux).png"></div>
+        <div class="hero-slide"><img src="./images/Parfum futurist.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum épicé.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum gourmand.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum estival.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum citrus.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum désert.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum frais.png"></div>
+        <div class="hero-slide"><img src="./images/Parfum floral masculin.png"></div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">COLLECTION 2026</span>
+          <span class="eyebrow-line"></span>
+        </div>
+        
+        <h1 class="hero-title reveal" id="dynamicTitle">DOMINEZ</h1>
+        
+        <p class="hero-subtitle reveal" id="dynamicPhrase">
+          L'art de la parfumerie masculine<br><em>redéfini pour l'homme d'exception</em>
+        </p>
+        
+        <div class="hero-btns reveal">
+          <a href="#collection" class="btn-primary">DÉCOUVRIR</a>
+          <a href="#bestseller" class="btn-ghost">BESTSELLER</a>
+        </div>
+        
+        <div class="hero-stats reveal">
+          <div class="stat"><span class="stat-num" data-target="47">0</span><span class="stat-label">Fragrances</span></div>
+          <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Pays</span></div>
+          <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">% Satisfaction</span></div>
+        </div>
+      </div>
+
+      <script>
+        (function() {
+          // Tableau de données : Une image -> Un titre -> Une phrase
+          const heroData = [
+          { title: "DOMINEZ", phrase: "L'art de la parfumerie masculine<br><em>redéfini pour l'homme d'exception</em>" },
+          { title: "IMPOSEZ", phrase: "L'élégance brute en flacon<br><em>la lumière dans l'obscurité</em>" },
+          { title: "AFFIRMEZ", phrase: "La force de la nature sauvage<br><em>capturée dans un sillage boisé</em>" },
+          { title: "RÉVÉLEZ", phrase: "Mystère et chaleur d'Orient<br><em>une invitation au voyage sensoriel</em>" },
+          { title: "INNOVEZ", phrase: "L'avant-garde du luxe<br><em>une fragrance futuriste unique</em>" },
+          { title: "SUBLIMEZ", phrase: "Énergie pure et caractère<br><em>le piquant des épices rares</em>" },
+          { title: "CAPTIVEZ", phrase: "Une gourmandise irrésistible<br><em>pour une signature inoubliable</em>" },
+          { title: "RAYONNEZ", phrase: "La fraîcheur des soirées d'été<br><em>légèreté et élégance absolue</em>" },
+          { title: "ÉCLATEZ", phrase: "Vibrance et vitalité<br><em>l'éclat des agrumes de caractère</em>" },
+          { title: "LIBÉREZ", phrase: "La puissance du désert<br><em>une empreinte de liberté brute</em>" },
+          { title: "PURETÉ", phrase: "Pureté et clarté cristalline<br><em>un souffle de fraîcheur intense</em>" },
+          { title: "AUDACE", phrase: "La délicatesse au masculin<br><em>l'audace des notes florales</em>" }
+        ];
+
+          const slides = document.querySelectorAll('#heroSlider .hero-slide');
+          const titleElement = document.getElementById('dynamicTitle');
+          const phraseElement = document.getElementById('dynamicPhrase');
+          let current = 0;
+
+          function changeHero() {
+            // 1. Changement de l'image (Transition lente de 2s)
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+
+            // 2. Changement du texte (Titre + Phrase) avec un petit effet de fondu rapide
+            titleElement.style.opacity = 0;
+            phraseElement.style.opacity = 0;
+            
+            setTimeout(() => {
+              titleElement.innerHTML = heroData[current].title;
+              phraseElement.innerHTML = heroData[current].phrase;
+              titleElement.style.opacity = 1;
+              phraseElement.style.opacity = 1;
+            }, 500); // 500ms de délai pour synchroniser avec le fondu de l'image
+          }
+
+          // Change toutes les 6 secondes (Laisse le temps de lire)
+          setInterval(changeHero, 6000); 
+        })();
+      </script>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MARQUEE BAND -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="marquee">
+      <div class="marquee-inner">
+        <span>POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆ POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆ POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆&nbsp;</span>
+        <span>POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆ POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆ POUVOIR ◆ INTENSITÉ ◆ DOMINATION ◆ CARACTÈRE ◆ AUDACE ◆ FORCE ◆&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- BESTSELLER HERO -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="bestseller" class="bestseller">
+      <div class="container">
+        <div class="best-grid">
+          <div class="best-left reveal">
+            <div class="best-img-wrap">
+              <img src="./images/Parfum signature.jpg" alt="VMAX Noir Absolu — Bestseller" class="best-img" />
+              <div class="best-glow"></div>
+            </div>
+          </div>
+          <div class="best-right reveal">
+            <span class="section-eyebrow">★ BESTSELLER N°1</span>
+            <h2 class="section-title">VMAX<br><em>NOIR ABSOLU</em></h2>
+            <p class="best-desc">Le parfum signature. Intense, magnétique, inoubliable. Un sillage de puissance brute qui impose le respect.</p>
+            <div class="best-notes">
+              <div class="note-group">
+                <h4>Notes de Tête</h4>
+                <div class="note-tags"><span>Poivre Noir</span><span>Bergamote</span><span>Cardamome</span></div>
+              </div>
+              <div class="note-group">
+                <h4>Notes de Cœur</h4>
+                <div class="note-tags"><span>Cuir Fumé</span><span>Oud Noir</span><span>Rose Noire</span><span>Encens</span></div>
+              </div>
+              <div class="note-group">
+                <h4>Notes de Fond</h4>
+                <div class="note-tags"><span>Ambre Gris</span><span>Vétiver</span><span>Musc Noir</span><span>Vanille Fumée</span><span>Patchouli</span></div>
+              </div>
+            </div>
+            <div class="best-sizes">
+              <button class="size-btn active" data-price="650" onclick="selectSize(this)">30 ML</button>
+              <button class="size-btn" data-price="950" onclick="selectSize(this)">50 ML</button>
+              <button class="size-btn" data-price="1350" onclick="selectSize(this)">100 ML</button>
+            </div>
+            <div class="best-price"><span id="bestPrice">650</span> MAD</div>
+            <button class="btn-primary best-add" onclick="addToCart({id:1,name:'Noir Absolu (50 ML)',price:parseInt(document.getElementById('bestPrice').textContent),img:'./images/Parfum signature.jpg',sub:'Bestseller N°1 · 50 ML',variant:'50 ML'})">AJOUTER AU PANIER</button>
+            <div class="best-shipping">Livraison gratuite dès 500 MAD &nbsp;·&nbsp; Retours 30 jours</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VMAX ADD: Trust Strip -->
+    <section class="vmax-trust-strip" style="background:var(--black-soft);border-top:1px solid rgba(212,175,55,.15);border-bottom:1px solid rgba(212,175,55,.15);padding:32px 20px">
+      <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center">
+        <div><div style="color:var(--gold);margin-bottom:8px;display:flex;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div style="font-family:var(--font-display);letter-spacing:2px;font-size:13px;color:#fff">LIVRAISON 48H</div><div style="font-size:11px;color:#888;margin-top:4px">Maroc · Gratuit dès 800 MAD</div></div>
+        <div><div style="color:var(--gold);margin-bottom:8px;display:flex;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-6H7"/></svg></div><div style="font-family:var(--font-display);letter-spacing:2px;font-size:13px;color:#fff">RETOUR 14 JOURS</div><div style="font-size:11px;color:#888;margin-top:4px">Satisfait ou remboursé</div></div>
+        <div><div style="color:var(--gold);margin-bottom:8px;display:flex;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div style="font-family:var(--font-display);letter-spacing:2px;font-size:13px;color:#fff">PAIEMENT SÉCURISÉ</div><div style="font-size:11px;color:#888;margin-top:4px">SSL · 3D Secure</div></div>
+        <div><div style="color:var(--gold);margin-bottom:8px;display:flex;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div><div style="font-family:var(--font-display);letter-spacing:2px;font-size:13px;color:#fff">100% AUTHENTIQUE</div><div style="font-size:11px;color:#888;margin-top:4px">Conçu en France</div></div>
+        <div><div style="color:var(--gold);margin-bottom:8px;display:flex;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div style="font-family:var(--font-display);letter-spacing:2px;font-size:13px;color:#fff">+12 000 CLIENTS</div><div style="font-size:11px;color:#888;margin-top:4px">Note 4.9 / 5</div></div>
+      </div>
+    </section>
+    <style>@media(max-width:768px){.vmax-trust-strip>div{grid-template-columns:repeat(2,1fr)!important}.vmax-trust-strip>div>div:nth-child(5){grid-column:span 2}}</style>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- COLLECTION — GRILLE PRODUITS -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="collection" class="collection">
+      <div class="container">
+        <span class="section-eyebrow">NOS CRÉATIONS</span>
+        <h2 class="section-title">LA COLLECTION<br><em class="shine-text">VMAX</em></h2>
+        <div class="filter-bar" role="tablist" aria-label="Filtrer par catégorie">
+          <button class="filter-btn active" data-cat="all" onclick="filterProducts('all', this)" role="tab" aria-selected="true">Tous</button>
+          <button class="filter-btn" data-cat="intense" onclick="filterProducts('intense', this)" role="tab">Intenses</button>
+          <button class="filter-btn" data-cat="boise" onclick="filterProducts('boise', this)" role="tab">Boisés</button>
+          <button class="filter-btn" data-cat="oriental" onclick="filterProducts('oriental', this)" role="tab">Orientaux</button>
+          <button class="filter-btn" data-cat="frais" onclick="filterProducts('frais', this)" role="tab">Frais</button>
+        </div>
+        <div class="products-grid" id="productsGrid">
+          <!-- Rendered dynamically by script.js → renderProducts() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- EXPÉRIENCE SENSORIELLE -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="experience" class="experience">
+      <style>
+        .exp-gallery-container {
+          position: relative;
+          width: 100%;
+          height: 600px;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+          background-color: #000;
+          cursor: pointer;
+        }
+
+        .exp-img-slide {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0;
+          transition: opacity 2s ease-in-out;
+          z-index: 1;
+          pointer-events: none;
+        }
+
+        .exp-img-slide.active {
+          opacity: 1;
+          z-index: 2;
+        }
+
+        .exp-tags {
+          display: flex;
+          gap: 12px;
+          margin-top: 25px;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .exp-tag {
+          padding: 10px 18px;
+          background: rgba(255, 0, 0, 0.05);
+          border: 1px solid rgba(255, 0, 0, 0.5);
+          color: #fff;
+          font-size: 11px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          border-radius: 4px;
+          transition: all 0.3s ease;
+        }
+
+        .exp-tag:hover {
+          background: rgba(255, 0, 0, 0.2);
+          border-color: #ff0000;
+        }
+
+        @keyframes textShine {
+          0% {
+            background-position: -200% center;
+          }
+          100% {
+            background-position: 200% center;
+          }
+        }
+
+        .shine-text {
+          background: linear-gradient(to right, #ffffff 20%, #ff0000 40%, #ffffff 60%, #ffffff 80%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: textShine 4s linear infinite;
+          display: inline-block;
+        }
+      </style>
+
+      <div class="container">
+        <div class="exp-grid">
+
+          <div class="exp-left reveal">
+            <div class="exp-gallery-container" id="experienceSlider">
+              <img src="./images/Parfum boisé.png" alt="VMAX Boisé" class="exp-img-slide active" />
+              <img src="./images/Parfum oriental (chaud & mystérieux).png" alt="VMAX Oriental" class="exp-img-slide" />
+              <img src="./images/Parfum futurist.png" alt="VMAX Futuriste" class="exp-img-slide" />
+              <img src="./images/Parfum épicé.png" alt="VMAX Épicé" class="exp-img-slide" />
+              <img src="./images/Parfum gourmand.png" alt="VMAX Gourmand" class="exp-img-slide" />
+              <img src="./images/Parfum estival.png" alt="VMAX Estival" class="exp-img-slide" />
+              <img src="./images/Parfum citrus.png" alt="VMAX Citrus" class="exp-img-slide" />
+              <img src="./images/Parfum désert.png" alt="VMAX Désert" class="exp-img-slide" />
+              <img src="./images/Parfum frais.png" alt="VMAX Frais" class="exp-img-slide" />
+              <img src="./images/Parfum floral masculin.png" alt="VMAX Floral" class="exp-img-slide" />
+            </div>
+
+            <div class="exp-tags">
+              <span class="exp-tag">Oud</span>
+              <span class="exp-tag">Santal</span>
+              <span class="exp-tag">Ambre</span>
+              <span class="exp-tag">Épices</span>
+              <span class="exp-tag">Cuir</span>
+            </div>
+          </div>
+
+          <div class="exp-right reveal">
+            <span class="section-eyebrow">L'ART DE LA CRÉATION</span>
+
+            <h2 class="section-title">
+              EXPÉRIENCE<br>
+              <em class="shine-text">SENSORIELLE</em>
+            </h2>
+
+            <div class="exp-steps">
+              <div class="exp-step">
+                <span class="step-num" style="color: #ff0000; font-weight: bold; font-size: 24px; margin-right: 15px;">01</span>
+                <div>
+                  <h4 style="margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase;">SÉLECTION</h4>
+                  <p style="opacity: 0.8; font-size: 14px; line-height: 1.6;">
+                    Des matières premières rares, sourcées aux quatre coins du monde.
+                  </p>
+                </div>
+              </div>
+
+              <div class="exp-step" style="margin: 30px 0;">
+                <span class="step-num" style="color: #ff0000; font-weight: bold; font-size: 24px; margin-right: 15px;">02</span>
+                <div>
+                  <h4 style="margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase;">CRÉATION</h4>
+                  <p style="opacity: 0.8; font-size: 14px; line-height: 1.6;">
+                    Nos maîtres parfumeurs composent chaque fragrance avec une précision absolue.
+                  </p>
+                </div>
+              </div>
+
+              <div class="exp-step">
+                <span class="step-num" style="color: #ff0000; font-weight: bold; font-size: 24px; margin-right: 15px;">03</span>
+                <div>
+                  <h4 style="margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase;">FLACON</h4>
+                  <p style="opacity: 0.8; font-size: 14px; line-height: 1.6;">
+                    Un écrin de verre noir, taillé comme une arme de séduction.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const slider = document.getElementById('experienceSlider');
+          const slides = slider.querySelectorAll('.exp-img-slide');
+
+          let currentSlide = 0;
+
+          function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+          }
+
+          function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+          }
+
+          slider.addEventListener('click', function () {
+            nextSlide();
+          });
+
+          setInterval(nextSlide, 5000);
+        });
+      </script>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PYRAMIDE OLFACTIVE -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="pyramide" class="pyramide-section">
+      <style>
+        .pyramide-section {
+          padding: 100px 0;
+          background-color: #000;
+          color: #fff;
+        }
+
+        /* 1. Mise en page de la Grille */
+        .pyramide-grid {
+          display: grid;
+          grid-template-columns: 1fr; /* Mobile */
+          gap: 60px;
+          align-items: center;
+        }
+
+        @media (min-width: 992px) {
+          .pyramide-grid {
+            grid-template-columns: 1.8fr 1fr; /* Image plus grande à gauche */
+            gap: 40px; /* Réduisez l'écart pour coller l'image au bord */
+          }
+        }
+
+        /* 2. Style de l'Image Agrandie + Effet Halo Blanc */
+        .pyramide-img-wrap {
+          position: relative;
+          width: 100%;
+          max-width: none; /* Taille augmentée */
+          margin: 0 auto;
+          display: flex;
+          justify-content: center;
+        }
+
+        .pyramide-img {
+          width: 100%;
+          height: 550px;
+          object-fit: cover;
+          border-radius: 15px;
+          box-shadow: 0 0 60px rgba(255, 255, 255, 0.15);
+          
+          /* L'effet de lumière blanche faible sortant de derrière */
+          box-shadow: 
+            0 0 50px rgba(255, 255, 255, 0.12),   /* Halo principal */
+            0 10px 80px rgba(255, 255, 255, 0.08); /* Diffusion large */
+          
+          transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .pyramide-img-wrap:hover .pyramide-img {
+          transform: scale(1.02); /* Petit zoom au survol */
+          box-shadow: 0 0 70px rgba(255, 255, 255, 0.2); /* Lumière s'intensifie */
+        }
+
+        /* 3. Styles des données (Texte et Badges) */
+        .pyramide-data {
+          display: flex;
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        .pyramide-select-wrap select {
+          background: #111;
+          color: #fff;
+          border: 1px solid #333;
+          padding: 12px 20px;
+          width: 100%;
+          max-width: 300px;
+          border-radius: 5px;
+          margin-bottom: 30px;
+          cursor: pointer;
+        }
+
+        .pyramide-layer {
+          margin-bottom: 25px;
+          padding-left: 15px;
+          border-left: 2px solid #222;
+          transition: border-color 0.3s ease;
+        }
+
+        .pyramide-layer:hover {
+          border-left-color: #ff0000;
+        }
+
+        .pyramide-layer h4 {
+          text-transform: uppercase;
+          letter-spacing: 2px;
+          margin-bottom: 15px;
+          font-size: 14px;
+        }
+
+        .note-badges {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        .note-badge {
+          padding: 6px 15px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 20px;
+          font-size: 12px;
+          color: #ccc;
+        }
+      </style>
+
+      <div class="container">
+        <span class="section-eyebrow">EXPLORATION OLFACTIVE</span>
+        <h2 class="section-title">PYRAMIDE<br><em>INTERACTIVE</em></h2>
+        
+        <div class="pyramide-select-wrap">
+          <select id="pyramideSelect">
+          </select>
+        </div>
+
+        <div id="pyramideContent" class="pyramide-content">
+          <div class="pyramide-grid">
+            
+            <div class="pyramide-img-wrap">
+              <img id="pyramideImg" src="./images/Parfum signature.jpg" alt="VMAX Parfum" class="pyramide-img" />
+            </div>
+
+            <div class="pyramide-data">
+              <p id="pyramideDesc" class="pyramide-desc">Une fragrance emblématique mêlant puissance et élégance.</p>
+              
+              <div class="pyramide-layers">
+                <div class="pyramide-layer top-layer">
+                  <h4><span style="color: #ff0000; font-family: serif; font-style: italic; margin-right: 10px;">01.</span> Notes de Tête</h4>
+                  <div id="notesTete" class="note-badges">
+                    <span class="note-badge">Bergamote</span>
+                    <span class="note-badge">Poivre Rose</span>
+                  </div>
+                </div>
+                
+                <div class="pyramide-layer heart-layer">
+                  <h4><span style="color: #ff0000; font-family: serif; font-style: italic; margin-right: 10px;">02.</span> Notes de Cœur</h4>
+                  <div id="notesCoeur" class="note-badges">
+                    <span class="note-badge">Lavande</span>
+                    <span class="note-badge">Cuir</span>
+                  </div>
+                </div>
+                
+                <div class="pyramide-layer base-layer">
+                  <h4><span style="color: #ff0000; font-family: serif; font-style: italic; margin-right: 10px;">03.</span> Notes de Fond</h4>
+                  <div id="notesFond" class="note-badges">
+                    <span class="note-badge">Oud</span>
+                    <span class="note-badge">Ambre</span>
+                    <span class="note-badge">Vétiver</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- TÉMOIGNAGES -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="testimonials" class="testimonials">
+      <style>
+        /* 1. RÉDUCTION DES ESPACES (Padding section) */
+        .testimonials {
+          padding: 40px 0; /* Espace réduit entre les sections haut/bas */
+          background-color: #000;
+          overflow: hidden;
+        }
+
+        
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        /* 2. TITRES (On ne touche pas à la taille, seulement à la marge du bas) */
+        .section-eyebrow {
+          display: block;
+          color: #ff0000;
+          letter-spacing: 3px;
+          margin-bottom: 5px; /* Rapproché du titre principal */
+        }
+
+        .section-title {
+          margin-bottom: 25px; /* Rapproche le titre des cartes */
+          color: #fff;
+        }
+
+        /* 3. SLIDER */
+        .testi-slider-wrap {
+          position: relative;
+        }
+
+        .testi-slider {
+          display: flex;
+          gap: 20px;
+          transition: transform 0.5s ease;
+        }
+
+        /* 4. CARTES (Plus hautes pour boucher le vide interne) */
+        .testi-card {
+          flex: 0 0 calc(33.333% - 20px);
+          background: #0a0a0a;
+          border: 1px solid #1a1a1a;
+          padding: 35px; /* Plus de confort interne */
+          border-radius: 10px;
+          min-height: 280px; /* Remplit mieux l'espace vertical */
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+
+        @media (max-width: 992px) {
+          .testi-card { flex: 0 0 calc(50% - 20px); }
+        }
+        @media (max-width: 768px) {
+          .testi-card { flex: 0 0 100%; }
+          .testimonials { padding: 30px 0; }
+        }
+
+        /* 5. CONTRÔLES (Rapprochés des cartes) */
+        .testi-controls {
+          margin-top: 20px; /* Espace réduit entre cartes et flèches */
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 20px;
+        }
+
+        .testi-arrow {
+          background: transparent;
+          border: 1px solid #333;
+          color: #fff;
+          cursor: pointer;
+          padding: 10px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          transition: 0.3s;
+        }
+
+        .testi-arrow:hover {
+          border-color: #ff0000;
+          color: #ff0000;
+        }
+
+        .testi-dots {
+          display: flex;
+          gap: 8px;
+        }
+
+        .testi-dot {
+          width: 6px;
+          height: 6px;
+          background: #333;
+          border-radius: 50%;
+          transition: 0.3s;
+        }
+
+        .testi-dot.active {
+          background: #ff0000;
+          width: 15px;
+          border-radius: 4px;
+        }
+      </style>
+
+      <div class="container">
+        <span class="section-eyebrow">ILS EN PARLENT</span>
+        <h2 class="section-title">TÉMOIGNAGES<br><em>CLIENTS</em></h2>
+        
+        <div class="testi-slider-wrap">
+          <div class="testi-slider" id="testiSlider">
+            </div>
+          
+          <div class="testi-controls">
+            <button class="testi-arrow" id="testiPrev" onclick="goToTesti(-1)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="testi-dots" id="testiDots"></div>
+            <button class="testi-arrow" id="testiNext" onclick="goToTesti(1)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- COFFRETS PRESTIGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="coffrets" class="coffrets">
+      <div class="container">
+        <span class="section-eyebrow">ÉDITIONS LIMITÉES</span>
+
+        <h2 class="section-title">
+          COFFRETS<br><em class="shine-text">PRESTIGE</em>
+        </h2>
+
+        <div class="coffrets-grid">
+
+          <div class="coffret-card reveal">
+            <div class="coffret-img-wrap">
+              <img src="./images/Parfum nocturne.png" alt="Coffret Noir Prestige" class="coffret-img" />
+              <div class="coffret-overlay">
+                <button class="btn-primary" onclick="addToCart({id:201,name:'Coffret Noir Prestige',price:1800,img:'./images/Parfum nocturne.png',sub:'Édition Limitée'})">AJOUTER</button>
+              </div>
+            </div>
+            <h3 class="coffret-name">NOIR PRESTIGE</h3>
+            <p class="coffret-desc">3 fragrances intenses · Coffret cuir noir</p>
+            <p class="coffret-price">1 800 MAD</p>
+          </div>
+
+          <div class="coffret-card featured reveal">
+            <span class="coffret-badge">BEST SELLER</span>
+            <div class="coffret-img-wrap">
+              <img src="./images/Parfum intense.jpg" alt="Coffret Rouge Inferno" class="coffret-img" />
+              <div class="coffret-overlay">
+                <button class="btn-primary" onclick="addToCart({id:202,name:'Coffret Rouge Inferno',price:2200,img:'./images/Parfum intense.jpg',sub:'Édition Limitée'})">AJOUTER</button>
+              </div>
+            </div>
+            <h3 class="coffret-name">ROUGE INFERNO</h3>
+            <p class="coffret-desc">5 fragrances · Coffret prestige gravé</p>
+            <p class="coffret-price">2 200 MAD</p>
+          </div>
+
+          <div class="coffret-card reveal">
+            <div class="coffret-img-wrap">
+              <img src="./images/Parfum frais.png" alt="Coffret Découverte" class="coffret-img" />
+              <div class="coffret-overlay">
+                <button class="btn-primary" onclick="addToCart({id:203,name:'Coffret Découverte',price:890,img:'./images/Parfum frais.png',sub:'Édition Limitée'})">AJOUTER</button>
+              </div>
+            </div>
+            <h3 class="coffret-name">DÉCOUVERTE</h3>
+            <p class="coffret-desc">8 échantillons 10ml · Carte personnalisée</p>
+            <p class="coffret-price">890 MAD</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- CLUB VMAX -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="club" class="club-section">
+      <div class="container">
+        <div class="club-grid">
+
+          <!-- ─── COLONNE GAUCHE : perks ─── -->
+          <div class="club-left reveal">
+            <span class="section-eyebrow">PROGRAMME FIDÉLITÉ</span>
+            <h2 class="section-title">
+              <span class="club-title-split" aria-label="CLUB">
+                <span aria-hidden="true">C</span><span aria-hidden="true">L</span><span aria-hidden="true">U</span><span aria-hidden="true">B</span>
+              </span>
+              <br>
+              <em class="club-title-vmax">VMAX</em>
+            </h2>
+            <p class="club-intro">
+              Un cercle restreint, des privilèges sur mesure.
+              Rejoignez les <strong style="color:var(--red);font-style:normal">2 847</strong> membres déjà initiés.
+            </p>
+
+            <div class="club-perks">
+
+              <div class="perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polyline points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  </svg>
+                </span>
+                <div class="perk-text">
+                  <h4>Livraison Express Offerte <span class="perk-badge">48H</span></h4>
+                  <p>Toutes vos commandes, sans minimum, partout au Maroc.</p>
+                </div>
+              </div>
+
+              <div class="perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </span>
+                <div class="perk-text">
+                  <h4>Accès Avant-Première <span class="perk-badge">–48H</span></h4>
+                  <p>Découvrez les nouvelles collections deux jours avant tout le monde.</p>
+                </div>
+              </div>
+
+              <div class="perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3h12l4 6-10 12L2 9z"/>
+                    <path d="M11 3l-4 6 5 11 5-11-4-6"/>
+                  </svg>
+                </span>
+                <div class="perk-text">
+                  <h4>Points Privilège <span class="perk-badge">1 MAD = 1 PT</span></h4>
+                  <p>500 points = 50 MAD offerts. Cumulables, jamais expirés.</p>
+                </div>
+              </div>
+
+              <div class="perk">
+                <span class="perk-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"/>
+                    <rect x="2" y="7" width="20" height="5"/>
+                    <line x1="12" y1="22" x2="12" y2="7"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                </span>
+                <div class="perk-text">
+                  <h4>Cadeau d'Anniversaire <span class="perk-badge">100ML OFFERT</span></h4>
+                  <p>Une fragrance signature offerte chaque année, choisie par vous.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ─── COLONNE DROITE : carte 3D flip (design unique v3) ─── -->
+          <div class="club-right">
+            <div class="loyalty-card" id="loyaltyCard">
+              <div class="card-flip">
+
+                <!-- ─── RECTO design unique premium ─── -->
+                <div class="card-face card-front">
+                  <div class="card-front-head">
+                    <div class="card-logo">VMAX</div>
+                    <div>
+                      <div class="card-type">MEMBRE PRIVILÈGE</div>
+                      <div class="card-type-year">2026 · PLATINE</div>
+                    </div>
+                  </div>
+
+                  <div class="card-front-center">
+                    <div class="card-chip" aria-hidden="true">
+                      <i></i><i></i>
+                    </div>
+                    <div class="card-front-emblem" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M4 6 L16 26 L28 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="16" cy="14" r="1.8" fill="currentColor"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="card-front-bottom">
+                    <div class="card-number" aria-label="Numéro de membre VMAX">
+                      <span class="card-number-group">7742</span>
+                      <span class="card-number-group">8821</span>
+                      <span class="card-number-group">9354</span>
+                      <span class="card-number-group brand">VMAX</span>
+                    </div>
+                    <div class="card-name-row">
+                      <div class="card-name-block">
+                        <div class="card-name-label">Titulaire</div>
+                        <div class="card-name">VOTRE NOM</div>
+                      </div>
+                      <div class="card-date-block">
+                        <div class="card-date-label">Membre depuis</div>
+                        <div class="card-date">01 / 26</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ─── VERSO v3 — design éditorial premium ─── -->
+                <div class="card-face card-back">
+                  <div class="card-back-magnetic" aria-hidden="true"></div>
+
+                  <div class="card-back-body">
+
+                    <div class="card-back-tier">
+                      <span class="card-back-tier-label">PROGRAMME PRIVILÈGE</span>
+                      <span class="card-back-tier-name">TIER PLATINE · ACTIF DEPUIS 2026</span>
+                    </div>
+
+                    <blockquote class="card-back-quote">
+                      La rareté est ce qui rend une fragrance précieuse.
+                    </blockquote>
+
+                    <div class="card-back-stats">
+                      <div class="card-stat">
+                        <span class="card-stat-label">Points</span>
+                        <span class="card-stat-value">2 847</span>
+                      </div>
+                      <div class="card-stat-sep" aria-hidden="true"></div>
+                      <div class="card-stat">
+                        <span class="card-stat-label">Validité</span>
+                        <span class="card-stat-value">12 / 28</span>
+                      </div>
+                      <div class="card-stat-sep" aria-hidden="true"></div>
+                      <div class="card-stat">
+                        <span class="card-stat-label">ID Membre</span>
+                        <span class="card-stat-value mono">7742</span>
+                      </div>
+                    </div>
+
+                    <div class="card-back-barcode" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+
+                    <div class="card-back-footer">
+                      <div class="card-back-brand">VMAX <span>PARFUMS</span></div>
+                      <div class="card-back-cities">Casablanca · Paris · Dubai</div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- GALERIE INSTAGRAM -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="instagram" class="insta-section">
+      <div class="container">
+        <span class="section-eyebrow">@VMAX_PARFUMS</span>
+        <h2 class="section-title">SUIVEZ<br><em>NOTRE UNIVERS</em></h2>
+
+        <div class="insta-grid">
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item tall">
+            <img src="./images/Parfum épicé.png" alt="VMAX Instagram"
+                 data-imgs="./images/Parfum épicé.png|./images/Parfum désert.png|./images/Parfum signature.jpg|./images/Parfum oriental (chaud & mystérieux).png" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item">
+            <img src="./images/Parfum glacé.png" alt="VMAX Instagram"
+                 data-imgs="./images/Parfum glacé.png|./images/Parfum frais.png|./images/Parfum aquatique.png" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item wide">
+            <img src="./images/Parfum gourmand.png" alt="VMAX Instagram"
+                 data-imgs="./images/Parfum gourmand.png|./images/Parfum nocturne.png|./images/Parfum intense.jpg|./images/Parfum boisé.png" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item">
+            <img src="./images/Parfum estival.png" alt="VMAX Instagram"
+                 data-imgs="./images/Parfum estival.png|./images/Parfum citrus.png|./images/Parfum pluie.png" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item">
+            <img src="./images/Parfum futurist.png" alt="VMAX Instagram"
+                 data-imgs="./images/Parfum futurist.png|./images/Parfum floral masculin.png|./images/Parfum sportif.png" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+          <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" class="insta-item">
+            <img src="./images/Parfum élégant .png" alt="VMAX Élégant"
+                 data-imgs="./images/Parfum élégant .png|./images/Parfum naturel.jpg|./images/Parfum léger.jpg" />
+            <div class="insta-overlay"><span>@VMAX</span></div>
+          </a>
+
+        </div>
+      </div>
+
+      <script>
+        /* VMAX — Rotation simple des images dans la galerie Instagram (uniquement le src change) */
+        (function () {
+          var imgs = document.querySelectorAll('#instagram .insta-item img[data-imgs]');
+          imgs.forEach(function (img, idx) {
+            var list = img.dataset.imgs.split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+            if (list.length < 2) return;
+            var i = 0;
+            /* Pré-charger les images suivantes pour transition fluide */
+            list.forEach(function (src) { var p = new Image(); p.src = src; });
+            /* Démarrage décalé pour que les tiles ne tournent pas en même temps */
+            setTimeout(function () {
+              setInterval(function () {
+                i = (i + 1) % list.length;
+                img.src = list[i];
+              }, 4000);
+            }, idx * 600);
+          });
+        })();
+      </script>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- NEWSLETTER -->
+    <!-- ═══════════════════════════════════════ -->
+    <style>
+    /* L'animation de brillance */
+    @keyframes textShine {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .shine-text {
+      /* Création du dégradé (le reflet) */
+      background: linear-gradient(to right, #ffffff 20%, #ff0000 40%, #ffffff 60%, #ffffff 80%);
+      background-size: 200% auto;
+      
+      /* On applique le dégradé uniquement au texte */
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      
+      /* Animation : 4 secondes de durée, infinie */
+      animation: textShine 4s linear infinite;
+      display: inline-block;
+    }
+    </style>
+
+    <section id="newsletter" class="newsletter">
+      <div class="container">
+        <div class="news-inner">
+          <span class="news-watermark" aria-hidden="true">VMAX</span>
+          <span class="section-eyebrow">RESTEZ INFORMÉ</span>
+          
+          <h2 class="section-title">
+            NEWSLETTER<br><em class="shine-text">EXCLUSIVE</em>
+          </h2>
+          
+          <p class="news-sub">Recevez nos nouveautés, offres privées et invitations.</p>
+          
+          <div class="news-form" id="newsForm">
+            <input type="email" id="newsEmail" placeholder="Votre adresse email" required aria-label="Email newsletter" />
+            <button class="btn-primary" onclick="submitNewsletter()" style="background-color: #ff0000; border: none;">S'ABONNER</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- VIDÉO FINALE -->
+    <!-- ═══════════════════════════════════════ -->
+    <!-- VMAX ADD: Section vidéo finale -->
+    <section class="vmax-video-finale" id="video-finale" aria-label="Vidéo VMAX — Sentez la différence">
+      <div class="video-overlay" aria-hidden="false">
+        <div class="video-content">
+          <p class="video-eyebrow">— L'EXPÉRIENCE VMAX —</p>
+          <h2 class="video-title">SENTEZ<br><em>LA DIFFÉRENCE</em></h2>
+          <p class="video-sub">Une maison de parfumerie née de la passion, forgée dans l'excellence.</p>
+          <a href="#collection" class="video-cta">
+            Découvrir la Collection
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <video class="video-bg" id="videoFinale" src="./images/vedio.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+      <div class="video-controls-wrap" aria-label="Contrôles vidéo">
+        <button class="video-ctrl-btn" id="videoPlayPause" aria-label="Mettre en pause">
+          <svg id="iconPause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg id="iconPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button class="video-ctrl-btn" id="videoMuteToggle" aria-label="Activer le son">
+          <svg id="iconMuted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg id="iconSound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VMAX — Section boutiques pleine page retirée. Remplacée par #storesModalOverlay (modal). -->
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════ -->
+  <!-- ─── BLOC A : Réassurance (SORTIE du footer, fond anthracite) ─── -->
+  <section class="vmax-reassurance" aria-label="Nos garanties">
+    <div class="container">
+      <div class="reassurance-grid">
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <div>
+            <strong>LIVRAISON 48H</strong>
+            <span>Gratuite dès 800 MAD</span>
+          </div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-6H7"/>
+          </svg>
+          <div>
+            <strong>RETOURS 14J</strong>
+            <span>Satisfait ou remboursé</span>
+          </div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <div>
+            <strong>PAIEMENT SÉCURISÉ</strong>
+            <span>SSL · 3D Secure</span>
+          </div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div>
+            <strong>100% AUTHENTIQUE</strong>
+            <span>Certifié, conçu en France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER PRINCIPAL — 3 blocs (B navigation · C newsletter+crédit)
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer id="contact" class="footer" aria-labelledby="footerHeading">
+    <h2 id="footerHeading" class="sr-only" style="position:absolute;left:-9999px">Pied de page</h2>
+
+    <div class="container">
+
+      <!-- ─── BLOC B : Corps principal en 4 colonnes ─── -->
+      <div class="footer-main">
+
+        <!-- COLONNE 1 — Identité -->
+        <div class="footer-col-brand">
+          <a href="#top" class="footer-logo" aria-label="Retour en haut — VMAX">VMAX</a>
+          <p class="footer-tagline">La puissance au masculin.</p>
+          <p class="footer-baseline">
+            Maison de parfumerie née de la passion, forgée dans l'excellence.
+            Une signature olfactive pour l'homme qui ne se contente pas du commun.
+          </p>
+
+          <!-- Sociaux minimalistes (icônes seules, hover rouge) -->
+          <ul class="footer-social" aria-label="Réseaux sociaux VMAX">
+            <li>
+              <a href="https://www.instagram.com/amine__a_a_a/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram VMAX" title="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer me" aria-label="TikTok VMAX" title="TikTok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78c.27 0 .54.04.78.1v-3.5a6.37 6.37 0 0 0-.78-.05A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.63a6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 3.76.92V6.17a4.83 4.83 0 0 1 0 .52z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer me" aria-label="Facebook VMAX" title="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer me" aria-label="YouTube VMAX" title="YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="4"/>
+                  <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 2 — Collections -->
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">
+            Collections
+            <span class="footer-acc-arrow" aria-hidden="true">+</span>
+          </h3>
+          <ul class="footer-col-body">
+            <li><a href="#collection" data-cat="intense">Intenses</a></li>
+            <li><a href="#collection" data-cat="boise">Boisés</a></li>
+            <li><a href="#collection" data-cat="oriental">Orientaux</a></li>
+            <li><a href="#collection" data-cat="frais">Frais</a></li>
+            <li><a href="#coffrets">Coffrets Prestige</a></li>
+            <li><a href="quiz.html">Quiz olfactif</a></li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 3 — Aide & Service -->
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">
+            Aide &amp; Service
+            <span class="footer-acc-arrow" aria-hidden="true">+</span>
+          </h3>
+          <ul class="footer-col-body">
+            <li><a href="cgv.html#livraison">Livraison &amp; délais</a></li>
+            <li><a href="cgv.html#retours">Retours sous 14 jours</a></li>
+            <li><a href="cgv.html">Conditions Générales</a></li>
+            <li><a href="politique-confidentialite.html">Vie privée &amp; RGPD</a></li>
+            <li>
+              <a class="footer-whatsapp-link" href="https://wa.me/212645240352" target="_blank" rel="noopener noreferrer">
+                <span class="wa-dot" aria-hidden="true"></span>
+                Discuter sur WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 4 — Boutiques & Contact -->
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">
+            Nos Boutiques
+            <span class="footer-acc-arrow" aria-hidden="true">+</span>
+          </h3>
+          <address class="footer-col-body footer-addresses">
+            <span class="footer-addr">Casablanca <em>· Morocco Mall</em></span>
+            <span class="footer-addr">Rabat <em>· Mega Mall</em></span>
+            <span class="footer-addr">Marrakech <em>· Marjane Ménara</em></span>
+            <span class="footer-addr">Paris <em>· Faubourg St-Honoré</em></span>
+            <span class="footer-addr">Dubai <em>· Dubai Mall</em></span>
+            <button type="button" class="footer-stores-link" id="footerOpenStores">
+              Voir nos 6 boutiques →
+            </button>
+
+            <div class="footer-contact-mini">
+              <a class="footer-contact-row" href="tel:+212645240352" aria-label="Appeler VMAX">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.4 2 2 0 0 1 3.56 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +212 6 45 24 03 52
+              </a>
+              <a class="footer-contact-row" href="#" id="footerEmail"
+                 data-user="contact" data-domain="vmax-parfums.ma" aria-label="Email VMAX">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22 6 12 13 2 6"/>
+                </svg>
+                <span>contact <span aria-hidden="true">[at]</span> vmax-parfums.ma</span>
+              </a>
+              <span class="footer-hours-mini">Lun–Ven · 9h–19h &nbsp;·&nbsp; WhatsApp 7j/7</span>
+            </div>
+          </address>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           BLOC C — Newsletter (pleine largeur) + Crédit
+           ═══════════════════════════════════════════════════════════ -->
+      <div class="footer-newsletter-band">
+        <div class="footer-newsletter-text">
+          <span class="footer-news-eyebrow">— Newsletter Exclusive</span>
+          <h3 class="footer-news-title">
+            Bénéficiez de <em>-15%</em> sur votre première commande.
+          </h3>
+        </div>
+        <form class="footer-newsletter-form" id="footerNewsletter" novalidate aria-label="Inscription newsletter VMAX">
+          <input type="email" id="footerNewsEmail" name="email"
+                 placeholder="Votre adresse email" required
+                 autocomplete="email" aria-label="Adresse email" />
+          <button type="submit" aria-label="S'inscrire à la newsletter">
+            <span>S'INSCRIRE</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="footer-newsletter-feedback" id="footerNewsFb" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- ─── Ligne inférieure : copyright · paiements monochromes · made in Morocco ─── -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © <span id="footerYear">2026</span> VMAX Parfums — Tous droits réservés.
+        </p>
+
+        <div class="footer-payment-mono" aria-label="Moyens de paiement acceptés">
+          <span class="pay-logo-mono" title="Visa">
+            <svg width="30" height="12" viewBox="0 0 48 16" aria-label="Visa">
+              <path fill="currentColor" d="M22 0L18 16h-4l3-13c1-2 2-3 5-3zM30 16l3-13c1-2 2-3 5-3l-4 16zM44 0c-3 0-6 1-7 3l-2 9 4-2-1 6h4l3-16zM12 0L8 11 6 0H0v1c3 1 5 2 6 4l3 11h5L24 0z"/>
+            </svg>
+          </span>
+          <span class="pay-logo-mono" title="Mastercard">
+            <svg width="28" height="18" viewBox="0 0 48 32" aria-label="Mastercard">
+              <circle cx="18" cy="16" r="13" fill="currentColor" opacity=".7"/>
+              <circle cx="30" cy="16" r="13" fill="currentColor" opacity=".4"/>
+            </svg>
+          </span>
+          <span class="pay-logo-mono" title="American Express">
+            <svg width="32" height="12" viewBox="0 0 48 16" aria-label="Amex">
+              <text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="9" fill="currentColor" letter-spacing="0.3">AMEX</text>
+            </svg>
+          </span>
+          <span class="pay-logo-mono" title="CMI">
+            <svg width="28" height="12" viewBox="0 0 48 16" aria-label="CMI">
+              <text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="9" fill="currentColor" letter-spacing="0.4">CMI</text>
+            </svg>
+          </span>
+          <span class="pay-logo-mono" title="Paiement à la livraison">
+            <svg width="28" height="12" viewBox="0 0 48 16" aria-label="COD">
+              <text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="8" fill="currentColor" letter-spacing="0.25">COD</text>
+            </svg>
+          </span>
+        </div>
+
+        <p class="footer-credit-right">
+          <span class="footer-made-in"><span aria-hidden="true">🇲🇦</span> Conçu avec passion au Maroc</span>
+          <span class="footer-credit-sep" aria-hidden="true">|</span>
+          <a href="mentions-legales.html">Mentions légales</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ─── Schema.org JSON-LD (Organization) ─── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "VMAX Parfums",
+      "alternateName": "VMAX",
+      "url": "https://vmax-parfums.ma",
+      "logo": "https://vmax-parfums.ma/images/special1.png",
+      "description": "Maison de parfumerie née de la passion, forgée dans l'excellence. La puissance au masculin.",
+      "telephone": "+212-645-240-352",
+      "email": "contact@vmax-parfums.ma",
+      "sameAs": [
+        "https://www.instagram.com/amine__a_a_a/",
+        "https://www.tiktok.com",
+        "https://www.facebook.com",
+        "https://www.youtube.com"
+      ],
+      "address": [
+        { "@type": "PostalAddress", "streetAddress": "Morocco Mall, Bd de la Corniche", "addressLocality": "Casablanca", "addressCountry": "MA" },
+        { "@type": "PostalAddress", "streetAddress": "Mega Mall, Av. Annakhil, Hay Riad", "addressLocality": "Rabat", "addressCountry": "MA" },
+        { "@type": "PostalAddress", "streetAddress": "Marjane Ménara", "addressLocality": "Marrakech", "addressCountry": "MA" },
+        { "@type": "PostalAddress", "streetAddress": "15 Rue du Faubourg Saint-Honoré", "addressLocality": "Paris", "addressCountry": "FR" },
+        { "@type": "PostalAddress", "streetAddress": "Dubai Mall, Fashion Avenue", "addressLocality": "Dubai", "addressCountry": "AE" }
+      ]
+    }
+    </script>
+  </footer>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- CART DRAWER -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-backdrop" onclick="closeCart()"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>MON PANIER</h3>
+        <button class="cart-close" onclick="closeCart()" aria-label="Fermer le panier">✕</button>
+      </div>
+      <div class="cart-body" id="cartBody">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="cart-total">
+          <span>TOTAL</span>
+          <span id="cartTotal">0 MAD</span>
+        </div>
+        <button class="btn-primary cart-checkout" id="btnCheckout">COMMANDER</button>
+        <p class="cart-secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Paiement 100% sécurisé</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- WISHLIST DRAWER -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="wishlistDrawer" class="wishlist-drawer" aria-hidden="true" role="dialog" aria-label="Mes favoris">
+    <div class="wishlist-backdrop" onclick="closeWishlist()"></div>
+    <div class="wishlist-panel">
+      <div class="cart-header">
+        <h3>MES FAVORIS</h3>
+        <button class="cart-close" onclick="closeWishlist()" aria-label="Fermer les favoris">✕</button>
+      </div>
+      <div class="cart-body" id="wishlistBody">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- TOAST -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- COOKIE BANNER -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="cookieBanner" class="cookie-banner" hidden>
+    <p>VMAX utilise des cookies pour améliorer votre expérience. En continuant, vous acceptez notre politique de confidentialité.</p>
+    <div class="cookie-btns">
+      <button class="btn-primary" onclick="acceptCookies()">ACCEPTER</button>
+      <button class="btn-ghost cookie-decline" onclick="acceptCookies()">REFUSER</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- BACK TO TOP -->
+  <!-- ═══════════════════════════════════════ -->
+  <button id="backToTop" class="back-to-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- VMAX MODAL BOUTIQUES -->
+  <div class="stores-modal-overlay"
+       id="storesModalOverlay"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="storesModalTitle"
+       hidden>
+    <div class="stores-modal" role="document">
+      <div class="sm-header">
+        <div>
+          <div class="sm-tag">— Nos points de vente</div>
+          <h2 class="sm-title" id="storesModalTitle">Trouvez <em>VMAX</em></h2>
+        </div>
+        <button class="sm-close" id="storesModalClose" aria-label="Fermer la fenêtre des boutiques">✕</button>
+      </div>
+      <div class="sm-filters" role="group" aria-label="Filtrer les boutiques">
+        <button class="sm-fbtn active" data-filter="all"   onclick="filterStoresModal('all', this)">Tous</button>
+        <button class="sm-fbtn"        data-filter="open"  onclick="filterStoresModal('open', this)">Ouverts</button>
+        <button class="sm-fbtn"        data-filter="maroc" onclick="filterStoresModal('maroc', this)">Maroc</button>
+        <button class="sm-fbtn"        data-filter="intl"  onclick="filterStoresModal('intl', this)">International</button>
+      </div>
+      <div class="sm-list" id="storesModalList" role="list" aria-live="polite"></div>
+      <div class="sm-footer">
+        <span class="sm-live-dot" aria-hidden="true"></span>
+        <span>Horaires en temps réel · fuseau horaire local</span>
+      </div>
+    </div>
+  </div>
+
+  <script>window.scrollTo(0,0);</script>
+  <script src="script.js"></script>
+</body>
+</html>

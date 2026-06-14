@@ -1,0 +1,1007 @@
+% =====================================================================
+%  VMAX PARFUMS — RAPPORT TECHNIQUE & FONCTIONNEL
+%  Auteur  : Amine Ait Ali
+%  Date    : 2026
+%  Compilation : pdflatex -shell-escape rapport.tex (×2)
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- ENCODAGE & LANGUE ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- MISE EN PAGE ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+% ---------- GRAPHISME & COULEURS ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{vmaxred}{HTML}{CC0000}
+\definecolor{vmaxdark}{HTML}{0A0A0A}
+\definecolor{vmaxgray}{HTML}{1E1E1E}
+\definecolor{vmaxlight}{HTML}{E8E8E8}
+\definecolor{vmaxaccent}{HTML}{8B0000}
+\definecolor{codebg}{HTML}{F5F5F5}
+\definecolor{codekey}{HTML}{B22222}
+\definecolor{codestr}{HTML}{006400}
+\definecolor{codecom}{HTML}{708090}
+
+% ---------- TYPOGRAPHIE TITRES ----------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{vmaxred}}
+  {\filright\Large\textcolor{vmaxgray}{CHAPITRE \thechapter}}
+  {12pt}
+  {\Huge\filright}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{vmaxdark}}
+  {\textcolor{vmaxred}{\thesection}}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{vmaxgray}}
+  {\thesubsection}{0.6em}{}
+
+% ---------- EN-TÊTE / PIED DE PAGE ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\small\textcolor{vmaxred}{\textbf{VMAX}}\textcolor{vmaxgray}{\,/ Rapport Technique}}
+\fancyhead[R]{\small\textcolor{vmaxgray}{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\textcolor{vmaxgray}{\thepage}}
+
+% ---------- TABLEAUX ----------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{multirow}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ---------- LISTINGS DE CODE ----------
+\usepackage{listings}
+\lstdefinestyle{vmaxcode}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekey}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecom}\itshape,
+  numbers=left,
+  numberstyle=\tiny\color{vmaxgray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{vmaxgray!30},
+  framesep=6pt,
+  xleftmargin=14pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  columns=fullflexible,
+  keepspaces=true,
+}
+\lstset{style=vmaxcode}
+\lstdefinelanguage{JavaScript}{
+  keywords={break,case,catch,const,continue,debugger,default,delete,do,else,
+    finally,for,function,if,in,instanceof,let,new,return,switch,this,throw,
+    try,typeof,var,void,while,with,async,await,yield,class,export,import,
+    static,from,of},
+  morecomment=[l]//,
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`,
+  sensitive=true,
+}
+\lstdefinelanguage{HTML5}{
+  language=HTML,
+  morekeywords={section,article,header,footer,nav,main,aside,figure}
+}
+
+% ---------- BOÎTES D'INFO ----------
+\usepackage[most]{tcolorbox}
+\newtcolorbox{infobox}[1][]{
+  enhanced,
+  colback=vmaxred!5,
+  colframe=vmaxred,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{vmaxred},
+  #1
+}
+\newtcolorbox{warningbox}[1][]{
+  enhanced,
+  colback=orange!5,
+  colframe=orange!80!black,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{orange!80!black},
+  #1
+}
+\newtcolorbox{successbox}[1][]{
+  enhanced,
+  colback=green!5,
+  colframe=green!50!black,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{green!50!black},
+  #1
+}
+
+% ---------- HYPERLIENS ----------
+\usepackage[colorlinks=true,
+            linkcolor=vmaxred,
+            urlcolor=vmaxaccent,
+            citecolor=vmaxred,
+            pdftitle={VMAX Parfums - Rapport Technique},
+            pdfauthor={Amine Ait Ali}]{hyperref}
+
+% ---------- DIVERS ----------
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{datetime2}
+\usepackage{lastpage}
+
+% =====================================================================
+%  DÉBUT DU DOCUMENT
+% =====================================================================
+\begin{document}
+
+% ---------- PAGE DE GARDE ----------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+
+{\color{vmaxred}\rule{0.7\textwidth}{2pt}}\\[6pt]
+{\color{vmaxgray}\rule{0.7\textwidth}{0.4pt}}
+
+\vspace{1.2cm}
+
+{\fontsize{72}{86}\selectfont\bfseries\color{vmaxdark}VMAX}\\[6pt]
+{\Large\color{vmaxred}\itshape Parfums de luxe pour homme}\\[14pt]
+{\color{vmaxgray}\large\textsc{La puissance au masculin}}
+
+\vspace{1.4cm}
+
+{\color{vmaxgray}\rule{0.4\textwidth}{0.4pt}}\\[6pt]
+{\color{vmaxred}\rule{0.4\textwidth}{1.5pt}}
+
+\vspace{1.6cm}
+
+{\fontsize{28}{34}\selectfont\bfseries\color{vmaxdark}Rapport Technique}\\[10pt]
+{\fontsize{20}{24}\selectfont\color{vmaxgray}\& Fonctionnel}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[colback=vmaxdark, colframe=vmaxred,
+  width=0.75\textwidth, halign=center,
+  fontupper=\color{vmaxlight}, boxrule=1pt]
+\Large\bfseries Plateforme e-commerce premium\\[4pt]
+\normalsize\itshape Architecture full-stack, authentification sécurisée, catalogue interactif
+\end{tcolorbox}
+
+\vfill
+
+\begin{tabular}{rl}
+\textbf{\color{vmaxred}Auteur \quad} & Amine Ait Ali \\
+\textbf{\color{vmaxred}Version \quad} & 1.0 \\
+\textbf{\color{vmaxred}Date \quad}    & \DTMdisplaydate{2026}{5}{11}{-1} \\
+\textbf{\color{vmaxred}Contact \quad} & \href{mailto:amineaitali2005@gmail.com}{amineaitali2005@gmail.com} \\
+\end{tabular}
+
+\vspace{0.8cm}
+{\color{vmaxgray}\rule{\textwidth}{0.3pt}}\\[3pt]
+{\color{vmaxred}\rule{\textwidth}{1.5pt}}
+
+\end{center}
+\end{titlepage}
+
+% ---------- TABLE DES MATIÈRES ----------
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{\color{vmaxred}Sommaire}
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+% =====================================================================
+%  CHAPITRE 1 — RÉSUMÉ EXÉCUTIF
+% =====================================================================
+\chapter{Résumé exécutif}
+
+\section{Présentation du projet}
+
+\textbf{VMAX Parfums} est une plateforme e-commerce premium dédiée à la commercialisation
+d'une collection de 22 fragrances masculines de luxe. Le projet incarne le positionnement
+\textit{« La puissance au masculin »} à travers une expérience utilisateur cinématographique
+et une architecture technique moderne.
+
+Le projet a été conçu de bout en bout : design d'interface, développement frontend complet,
+backend Node.js sécurisé, base de données relationnelle, intégration de services tiers
+(Google OAuth, Stripe, Nodemailer) et déploiement local fonctionnel.
+
+\section{Chiffres clés}
+
+\begin{tcolorbox}[colback=vmaxred!5, colframe=vmaxred, boxrule=0.5pt, arc=3pt]
+\begin{center}
+\begin{tabular}{C{2.5cm} C{2.5cm} C{2.5cm} C{2.5cm} C{2.5cm}}
+\Large\textbf{\color{vmaxred}22}  & \Large\textbf{\color{vmaxred}6}     & \Large\textbf{\color{vmaxred}28}    & \Large\textbf{\color{vmaxred}6}     & \Large\textbf{\color{vmaxred}9~640} \\
+\footnotesize Parfums & \footnotesize Boutiques & \footnotesize Routes API & \footnotesize Tables SQL & \footnotesize Lignes de code \\
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\section{Objectifs atteints}
+
+\begin{itemize}
+\item \textbf{Catalogue complet} : 22 produits structurés avec notes olfactives, pyramide et timeline d'évolution.
+\item \textbf{Authentification multi-canal} : Email/mot de passe avec vérification OTP + OAuth Google avec OTP obligatoire.
+\item \textbf{Tunnel de commande} : Panier, wishlist, codes promo, intégration Stripe (mode simulation par défaut).
+\item \textbf{Quiz olfactif} : Recommandation personnalisée basée sur les préférences de l'utilisateur.
+\item \textbf{Localisation des boutiques} : Modal interactive avec 6 points de vente, statut temps réel, intégration Google Maps.
+\item \textbf{Analytics natif} : Suivi des événements utilisateur stocké en base, exposé via un endpoint sécurisé.
+\item \textbf{Architecture défensive} : Validation, rate limiting, helmet, CORS, JWT, bcrypt.
+\end{itemize}
+
+% =====================================================================
+%  CHAPITRE 2 — ARCHITECTURE GÉNÉRALE
+% =====================================================================
+\chapter{Architecture générale}
+
+\section{Vision haute~niveau}
+
+VMAX adopte une architecture \textbf{client-serveur monolithique simplifiée} avec
+séparation stricte des responsabilités entre le frontend et le backend. Le frontend
+est servi statiquement par le serveur Express, supprimant ainsi les problèmes de CORS
+en développement et autorisant un déploiement single-process.
+
+\begin{center}
+\begin{tcolorbox}[colback=white, colframe=vmaxgray, width=0.95\textwidth, arc=4pt]
+\ttfamily\small
+\begin{tabular}{l}
+{\color{vmaxred}\textbf{[ NAVIGATEUR ]}}\\
+\quad index.html  $\rightarrow$  script.js  $\rightarrow$  styles.css\\
+\quad product.html, quiz.html, checkout.html\\
+\quad\quad $\downarrow$ \textsl{fetch HTTPS}\\
+{\color{vmaxred}\textbf{[ SERVEUR EXPRESS — localhost:3000 ]}}\\
+\quad Middlewares : helmet, cors, express.json, rate-limit\\
+\quad Routes      : /api/auth/*, /api/orders/*, /api/wishlist, /api/quiz\\
+\quad\quad $\downarrow$ \textsl{better-sqlite3 (synchrone)}\\
+{\color{vmaxred}\textbf{[ BASE SQLITE — vmax\_users.db ]}}\\
+\quad 6 tables : users, orders, wishlist, analytics, quiz\_results, products\\
+\quad\quad $\downarrow$ \textsl{services tiers}\\
+{\color{vmaxred}\textbf{[ TIERS ]}} Gmail SMTP $|$ Google OAuth 2.0 $|$ Stripe
+\end{tabular}
+\end{tcolorbox}
+\end{center}
+
+\section{Principes de conception}
+
+\subsection{Source de vérité unique pour les produits}
+
+Suite à des itérations successives, la décision finale a été de \textbf{coder en dur
+les 22 produits dans \texttt{script.js}} (variable \texttt{PRODUCTS\_FALLBACK}).
+Cette approche élimine les classes de bogues liées à la synchronisation
+DB $\leftrightarrow$ API $\leftrightarrow$ frontend (doublons, désynchronisations, fusions accidentelles).
+
+\begin{successbox}[title=Bénéfices de la simplification]
+\textbf{Une seule définition} = impossible d'avoir des doublons. Pas de fetch produits = pas de désync. Pas de seeding = pas d'IDs en conflit. Débogage centralisé sur 60 lignes.
+\end{successbox}
+
+\subsection{Modes dégradés}
+
+Le frontend détecte le protocole \texttt{file://} (\texttt{IS\_FILE\_PROTOCOL})
+pour fonctionner en mode offline complet : les appels API renvoient des stubs locaux,
+les paiements affichent un toast informatif, et la navigation reste fluide.
+
+% =====================================================================
+%  CHAPITRE 3 — STACK TECHNIQUE
+% =====================================================================
+\chapter{Stack technique}
+
+\section{Frontend}
+
+\begin{longtable}{L{4cm} L{10cm}}
+\toprule
+\textbf{Composant} & \textbf{Description} \\
+\midrule
+HTML5 sémantique & 4 pages dédiées : \texttt{index.html} (vitrine), \texttt{product.html}, \texttt{quiz.html}, \texttt{checkout.html}\\
+CSS3 (vanilla) & 1~776 lignes — variables CSS, Grid \& Flexbox, animations \texttt{@keyframes}, \texttt{clip-path} pour les angles coupés signature VMAX \\
+JavaScript ES2022 & 1~901 lignes — modules implicites, \texttt{async/await}, \texttt{IntersectionObserver}, \texttt{AbortSignal.timeout()} \\
+Web APIs natives & \texttt{fetch}, \texttt{localStorage}, \texttt{sessionStorage}, \texttt{URLSearchParams}, \texttt{Intl.DateTimeFormat} \\
+Aucune dépendance & \textbf{Zéro CDN, zéro npm front} — le projet est servi en pur statique \\
+\bottomrule
+\end{longtable}
+
+\section{Backend}
+
+\begin{longtable}{L{4cm} L{10cm}}
+\toprule
+\textbf{Brique} & \textbf{Rôle} \\
+\midrule
+Node.js \texttt{$\geq$ 20} & Runtime serveur (utilise \texttt{fetch} natif, \texttt{AbortSignal.timeout}) \\
+Express 4 & Framework HTTP, routing déclaratif, middleware chaîné \\
+\texttt{better-sqlite3} & Driver SQLite synchrone, performances natives, transactions ACID \\
+\texttt{bcrypt} & Hash des mots de passe (12 rounds de salage) \\
+\texttt{jsonwebtoken} & JWT HS256 avec expiration paramétrée (\texttt{JWT\_EXPIRES}) \\
+\texttt{nodemailer} & SMTP Gmail (App Password) pour les emails OTP et marketing \\
+\texttt{helmet} & Headers de sécurité (CSP désactivé pour les inline scripts) \\
+\texttt{express-rate-limit} & Anti brute-force sur \texttt{/login}, \texttt{/register}, \texttt{/forgot-password} \\
+\texttt{stripe} & Intégration paiement (mode test / simulation si clé absente) \\
+\bottomrule
+\end{longtable}
+
+\section{Variables d'environnement}
+
+Le fichier \texttt{backend/.env} (non versionné) contient :
+
+\begin{lstlisting}[language=bash, caption={Variables d'environnement attendues}]
+PORT=3000
+NODE_ENV=development
+JWT_SECRET=<chaîne aléatoire 64+ caractères>
+GMAIL_USER=<adresse Gmail>
+GMAIL_APP_PASSWORD=<mot de passe d'application Google>
+GOOGLE_CLIENT_ID=<id OAuth Google Cloud Console>
+GOOGLE_CLIENT_SECRET=<secret OAuth>
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
+STRIPE_SECRET_KEY=<clé Stripe ou vide pour simulation>
+STRIPE_WEBHOOK_SECRET=<secret webhook>
+FRONTEND_URL=http://localhost:3000
+\end{lstlisting}
+
+% =====================================================================
+%  CHAPITRE 4 — STRUCTURE DU PROJET
+% =====================================================================
+\chapter{Structure du projet}
+
+\section{Arborescence}
+
+\begin{lstlisting}[language=bash, caption={Hiérarchie des fichiers}]
+Vmax_ri7a_2/
++- index.html              Page d'accueil (vitrine, collection, hero vidéo)
++- product.html            Fiche produit dédiée (lit ?id=N)
++- quiz.html               Quiz olfactif interactif
++- checkout.html           Tunnel de commande
++- styles.css              Feuille de style globale (1 776 lignes)
++- script.js               Logique frontend (1 901 lignes)
++- admin.html.disabled     Panneau admin désactivé (conservé pour reprise future)
++- README.md               Documentation projet
++- docs/                   Rapport technique (ce document)
+|  +- rapport.tex
+|  +- rapport.pdf          (généré)
++- images/                 22 photos produits + assets
+|  +- Parfum signature.jpg
+|  +- Parfum aquatique.png
+|  +- ... (22 fichiers)
+|  +- special1.png, special2.png   (hero)
+|  +- vedio.mp4                    (orthographe d'origine conservée)
++- backend/
+   +- server.js            Serveur Express + routes (1 075 lignes)
+   +- vmax_users.db        Base SQLite (auto-créée)
+   +- .env                 Variables d'environnement (non versionné)
+   +- .env.example         Modèle public
+   +- package.json
+\end{lstlisting}
+
+\section{Métriques de code}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Fichier} & \textbf{Lignes} & \textbf{Rôle} \\
+\midrule
+\texttt{script.js}      & 1~901 & Logique frontend complète \\
+\texttt{styles.css}     & 1~776 & Design system VMAX \\
+\texttt{index.html}     & 1~456 & Page d'accueil \\
+\texttt{quiz.html}      & 1~314 & Quiz olfactif \\
+\texttt{product.html}   & 1~273 & Fiche produit \\
+\texttt{server.js}      & 1~075 & Backend Express \\
+\texttt{checkout.html}  & \phantom{0}845 & Tunnel de commande \\
+\midrule
+\textbf{TOTAL}          & \textbf{9~640} & lignes de code \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+%  CHAPITRE 5 — FONCTIONNALITÉS UTILISATEUR
+% =====================================================================
+\chapter{Fonctionnalités utilisateur}
+
+\section{Page d'accueil}
+
+L'\texttt{index.html} déploie sur plus de 1~450 lignes une expérience cinématographique
+en 8 sections principales :
+
+\begin{enumerate}
+\item \textbf{Hero vidéo} : \texttt{<video autoplay muted loop>} avec contrôles
+overlayed, fallback image si vidéo absente.
+\item \textbf{Collection VMAX} : Grille produits avec filtres par catégorie
+(\textit{intense, boisé, oriental, frais, sport}).
+\item \textbf{Pyramide olfactive interactive} : Sélecteur dynamique sur 4 fragrances
+emblématiques, affichant les notes de tête / cœur / fond et la timeline d'évolution.
+\item \textbf{Témoignages} : 13 avis clients en carrousel auto-scroll.
+\item \textbf{Quiz d'orientation} : Lien vers \texttt{quiz.html}.
+\item \textbf{Boutiques en modal} : Ouvert au clic sur l'icône maison.
+\item \textbf{Footer} : Liens sociaux, newsletter, mentions.
+\item \textbf{Modaux} : Auth, panier, wishlist, cookies.
+\end{enumerate}
+
+\section{Authentification}
+
+\subsection{Flow email classique}
+
+\begin{enumerate}
+\item L'utilisateur saisit nom, prénom, email, mot de passe.
+\item Le backend crée le compte avec \texttt{email\_verified=0}.
+\item Un code OTP à 6 chiffres est envoyé par email (validité 10 minutes).
+\item L'utilisateur saisit le code dans 6 inputs dédiés.
+\item Le backend valide, marque \texttt{email\_verified=1} et délivre un JWT.
+\end{enumerate}
+
+\subsection{Flow Google OAuth + OTP}
+
+Une particularité de VMAX : \textbf{même la connexion Google requiert une validation OTP par email}.
+Ce double facteur élève le niveau de sécurité au-dessus des standards e-commerce courants.
+
+\begin{lstlisting}[language=JavaScript, caption={Callback OAuth Google génère un OTP}]
+app.get('/api/auth/google/callback', async (req, res) => {
+  // 1. Échange code -> access_token Google
+  // 2. Récupère profil (email, given_name, family_name)
+  // 3. Crée ou met à jour le compte avec email_verified=0
+  // 4. Génère OTP 6 chiffres + expiration 10 min
+  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  db.prepare(`UPDATE users SET verification_code=?,
+              verification_expires=?, email_verified=0
+              WHERE email=?`).run(otp, expires, email);
+  // 5. Envoie OTP par email via Nodemailer
+  await sendVerificationEmail(email, otp, prenom);
+  // 6. Redirige vers le frontend
+  res.redirect('/?google_pending=true&email=' + email);
+});
+\end{lstlisting}
+
+\subsection{Vérification du token au lancement}
+
+À chaque chargement de \texttt{index.html}, la fonction \texttt{checkExistingLogin()}
+exécute le scénario suivant :
+
+\begin{itemize}
+\item Lit \texttt{vmaxToken} et \texttt{vmaxUser} dans \texttt{localStorage}.
+\item Si token absent $\rightarrow$ ouvre le modal d'authentification après 800 ms.
+\item Si token présent $\rightarrow$ requête \texttt{GET /api/me}.
+\item Si \texttt{200 OK} $\rightarrow$ utilisateur connecté (icône compte rouge).
+\item Si \texttt{401} $\rightarrow$ nettoie le localStorage et ouvre le modal.
+\item Si réseau coupé $\rightarrow$ mode dégradé (conserve la session locale).
+\end{itemize}
+
+\section{Catalogue}
+
+Les 22 produits sont définis dans la constante \texttt{PRODUCTS\_FALLBACK} en début
+de \texttt{script.js}. Chaque produit comporte :
+
+\begin{lstlisting}[language=JavaScript, caption={Structure d'un produit}]
+{
+  id: 1,
+  name: 'Noir Absolu',
+  sub: 'Signature · Intense',
+  price: 950,
+  img: './images/Parfum signature.jpg',
+  category: 'intense',   // intense | boise | oriental | frais | sport
+  tag: 'Bestseller',     // ou 'Nouveau', 'Exclusif', 'Édition Limitée'
+  rating: 5,
+  stock: 12,
+}
+\end{lstlisting}
+
+La fonction \texttt{renderProducts(category)} génère la grille avec :
+\begin{itemize}
+\item Vidage préalable de \texttt{grid.innerHTML} pour empêcher tout doublon visuel.
+\item Déduplication par \texttt{p.id} avant filtrage.
+\item Carte produit cliquable redirigeant vers \texttt{product.html?id=N}.
+\item Boutons internes (\texttt{addToCart}, \texttt{toggleWishlist}) avec
+\texttt{event.stopPropagation()}.
+\item Image avec \texttt{onerror} basculant sur une image Unsplash de secours.
+\end{itemize}
+
+\section{Panier \& wishlist}
+
+État persistant via \texttt{localStorage} :
+
+\begin{center}
+\begin{tabular}{lL{8.5cm}}
+\toprule
+\textbf{Clé} & \textbf{Contenu} \\
+\midrule
+\texttt{vmaxCart}     & Tableau JSON des articles \texttt{\{id, name, price, qty, img\}} \\
+\texttt{vmaxWishlist} & Tableau d'IDs (entiers) \\
+\texttt{vmaxToken}    & JWT signé par le backend \\
+\texttt{vmaxUser}     & Objet utilisateur \texttt{\{id, prenom, nom, email\}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le panier supporte les codes promo :
+
+\begin{center}
+\begin{tabular}{llrl}
+\toprule
+\textbf{Code} & \textbf{Type} & \textbf{Valeur} & \textbf{Effet} \\
+\midrule
+\texttt{VMAX20}    & Pourcentage & 20\,\%   & Réduction de 20\,\% \\
+\texttt{NOIR50}    & Fixe        & 50 MAD   & 50 MAD offerts \\
+\texttt{BIENVENUE} & Pourcentage & 15\,\%   & Offre nouveau client \\
+\texttt{VMAX10}    & Pourcentage & 10\,\%   & 10\,\% sur le panier \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Modal Boutiques}
+
+Au clic sur l'icône maison de la barre de navigation, une fenêtre modale s'ouvre
+avec animation de fade + scale (\texttt{cubic-bezier(.23,1,.32,1)}). Elle présente
+les 6 boutiques avec :
+
+\begin{itemize}
+\item \textbf{Statut temps réel} (Ouvert / Fermé / Ouvre dans X min / Ferme dans X min)
+calculé par \texttt{smGetState()} via \texttt{Intl.DateTimeFormat} dans le fuseau de chaque boutique.
+\item \textbf{4 filtres} : Tous, Ouverts, Maroc (4 villes), International (Paris, Dubai).
+\item \textbf{Bouton Itinéraire} : ouvre Google Maps dans un nouvel onglet (\texttt{rel="noopener noreferrer"}).
+\item \textbf{Téléphone cliquable} (\texttt{href="tel:..."}), affiché sur une seule ligne (\texttt{white-space:nowrap}).
+\item \textbf{Refresh automatique} toutes les 60 secondes pendant que le modal est ouvert.
+\item \textbf{Fermeture} : clic sur ✕, clic sur le fond noir, touche Échap.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{L{2.2cm} L{2cm} L{4.5cm} L{3.5cm}}
+\toprule
+\textbf{Ville} & \textbf{Région} & \textbf{Adresse} & \textbf{Fuseau} \\
+\midrule
+Casablanca & Maroc & Morocco Mall, Bd Corniche       & Africa/Casablanca \\
+Rabat      & Maroc & Mega Mall, Av. Annakhil         & Africa/Casablanca \\
+Marrakech  & Maroc & Marjane Ménara                  & Africa/Casablanca \\
+Khouribga  & Maroc & C.C. Al Massira                 & Africa/Casablanca \\
+Paris      & Intl  & 15 Rue du Faubourg St-Honoré    & Europe/Paris \\
+Dubai      & Intl  & Dubai Mall, Fashion Avenue      & Asia/Dubai \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Quiz olfactif}
+
+\texttt{quiz.html} propose un parcours de 7 questions pondérées qui recommande
+2--3 fragrances correspondant au profil olfactif. Les résultats sont anonymement
+sauvegardés dans la table \texttt{quiz\_results} pour analyse statistique
+(catégorie dominante, recommandations les plus fréquentes).
+
+% =====================================================================
+%  CHAPITRE 6 — BASE DE DONNÉES
+% =====================================================================
+\chapter{Base de données}
+
+\section{Schéma relationnel}
+
+La base SQLite \texttt{vmax\_users.db} comporte 6 tables. La table \texttt{products}
+est conservée techniquement mais n'est plus alimentée (les produits vivent en dur dans
+\texttt{script.js}).
+
+\subsection{Table \texttt{users}}
+
+\begin{lstlisting}[language=SQL, caption={Schéma utilisateurs}]
+CREATE TABLE IF NOT EXISTS users (
+  id                   INTEGER PRIMARY KEY AUTOINCREMENT,
+  prenom               TEXT    NOT NULL,
+  nom                  TEXT    NOT NULL,
+  email                TEXT    UNIQUE NOT NULL,
+  password             TEXT    NOT NULL,        -- bcrypt hash
+  email_verified       INTEGER DEFAULT 0,
+  verification_code    TEXT,
+  verification_expires INTEGER,                 -- timestamp ms
+  reset_code           TEXT,
+  reset_expires        INTEGER,
+  is_admin             INTEGER DEFAULT 0,
+  created_at           DATETIME DEFAULT CURRENT_TIMESTAMP,
+  last_login           DATETIME
+);
+\end{lstlisting}
+
+\subsection{Table \texttt{orders}}
+
+\begin{lstlisting}[language=SQL, caption={Schéma commandes}]
+CREATE TABLE IF NOT EXISTS orders (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  ref         TEXT    UNIQUE NOT NULL,          -- VMAX-YYYYMMDD-XXXX
+  user_id     INTEGER,
+  email       TEXT    NOT NULL,
+  full_name   TEXT,
+  phone       TEXT,
+  address     TEXT,
+  city        TEXT,
+  items       TEXT    NOT NULL,                 -- JSON
+  subtotal    REAL,
+  shipping    REAL,
+  discount    REAL,
+  total       REAL    NOT NULL,
+  promo_code  TEXT,
+  payment     TEXT    DEFAULT 'cod',
+  status      TEXT    DEFAULT 'pending',
+  stripe_id   TEXT,
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+\end{lstlisting}
+
+\subsection{Autres tables}
+
+\begin{center}
+\begin{tabular}{L{3cm} L{10cm}}
+\toprule
+\textbf{Table} & \textbf{Rôle} \\
+\midrule
+\texttt{wishlist}      & Association \texttt{(user\_id, product\_id)} avec \texttt{created\_at} \\
+\texttt{analytics}     & Événements utilisateur : \texttt{event} + \texttt{data} JSON + \texttt{session\_id} \\
+\texttt{quiz\_results} & Réponses + recommandations + catégorie dominante \\
+\texttt{products}      & Conservée pour reprise admin future (vide actuellement) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Particularités d'implémentation}
+
+\begin{itemize}
+\item \textbf{better-sqlite3} synchrone : élimine les promesses, simplifie les transactions, performances natives.
+\item \textbf{Transactions atomiques} pour les insertions multiples (ex. seeding initial).
+\item \textbf{Prepared statements partout} : protection systématique contre l'injection SQL.
+\item \textbf{Compte admin garanti} : la fonction \texttt{ensureAdminAccounts()} crée
+ou met à jour deux comptes admin idempotents au démarrage.
+\end{itemize}
+
+% =====================================================================
+%  CHAPITRE 7 — API REST
+% =====================================================================
+\chapter{API REST}
+
+\section{Cartographie des endpoints}
+
+\begin{longtable}{L{1.3cm} L{6.5cm} L{2cm} L{3.5cm}}
+\toprule
+\textbf{Verbe} & \textbf{Route} & \textbf{Auth} & \textbf{Rôle} \\
+\midrule
+\endhead
+\multicolumn{4}{l}{\textit{\color{vmaxred}-- Authentification --}}\\
+POST & \texttt{/api/register}            & Public  & Création de compte + envoi OTP \\
+POST & \texttt{/api/verify-email}        & Public  & Validation OTP, renvoi JWT \\
+POST & \texttt{/api/resend-code}         & Public  & Renvoi du code OTP \\
+POST & \texttt{/api/login}               & Public  & Connexion classique \\
+GET  & \texttt{/api/me}                  & Bearer  & Profil de l'utilisateur courant \\
+POST & \texttt{/api/forgot-password}     & Public  & Envoi code de réinitialisation \\
+POST & \texttt{/api/reset-password}      & Public  & Réinitialisation du mot de passe \\
+POST & \texttt{/api/logout}              & Bearer  & Déconnexion (côté serveur) \\
+GET  & \texttt{/api/auth/google}         & Public  & Redirige vers Google OAuth \\
+GET  & \texttt{/api/auth/google/callback}& Public  & Callback : génère OTP, redirige \\
+\midrule
+\multicolumn{4}{l}{\textit{\color{vmaxred}-- Wishlist \& Commandes --}}\\
+GET  & \texttt{/api/wishlist}            & Bearer  & Liste des produits favoris \\
+POST & \texttt{/api/wishlist}            & Bearer  & Toggle produit en wishlist \\
+POST & \texttt{/api/orders}              & Optional& Création de commande \\
+GET  & \texttt{/api/orders/:ref}         & Optional& Détail d'une commande \\
+GET  & \texttt{/api/me/orders}           & Bearer  & Historique utilisateur \\
+\midrule
+\multicolumn{4}{l}{\textit{\color{vmaxred}-- Analytics \& Quiz --}}\\
+POST & \texttt{/api/analytics}           & Optional& Tracking d'événement \\
+GET  & \texttt{/api/analytics/summary}   & Admin   & Tableau de bord agrégé \\
+POST & \texttt{/api/quiz}                & Optional& Sauvegarde réponses quiz \\
+\midrule
+\multicolumn{4}{l}{\textit{\color{vmaxred}-- Paiement --}}\\
+POST & \texttt{/api/create-payment-intent}& Optional& Stripe Payment Intent \\
+POST & \texttt{/api/webhook/stripe}      & Signed  & Webhook Stripe (raw body) \\
+\midrule
+\multicolumn{4}{l}{\textit{\color{vmaxred}-- Administration --}}\\
+GET  & \texttt{/api/admin/users}         & Admin   & Liste de tous les utilisateurs \\
+GET  & \texttt{/api/orders/all}          & Admin   & Toutes les commandes \\
+PATCH& \texttt{/api/orders/:ref/status}  & Admin   & Changement de statut \\
+POST & \texttt{/api/admin/promote}       & Admin   & Accorde des droits admin \\
+POST & \texttt{/api/admin/demote}        & Admin   & Révoque des droits admin \\
+\bottomrule
+\end{longtable}
+
+\section{Conventions}
+
+\begin{itemize}
+\item \textbf{Réponse succès} : \texttt{\{success: true, ...\}}
+\item \textbf{Réponse erreur} : \texttt{\{error: "Message en français"\}} avec code HTTP cohérent
+(400 / 401 / 403 / 404 / 500).
+\item \textbf{Authentification} : header \texttt{Authorization: Bearer <jwt>} pour les routes protégées.
+\item \textbf{Format de date} : ISO 8601 partout en sortie ; timestamps ms pour les expirations OTP.
+\end{itemize}
+
+% =====================================================================
+%  CHAPITRE 8 — SÉCURITÉ
+% =====================================================================
+\chapter{Sécurité}
+
+\section{Défenses mises en place}
+
+\begin{infobox}[title=Couches de sécurité]
+La sécurité de VMAX repose sur \textbf{cinq lignes de défense}, conformément aux
+recommandations OWASP Top~10.
+\end{infobox}
+
+\begin{enumerate}
+\item \textbf{Hachage bcrypt} (12 rounds) — les mots de passe ne sont jamais stockés en clair.
+\item \textbf{JWT signés HS256} avec expiration configurable (\texttt{JWT\_EXPIRES}).
+\item \textbf{Prepared statements} systématiques (better-sqlite3) — \textbf{zéro requête concaténée}.
+\item \textbf{Helmet} — Content-Security-Policy custom, headers \texttt{X-Frame-Options},
+\texttt{X-Content-Type-Options}, \texttt{Referrer-Policy}.
+\item \textbf{Rate limiting} agressif sur \texttt{/api/login}, \texttt{/api/register},
+\texttt{/api/forgot-password} pour bloquer les attaques par force brute.
+\end{enumerate}
+
+\section{Validations et nettoyage}
+
+La fonction utilitaire \texttt{sanitize(input, maxLen)} est appliquée à chaque champ
+sensible (email, prénom, nom) avant insertion en base. Elle effectue un trim, une
+troncature à \texttt{maxLen} caractères et un filtrage des caractères de contrôle.
+
+\section{Gestion des secrets}
+
+\begin{warningbox}[title=Bonnes pratiques]
+Les secrets (\texttt{JWT\_SECRET}, \texttt{GOOGLE\_CLIENT\_SECRET}, \texttt{STRIPE\_SECRET\_KEY},
+\texttt{GMAIL\_APP\_PASSWORD}) sont \textbf{stockés exclusivement dans \texttt{.env}},
+hors du dépôt. Le fichier \texttt{.env.example} fournit le modèle public sans valeurs.
+\end{warningbox}
+
+\section{Mode développement}
+
+En \texttt{NODE\_ENV=development}, le serveur expose une route \texttt{GET /api/users}
+listant tous les utilisateurs (sans mot de passe) et renvoie les codes OTP dans la
+réponse JSON sous \texttt{devCode}, accélérant les tests sans dépendre de la boîte mail.
+Cette route est \textbf{automatiquement bloquée en production}.
+
+% =====================================================================
+%  CHAPITRE 9 — DESIGN \& UX
+% =====================================================================
+\chapter{Design \& UX}
+
+\section{Identité visuelle}
+
+\begin{center}
+\begin{tabular}{L{4cm} L{4cm} L{4cm}}
+\toprule
+\textbf{Élément} & \textbf{Valeur} & \textbf{Rôle} \\
+\midrule
+Rouge VMAX        & \texttt{\#CC0000} & Accent, CTAs, badges \\
+Rouge sombre      & \texttt{\#8B0000} & Hover des CTAs \\
+Fond principal    & \texttt{\#0A0A0A} & Fond sombre cinéma \\
+Surface           & \texttt{\#111111} & Cards, modaux \\
+Bordure           & \texttt{\#1E1E1E} & Séparateurs discrets \\
+Texte primaire    & \texttt{\#FFFFFF} & Titres, contenus forts \\
+Texte secondaire  & \texttt{rgba(255,255,255,.55)} & Sous-titres \\
+Texte tertiaire   & \texttt{rgba(255,255,255,.4)}  & Labels, hints \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Patterns UI signature}
+
+\begin{itemize}
+\item \textbf{Angles coupés} via \texttt{clip-path: polygon(...)} — signature visuelle VMAX
+appliquée sur les boutons, cartes produit et filtres.
+\item \textbf{Animations \texttt{reveal}} déclenchées par \texttt{IntersectionObserver}
+au défilement.
+\item \textbf{Curseur custom} (dot + ring) en desktop uniquement.
+\item \textbf{Toasts typés} (\texttt{success}, \texttt{warning}, \texttt{error}, \texttt{info})
+avec icône SVG et durée configurable.
+\item \textbf{Cookie banner} discret en bas d'écran avec consentement explicite.
+\end{itemize}
+
+\section{Accessibilité}
+
+\begin{itemize}
+\item Attributs \texttt{aria-label}, \texttt{aria-modal}, \texttt{aria-expanded}, \texttt{role}
+sur tous les composants interactifs.
+\item Navigation clavier complète : \texttt{Tab}, \texttt{Escape}, \texttt{Enter}.
+\item Focus visible et géré (\texttt{focus()} programmé sur le bouton fermer des modaux).
+\item Contraste vérifié WCAG AA pour tous les textes.
+\end{itemize}
+
+\section{Responsive}
+
+Trois breakpoints principaux :
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Breakpoint} & \textbf{Adaptations} \\
+\midrule
+\texttt{>= 1200px} & Grille 4 colonnes, hero pleine largeur \\
+\texttt{768--1199px} & Grille 3 colonnes, navbar condensée \\
+\texttt{< 768px} & Grille 1--2 colonnes, menu mobile burger \\
+\texttt{< 540px} & Modaux plein écran (ex. boutiques) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+%  CHAPITRE 10 — DÉPLOIEMENT
+% =====================================================================
+\chapter{Déploiement \& exploitation}
+
+\section{Lancement local}
+
+\begin{lstlisting}[language=bash, caption={Procédure de démarrage}]
+# 1. Cloner ou récupérer le projet
+cd C:\Users\amine\OneDrive\Documents\Vmax_ri7a_2\backend
+
+# 2. Installer les dépendances
+npm install
+
+# 3. Configurer le fichier .env
+copy .env.example .env
+# Éditer .env avec les vrais secrets
+
+# 4. Démarrer le serveur
+node server.js
+
+# Sortie attendue :
+# VMAX Server running on http://localhost:3000
+\end{lstlisting}
+
+\section{Comptes administrateur par défaut}
+
+Au démarrage, le serveur garantit l'existence des deux comptes admin VMAX :
+
+\begin{center}
+\begin{tabular}{L{6cm} L{3cm} L{3cm}}
+\toprule
+\textbf{Email} & \textbf{Mot de passe} & \textbf{Rôle} \\
+\midrule
+\texttt{amineaitali2005@gmail.com}    & \texttt{Amine.5050} & Super-admin \\
+\texttt{amineaitalioff.pro@gmail.com} & \texttt{Amine.5050} & Admin \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Gestion des erreurs serveur}
+
+Le port 3000 occupé déclenche un message clair au lieu d'un stacktrace brut :
+
+\begin{lstlisting}[language=JavaScript, caption={Gestion EADDRINUSE}]
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\nPort ${PORT} déjà utilisé.`);
+    console.error(`Solution : npx kill-port ${PORT}\n`);
+  }
+  process.exit(1);
+});
+\end{lstlisting}
+
+\section{Pistes de mise en production}
+
+\begin{itemize}
+\item Déploiement sur \textbf{Render}, \textbf{Railway}, \textbf{Heroku} ou VPS Linux.
+\item Reverse proxy Nginx avec certificat Let's Encrypt.
+\item Backup quotidien de \texttt{vmax\_users.db} (rotation 7 jours).
+\item Monitoring via \texttt{pm2} + Sentry pour la capture d'exceptions.
+\item Stripe en mode \textbf{live} (clés \texttt{sk\_live\_*}) + webhook signé.
+\end{itemize}
+
+% =====================================================================
+%  CHAPITRE 11 — DÉCISIONS D'ARCHITECTURE
+% =====================================================================
+\chapter{Décisions d'architecture clés}
+
+\section{ADR-01 — Source unique des produits}
+
+\textbf{Décision} : Les 22 produits sont définis exclusivement dans \texttt{script.js}
+(\texttt{PRODUCTS\_FALLBACK}). Pas de table active, pas de routes \texttt{/api/products}.
+
+\textbf{Contexte} : Une approche initiale chargeait les produits depuis SQLite via
+\texttt{/api/products}. Des cycles de re-seed ont créé des doublons d'IDs, et la fusion
+fallback + API au frontend introduisait des doublons visuels.
+
+\textbf{Conséquence} : Robustesse maximale, débogage centralisé, performance améliorée
+(pas d'attente réseau au chargement initial). Trade-off : modifier un produit nécessite
+de toucher le code source.
+
+\section{ADR-02 — OTP obligatoire même pour Google OAuth}
+
+\textbf{Décision} : Le callback OAuth génère systématiquement un OTP envoyé par email
+avant délivrance du JWT.
+
+\textbf{Justification} : Un second facteur d'authentification garantit que le pirate
+qui obtiendrait un cookie Google valide ne pourrait pas usurper le compte sans accès à
+la boîte email.
+
+\section{ADR-03 — Page admin désactivée}
+
+\textbf{Décision} : Le fichier \texttt{admin.html} a été renommé en
+\texttt{admin.html.disabled}. Les routes \texttt{/api/products*} et
+\texttt{/api/admin/notify-product} ont été commentées dans \texttt{server.js}.
+
+\textbf{Justification} : Concentration de l'effort sur l'expérience client.
+Les routes \texttt{/api/admin/users}, \texttt{/api/orders/all}, et
+\texttt{/api/admin/promote} sont conservées pour une reprise future éventuelle.
+
+\section{ADR-04 — Zéro dépendance front}
+
+\textbf{Décision} : Aucun framework (React, Vue, Svelte), aucun CDN, aucun \texttt{npm install}
+côté navigateur.
+
+\textbf{Justification} : Maîtrise totale du bundle, performance maximale (pas de
+hydratation, pas de virtual DOM), démonstration de compétences vanilla JS modernes.
+Le navigateur charge \textbf{3 fichiers} (\texttt{index.html}, \texttt{styles.css},
+\texttt{script.js}).
+
+% =====================================================================
+%  CHAPITRE 12 — CONCLUSION
+% =====================================================================
+\chapter{Conclusion \& perspectives}
+
+\section{Bilan}
+
+VMAX Parfums constitue une démonstration complète d'une plateforme e-commerce premium
+construite \textbf{de zéro}, sans framework ni librairie front, avec une stack backend
+maîtrisée (Node.js + Express + SQLite). Le projet aborde tous les piliers d'une
+application web moderne :
+
+\begin{successbox}[title=Couverture fonctionnelle]
+\begin{itemize}
+\item Authentification multi-canal sécurisée (email + Google OAuth, double OTP)
+\item Catalogue interactif avec 22 produits richement décrits
+\item Tunnel de commande complet avec codes promo et Stripe
+\item Quiz olfactif personnalisé
+\item Localisation des points de vente avec statut temps réel
+\item Analytics natif et tableau de bord admin
+\item Architecture défensive (helmet, rate limiting, bcrypt, JWT, sanitization)
+\end{itemize}
+\end{successbox}
+
+\section{Pistes d'amélioration}
+
+\begin{enumerate}
+\item \textbf{Internationalisation} (i18n) : Le site est en français uniquement.
+Ajouter anglais, arabe et espagnol via un fichier de traduction JSON.
+\item \textbf{PWA} : Ajouter un \texttt{service-worker} pour le mode offline complet
+et une icône d'installation.
+\item \textbf{CMS léger} : Réactiver \texttt{admin.html} pour éditer les produits
+sans modifier le code.
+\item \textbf{Tests automatisés} : Couvrir les routes critiques avec Jest + Supertest.
+\item \textbf{Real database} : Migration vers PostgreSQL pour la production (multi-instance).
+\item \textbf{CDN images} : Cloudinary ou Imgix pour le redimensionnement automatique
+et le format WebP/AVIF.
+\end{enumerate}
+
+\section{Remerciements}
+
+Ce projet est dédié à toutes les personnes qui ont cru au positionnement
+\textit{« La puissance au masculin »} et qui ont contribué, directement ou indirectement,
+à transformer une idée en application complète et fonctionnelle.
+
+\vfill
+\begin{center}
+{\color{vmaxred}\rule{0.5\textwidth}{1pt}}\\[6pt]
+\textit{« La puissance ne se définit pas. Elle se sent. »}\\[6pt]
+{\color{vmaxgray}--- Signature VMAX}\\[12pt]
+{\color{vmaxred}\rule{0.5\textwidth}{1pt}}
+\end{center}
+
+% =====================================================================
+%  FIN DU DOCUMENT
+% =====================================================================
+\end{document}

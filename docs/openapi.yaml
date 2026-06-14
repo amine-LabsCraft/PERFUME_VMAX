@@ -1,0 +1,401 @@
+openapi: 3.1.0
+info:
+  title: VMAX Parfums API
+  version: 1.1.0
+  description: |
+    API REST de la plateforme VMAX Parfums.
+    Authentification : Bearer JWT pour les routes protégées.
+  contact:
+    name: Amine Ait Ali
+    email: contact@vmax-parfums.ma
+  license:
+    name: Propriétaire
+servers:
+  - url: http://localhost:3000
+    description: Local
+  - url: https://vmax-parfums.ma
+    description: Production
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+    Success:
+      type: object
+      properties:
+        success: { type: boolean }
+    User:
+      type: object
+      properties:
+        id:       { type: integer }
+        prenom:   { type: string }
+        nom:      { type: string }
+        email:    { type: string, format: email }
+        is_admin: { type: integer, enum: [0, 1] }
+    Order:
+      type: object
+      properties:
+        ref:    { type: string, example: VMAX-123456 }
+        total:  { type: number }
+        status: { type: string, enum: [pending, confirmed, paid, shipped, cancelled] }
+        items:
+          type: array
+          items: { type: object }
+
+paths:
+  /healthz:
+    get:
+      summary: Healthcheck
+      tags: [System]
+      responses:
+        '200':
+          description: Service en bonne santé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:       { type: boolean }
+                  uptime:   { type: number }
+                  services: { type: object }
+
+  /api/register:
+    post:
+      summary: Création de compte
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prenom, nom, email, password]
+              properties:
+                prenom:   { type: string, minLength: 1, maxLength: 50 }
+                nom:      { type: string, minLength: 1, maxLength: 50 }
+                email:    { type: string, format: email }
+                password: { type: string, minLength: 6 }
+      responses:
+        '201': { description: Compte créé, OTP envoyé par email }
+        '400': { description: Champs invalides, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { description: Email déjà utilisé }
+
+  /api/verify-email:
+    post:
+      summary: Validation OTP
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email: { type: string, format: email }
+                code:  { type: string, pattern: '^\d{6}$' }
+      responses:
+        '200': { description: JWT délivré }
+        '400': { description: Code incorrect / expiré }
+        '404': { description: Compte non trouvé }
+
+  /api/login:
+    post:
+      summary: Connexion classique
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:    { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200': { description: Connecté }
+        '401': { description: Identifiants incorrects }
+        '403': { description: Compte non vérifié, OTP renvoyé }
+
+  /api/me:
+    get:
+      summary: Profil utilisateur courant
+      tags: [Auth]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200':
+          description: Profil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  user:    { $ref: '#/components/schemas/User' }
+        '401': { description: Non authentifié }
+
+  /api/logout:
+    post:
+      summary: Déconnexion (révoque le JWT)
+      tags: [Auth]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Token révoqué }
+
+  /api/auth/google:
+    get:
+      summary: Lancer le flux OAuth Google
+      tags: [Auth]
+      responses:
+        '302': { description: Redirige vers accounts.google.com }
+
+  /api/auth/google/callback:
+    get:
+      summary: Callback OAuth Google (génère un OTP)
+      tags: [Auth]
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '302': { description: Redirige vers /?google_pending=true&email=… }
+
+  /api/forgot-password:
+    post:
+      summary: Demande de code de réinitialisation
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '200': { description: Code envoyé (ou réponse générique si email inconnu) }
+
+  /api/reset-password:
+    post:
+      summary: Appliquer un nouveau mot de passe
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code, newPassword]
+              properties:
+                email:       { type: string, format: email }
+                code:        { type: string, pattern: '^\d{6}$' }
+                newPassword: { type: string, minLength: 6 }
+      responses:
+        '200': { description: Mot de passe mis à jour }
+        '400': { description: Code invalide ou expiré }
+
+  /api/orders:
+    post:
+      summary: Créer une commande (total recalculé côté serveur)
+      tags: [Orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items, total, delivery]
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required: [id, qty]
+                    properties:
+                      id:  { type: integer }
+                      qty: { type: integer, minimum: 1, maximum: 50 }
+                subtotal:       { type: number }
+                delivery_cost:  { type: number }
+                discount:       { type: number }
+                total:          { type: number }
+                delivery:
+                  type: object
+                  required: [name, email]
+                payment_method:
+                  type: string
+                  enum: [card, cod]
+      responses:
+        '200': { description: Commande créée }
+        '400': { description: Total falsifié ou données invalides }
+        '429': { description: Rate limit (max 5 commandes/min) }
+
+  /api/orders/{ref}:
+    get:
+      summary: Détail d'une commande
+      tags: [Orders]
+      parameters:
+        - name: ref
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Commande trouvée }
+        '404': { description: Commande inconnue }
+
+  /api/me/orders:
+    get:
+      summary: Historique des commandes de l'utilisateur
+      tags: [Orders]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Liste des commandes }
+
+  /api/me/export-data:
+    get:
+      summary: Export RGPD des données personnelles
+      tags: [GDPR]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200':
+          description: Téléchargement JSON
+          content:
+            application/json: {}
+
+  /api/me/account:
+    delete:
+      summary: Suppression du compte (anonymisation RGPD)
+      tags: [GDPR]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Compte anonymisé }
+
+  /api/wishlist:
+    get:
+      summary: Récupérer la wishlist
+      tags: [Wishlist]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Liste des IDs }
+    post:
+      summary: Toggle un produit en wishlist
+      tags: [Wishlist]
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_id: { type: integer }
+      responses:
+        '200': { description: État mis à jour }
+
+  /api/quiz:
+    post:
+      summary: Sauvegarde des réponses du quiz olfactif
+      tags: [Quiz]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:    { type: string, format: email }
+                answers:  { type: object }
+                top_category: { type: string }
+      responses:
+        '200': { description: Sauvegardé }
+
+  /api/analytics:
+    post:
+      summary: Tracking d'événement
+      tags: [Analytics]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event:      { type: string }
+                data:       { type: object }
+                session_id: { type: string }
+      responses:
+        '200': { description: Event enregistré }
+
+  /api/analytics/summary:
+    get:
+      summary: Tableau de bord agrégé (admin)
+      tags: [Admin]
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Stats }
+        '403': { description: Accès refusé }
+
+  /api/create-payment-intent:
+    post:
+      summary: Génère un Payment Intent Stripe
+      tags: [Payment]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: number, minimum: 1 }
+      responses:
+        '200': { description: clientSecret retourné }
+
+  /api/webhook/stripe:
+    post:
+      summary: Webhook Stripe (raw body, signé)
+      tags: [Payment]
+      description: Signature `stripe-signature` requise. Refuse si Stripe non configuré.
+      responses:
+        '200': { description: Reçu }
+        '400': { description: Signature invalide }
+        '503': { description: Stripe non configuré }
+
+  /api/admin/users:
+    get:
+      summary: Liste paginée des utilisateurs (admin)
+      tags: [Admin]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 200 }
+      responses:
+        '200': { description: Liste }
+        '403': { description: Accès refusé }
+
+  /api/orders/all:
+    get:
+      summary: Toutes les commandes paginées (admin)
+      tags: [Admin]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 200 }
+        - name: status
+          in: query
+          schema: { type: string, enum: [confirmed, paid, cancelled, pending, shipped] }
+      responses:
+        '200': { description: Liste }

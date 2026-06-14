@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMAX Parfums — Présentation Technique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════════════════════
+   VMAX — PRESENTATION DESIGN SYSTEM
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --red:        #CC0000;
+  --red-d:      #8B0000;
+  --red-soft:   rgba(204, 0, 0, 0.7);
+  --bg:         #0A0A0A;
+  --sur:        #111111;
+  --sur-2:      #161616;
+  --brd:        #1E1E1E;
+  --brd-h:      #2A2A2A;
+  --txt:        #FFFFFF;
+  --txt-s:      rgba(255, 255, 255, 0.55);
+  --txt-t:      rgba(255, 255, 255, 0.35);
+  --txt-q:      rgba(255, 255, 255, 0.18);
+  --green:      #2ecc71;
+  --blue:       #3498db;
+  --orange:     #f39c12;
+
+  --font-d:     'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-m:     'JetBrains Mono', 'Courier New', Courier, monospace;
+  --font-s:     Georgia, 'Times New Roman', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-m);
+  overflow: hidden;
+  font-size: 16px;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px;
+  background: var(--red);
+  width: 7.14%;
+  z-index: 100;
+  transition: width 0.4s cubic-bezier(.23, 1, .32, 1);
+  box-shadow: 0 0 12px rgba(204, 0, 0, 0.6);
+}
+
+/* ── SLIDE BASE ── */
+.slideshow-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.slide {
+  position: absolute; inset: 0;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.4rem, 5vw, 6rem);
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(.23, 1, .32, 1);
+}
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  z-index: 10;
+}
+.slide.prev {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+/* ── SIDE BAND (rouge à gauche) ── */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--red) 20%, var(--red) 80%, transparent);
+  opacity: 0.5;
+}
+
+/* ── SECTION NUMBER ── */
+.section-num {
+  position: absolute;
+  top: clamp(1.4rem, 3vw, 2.2rem);
+  left: clamp(2.4rem, 5vw, 6rem);
+  font-family: var(--font-m);
+  font-size: clamp(0.65rem, 0.85vw, 0.78rem);
+  letter-spacing: 0.35em;
+  color: var(--red-soft);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.section-num::before {
+  content: '— ';
+}
+
+/* ── BRAND CORNER (top right) ── */
+.brand-corner {
+  position: absolute;
+  top: clamp(1.4rem, 3vw, 2.2rem);
+  right: clamp(2.4rem, 5vw, 6rem);
+  font-family: var(--font-d);
+  font-size: 1.1rem;
+  letter-spacing: 0.4em;
+  color: var(--txt-q);
+}
+
+/* ── CASCADE ANIMATIONS ── */
+.slide.active .reveal { animation: rIn 0.7s cubic-bezier(.23,1,.32,1) both; }
+.slide.active .reveal[data-d="1"] { animation-delay: 0.05s; }
+.slide.active .reveal[data-d="2"] { animation-delay: 0.15s; }
+.slide.active .reveal[data-d="3"] { animation-delay: 0.25s; }
+.slide.active .reveal[data-d="4"] { animation-delay: 0.35s; }
+.slide.active .reveal[data-d="5"] { animation-delay: 0.45s; }
+.slide.active .reveal[data-d="6"] { animation-delay: 0.55s; }
+@keyframes rIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 1 — COVER
+   ════════════════════════════════════════════════════════════════ */
+.slide-1 {
+  background:
+    radial-gradient(ellipse at bottom right, rgba(139, 0, 0, 0.25), transparent 60%),
+    radial-gradient(circle at 15% 20%, rgba(204, 0, 0, 0.08), transparent 40%),
+    var(--bg);
+  justify-content: center;
+  align-items: flex-start;
+}
+.slide-1::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60%; height: 100%;
+  background:
+    linear-gradient(35deg, transparent 49%, rgba(204, 0, 0, 0.04) 49.5%, rgba(204, 0, 0, 0.04) 50.5%, transparent 51%),
+    linear-gradient(-35deg, transparent 70%, rgba(204, 0, 0, 0.03) 70.5%, rgba(204, 0, 0, 0.03) 71%, transparent 71.5%);
+  pointer-events: none;
+}
+.cover-mega {
+  font-family: var(--font-d);
+  font-size: clamp(8rem, 18vw, 22rem);
+  line-height: 0.85;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-shadow: 0 4px 80px rgba(204, 0, 0, 0.3);
+}
+.cover-sub {
+  font-family: var(--font-s);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 1rem;
+  margin-left: 0.4rem;
+}
+.cover-line {
+  width: clamp(8rem, 14vw, 12rem);
+  height: 2px;
+  background: var(--red);
+  margin: 2.2rem 0.4rem 1.5rem;
+  box-shadow: 0 0 12px rgba(204, 0, 0, 0.5);
+}
+.cover-tag {
+  font-family: var(--font-m);
+  font-weight: 600;
+  font-size: clamp(0.7rem, 0.95vw, 0.85rem);
+  letter-spacing: 0.4em;
+  color: var(--txt-s);
+  text-transform: uppercase;
+  margin-left: 0.4rem;
+}
+.cover-author {
+  position: absolute;
+  bottom: clamp(3rem, 6vw, 5rem);
+  right: clamp(2.4rem, 5vw, 6rem);
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--txt-t);
+  text-align: right;
+}
+.cover-author strong { color: var(--txt); font-weight: 600; letter-spacing: 0.15em; }
+.cover-deco-line {
+  position: absolute;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  height: 1px;
+  opacity: 0.3;
+}
+.cover-deco-line.d1 { width: 30vw; top: 25%; right: 5%; transform: rotate(-20deg); }
+.cover-deco-line.d2 { width: 20vw; bottom: 30%; right: 12%; transform: rotate(15deg); }
+
+/* ════════════════════════════════════════════════════════════════
+   SECTIONS COMMUNES — TITRES
+   ════════════════════════════════════════════════════════════════ */
+.slide-title {
+  font-family: var(--font-d);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--txt);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.slide-title em {
+  font-family: var(--font-s);
+  font-style: italic;
+  color: var(--red);
+}
+.slide-sub {
+  font-family: var(--font-m);
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  color: var(--txt-s);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 2 — PROJET
+   ════════════════════════════════════════════════════════════════ */
+.s2-intro {
+  font-family: var(--font-s);
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--txt);
+  max-width: 60ch;
+  font-weight: 400;
+}
+.s2-intro em { color: var(--red); font-style: italic; }
+.s2-box {
+  margin-top: 2.5rem;
+  padding: 1.7rem 2.4rem;
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  border-top: 2px solid var(--red);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  max-width: 72ch;
+}
+.s2-box-label {
+  font-family: var(--font-m);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.s2-box-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-family: var(--font-m);
+  font-size: 0.92rem;
+  color: var(--txt);
+  letter-spacing: 0.04em;
+}
+.s2-box-list span { display: inline-flex; align-items: center; }
+.s2-box-list span:not(:last-child)::after {
+  content: '·';
+  margin-left: 1.2rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 3 — CHIFFRES
+   ════════════════════════════════════════════════════════════════ */
+.s3-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.metric {
+  text-align: center;
+  padding: 2rem 0.5rem;
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  border-top: 2px solid var(--red);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: transform 0.4s, border-color 0.4s;
+}
+.metric:hover { transform: translateY(-4px); border-top-color: #ff3030; }
+.metric-num {
+  font-family: var(--font-d);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(204, 0, 0, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+.metric-label {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--txt-s);
+  text-transform: uppercase;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.metric-line {
+  width: 30px;
+  height: 1px;
+  background: var(--red);
+  margin: 0.7rem auto;
+  opacity: 0.5;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 4 — ARCHITECTURE
+   ════════════════════════════════════════════════════════════════ */
+.arch-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-family: var(--font-m);
+}
+.arch-node {
+  background: var(--sur);
+  border: 1px solid var(--red);
+  padding: 1rem 2rem;
+  min-width: 380px;
+  text-align: center;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.arch-node-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+.arch-node-name {
+  font-family: var(--font-d);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--txt);
+}
+.arch-node-meta {
+  font-size: 0.7rem;
+  color: var(--txt-s);
+  margin-top: 0.3rem;
+}
+.arch-arrow {
+  color: var(--red);
+  font-size: 1.5rem;
+  font-family: var(--font-m);
+  line-height: 1;
+}
+.arch-arrow span {
+  display: block;
+  font-size: 0.6rem;
+  color: var(--txt-t);
+  letter-spacing: 0.2em;
+  margin-top: 0.2rem;
+}
+.arch-tiers {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+.arch-tier {
+  background: var(--sur-2);
+  border: 1px solid var(--brd);
+  padding: 0.6rem 1rem;
+  font-size: 0.72rem;
+  color: var(--txt-s);
+  letter-spacing: 0.12em;
+}
+.arch-tier strong { color: var(--red); font-weight: 600; }
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 5 — STACK FRONTEND
+   ════════════════════════════════════════════════════════════════ */
+.s5-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+.tech-list { display: flex; flex-direction: column; gap: 1rem; }
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--sur);
+  border-left: 2px solid var(--red);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.tech-num {
+  font-family: var(--font-d);
+  font-size: 1.6rem;
+  color: var(--red);
+  min-width: 2rem;
+}
+.tech-text { display: flex; flex-direction: column; }
+.tech-name {
+  font-family: var(--font-d);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--txt);
+}
+.tech-desc {
+  font-size: 0.7rem;
+  color: var(--txt-s);
+  letter-spacing: 0.06em;
+  margin-top: 0.15rem;
+}
+.zero-dep-badge {
+  background: var(--sur);
+  border: 2px solid var(--red);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  box-shadow: 0 12px 48px rgba(204, 0, 0, 0.2);
+}
+.zero-dep-num {
+  font-family: var(--font-d);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  color: var(--red);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.zero-dep-title {
+  font-family: var(--font-d);
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+  color: var(--txt);
+  margin-top: 0.4rem;
+}
+.zero-dep-sub {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--txt-s);
+  letter-spacing: 0.15em;
+  margin-top: 1.2rem;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 6 — STACK BACKEND
+   ════════════════════════════════════════════════════════════════ */
+.s6-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.brick {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  padding: 1.3rem 1.4rem;
+  transition: border-color 0.3s, transform 0.3s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.brick:hover { border-color: var(--red); transform: translateY(-3px); }
+.brick-name {
+  font-family: var(--font-d);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--txt);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brick-name::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.brick-role {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 7 — FONCTIONNALITÉS
+   ════════════════════════════════════════════════════════════════ */
+.s7-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+  max-height: 60vh;
+}
+.feat {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  padding: 1.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.3s, transform 0.3s;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.feat:hover { border-color: var(--red); transform: translateY(-3px); }
+.feat-icon {
+  width: 48px; height: 48px;
+  margin: 0 auto 1rem;
+  color: var(--red);
+}
+.feat-name {
+  font-family: var(--font-d);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--txt);
+  line-height: 1.15;
+}
+.feat-desc {
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  color: var(--txt-s);
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+  line-height: 1.55;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 8 — AUTH
+   ════════════════════════════════════════════════════════════════ */
+.s8-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+.auth-flow {
+  padding: 1.5rem 0;
+  position: relative;
+}
+.auth-flow-title {
+  font-family: var(--font-d);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--txt);
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.auth-flow-title::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 4px; height: 28px;
+  transform: translateY(-50%);
+}
+.auth-email .auth-flow-title::before { background: var(--blue); }
+.auth-google .auth-flow-title::before { background: var(--red); }
+
+.timeline { position: relative; padding-left: 2.2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.7rem; top: 0; bottom: 0;
+  width: 2px;
+}
+.auth-email .timeline::before { background: linear-gradient(to bottom, var(--blue), transparent); }
+.auth-google .timeline::before { background: linear-gradient(to bottom, var(--red), transparent); }
+
+.step { position: relative; margin-bottom: 0.85rem; padding-left: 0; }
+.step::before {
+  content: attr(data-n);
+  position: absolute;
+  left: -2.2rem;
+  top: 0.05rem;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.auth-email .step::before { border-color: var(--blue); color: var(--blue); }
+.auth-google .step::before { border-color: var(--red); color: var(--red); }
+
+.step-text {
+  font-family: var(--font-m);
+  font-size: 0.82rem;
+  color: var(--txt);
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+.step-meta {
+  font-size: 0.7rem;
+  color: var(--txt-s);
+  margin-top: 0.15rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 9 — BASE DE DONNÉES
+   ════════════════════════════════════════════════════════════════ */
+.s9-tables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.db-table {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  padding: 1.2rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.db-table:hover { border-color: var(--red); transform: translateY(-3px); }
+.db-table-name {
+  font-family: var(--font-m);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.04em;
+}
+.db-table-name::before { content: '⚡ '; }
+.db-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.db-field {
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  color: var(--txt-s);
+  letter-spacing: 0.02em;
+}
+.db-field strong { color: var(--txt); font-weight: 600; }
+.s9-bullets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--brd);
+}
+.s9-bullet {
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  color: var(--txt-s);
+  letter-spacing: 0.05em;
+}
+.s9-bullet::before {
+  content: '◆';
+  color: var(--red);
+  margin-right: 0.5rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 10 — API REST
+   ════════════════════════════════════════════════════════════════ */
+.s10-table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  font-family: var(--font-m);
+}
+.s10-row {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 1rem;
+  padding: 1rem 1.3rem;
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  margin-bottom: 0.6rem;
+  align-items: center;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.s10-cat {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--txt);
+}
+.s10-count {
+  text-align: center;
+  font-family: var(--font-d);
+  font-size: 1.8rem;
+  color: var(--red);
+  line-height: 1;
+}
+.s10-verbs { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.verb-badge {
+  font-family: var(--font-m);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.v-get    { background: rgba(46, 204, 113, 0.15); color: var(--green); border: 1px solid rgba(46, 204, 113, 0.4); }
+.v-post   { background: rgba(52, 152, 219, 0.15); color: var(--blue); border: 1px solid rgba(52, 152, 219, 0.4); }
+.v-patch  { background: rgba(243, 156, 18, 0.15); color: var(--orange); border: 1px solid rgba(243, 156, 18, 0.4); }
+.v-put    { background: rgba(155, 89, 182, 0.15); color: #9b59b6; border: 1px solid rgba(155, 89, 182, 0.4); }
+.s10-total {
+  text-align: right;
+  margin-top: 0.5rem;
+  font-family: var(--font-m);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--txt-s);
+}
+.s10-total strong { color: var(--red); font-size: 1.4rem; font-family: var(--font-d); }
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 11 — SÉCURITÉ
+   ════════════════════════════════════════════════════════════════ */
+.s11-shields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.shield {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  transition: transform 0.3s;
+}
+.shield:hover { transform: translateX(6px); border-color: var(--red); }
+.shield-num {
+  font-family: var(--font-d);
+  font-size: 2.2rem;
+  color: var(--red);
+  text-align: center;
+  line-height: 1;
+}
+.shield-text { display: flex; flex-direction: column; }
+.shield-name {
+  font-family: var(--font-d);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--txt);
+}
+.shield-desc {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--txt-s);
+  margin-top: 0.2rem;
+  letter-spacing: 0.04em;
+}
+.shield-icon {
+  width: 28px; height: 28px;
+  color: var(--red);
+}
+.owasp-badge {
+  margin-top: 1.3rem;
+  padding: 0.9rem 1.4rem;
+  background: rgba(204, 0, 0, 0.08);
+  border: 1px solid var(--red);
+  font-family: var(--font-m);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--txt);
+  text-transform: uppercase;
+  text-align: center;
+  font-weight: 700;
+}
+.owasp-badge::before { content: '🛡 '; }
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 12 — DESIGN UX
+   ════════════════════════════════════════════════════════════════ */
+.s12-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.s12-zone {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.s12-zone-title {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+.s12-zone-title::before { content: '◆ '; color: var(--red); }
+.swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.swatch {
+  height: 36px;
+  position: relative;
+  border-radius: 2px;
+}
+.swatch-code {
+  position: absolute;
+  bottom: -1.1rem;
+  left: 0;
+  font-size: 0.55rem;
+  font-family: var(--font-m);
+  color: var(--txt-t);
+  letter-spacing: 0.05em;
+}
+.s12-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  color: var(--txt-s);
+  margin-top: 0.5rem;
+}
+.s12-list span::before { content: '· '; color: var(--red); }
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 13 — ADR
+   ════════════════════════════════════════════════════════════════ */
+.s13-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+.adr {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  border-left: 3px solid var(--red);
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.adr-label {
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.adr-decision {
+  font-family: var(--font-d);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--txt);
+  line-height: 1.15;
+}
+.adr-why {
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  color: var(--txt-s);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  margin-top: 0.3rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SLIDE 14 — CONCLUSION
+   ════════════════════════════════════════════════════════════════ */
+.slide-14 {
+  background:
+    radial-gradient(ellipse at top left, rgba(139, 0, 0, 0.15), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(204, 0, 0, 0.1), transparent 50%),
+    var(--bg);
+}
+.slide-14::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+.s14-claim {
+  font-family: var(--font-d);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--txt);
+  margin-top: 1rem;
+  max-width: 30ch;
+  letter-spacing: 0.02em;
+}
+.s14-claim em { color: var(--red); font-family: var(--font-s); font-style: italic; }
+.s14-improvements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.improvement-pill {
+  padding: 0.55rem 1.1rem;
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--txt);
+  transition: all 0.3s;
+}
+.improvement-pill:hover { border-color: var(--red); color: var(--red); }
+.s14-quote {
+  margin-top: 2.5rem;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-family: var(--font-s);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  color: var(--txt-s);
+  border-top: 1px solid var(--brd);
+  border-bottom: 1px solid var(--brd);
+  position: relative;
+  z-index: 2;
+}
+.s14-quote::before, .s14-quote::after {
+  color: var(--red);
+  font-family: var(--font-s);
+  font-size: 2rem;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+.s14-quote::before { content: '« '; }
+.s14-quote::after  { content: ' »'; }
+.s14-signature {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--txt-t);
+  text-transform: uppercase;
+}
+.s14-signature strong { color: var(--red); font-weight: 700; }
+
+/* ════════════════════════════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════════════════════════════ */
+.nav-arrows {
+  position: fixed;
+  bottom: clamp(1.5rem, 3vw, 2.4rem);
+  right: clamp(1.5rem, 3vw, 2.4rem);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 200;
+}
+.nav-btn {
+  width: 46px; height: 46px;
+  background: rgba(17, 17, 17, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--brd);
+  color: var(--txt);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+.nav-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+.nav-btn svg { width: 18px; height: 18px; }
+
+.slide-counter {
+  position: fixed;
+  bottom: clamp(1.5rem, 3vw, 2.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  color: var(--txt-s);
+  z-index: 200;
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--brd);
+  border-radius: 2px;
+  font-weight: 600;
+}
+.slide-counter strong { color: var(--red); font-weight: 700; }
+
+.dots-nav {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--brd);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  padding: 0;
+}
+.dot:hover { background: var(--txt-s); transform: scale(1.3); }
+.dot.active {
+  background: var(--red);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px var(--red);
+}
+
+.help-hint {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-m);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--txt-t);
+  z-index: 200;
+  padding: 0.4rem 0.8rem;
+  background: rgba(17, 17, 17, 0.6);
+  border: 1px solid var(--brd);
+  border-radius: 2px;
+  opacity: 1;
+  transition: opacity 1s;
+  text-transform: uppercase;
+}
+.help-hint.fade { opacity: 0; pointer-events: none; }
+.help-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--bg);
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 2px;
+  font-family: var(--font-m);
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════
+   TOOLBAR (haut droite) — F · O · ? · A
+   ════════════════════════════════════════════════════════════════ */
+.toolbar {
+  position: fixed;
+  top: clamp(1rem, 2vw, 1.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+  z-index: 250;
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--brd);
+  padding: 0.35rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+body:hover .toolbar,
+.toolbar:hover,
+.toolbar:focus-within { opacity: 1; }
+.tool-btn {
+  width: 34px; height: 34px;
+  background: transparent;
+  border: none;
+  color: var(--txt-s);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+  transition: all 0.2s;
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  font-weight: 700;
+  position: relative;
+}
+.tool-btn:hover { color: var(--red); background: rgba(204, 0, 0, 0.1); }
+.tool-btn.active { color: var(--red); background: rgba(204, 0, 0, 0.15); }
+.tool-btn svg { width: 16px; height: 16px; }
+.tool-btn::after {
+  content: attr(data-key);
+  position: absolute;
+  bottom: -16px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  color: var(--txt-t);
+  opacity: 0;
+  transition: opacity 0.2s;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+.tool-btn:hover::after { opacity: 1; }
+
+/* ════════════════════════════════════════════════════════════════
+   MODE OVERVIEW (grille thumbnails)
+   ════════════════════════════════════════════════════════════════ */
+body.overview {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+body.overview .slideshow-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  padding: 5rem 2rem 4rem;
+  width: 100vw;
+  height: auto;
+  min-height: 100vh;
+  position: relative;
+}
+body.overview .slide {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 18vw;
+  min-height: 180px;
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  pointer-events: auto !important;
+  border: 1px solid var(--brd);
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+}
+body.overview .slide:hover {
+  border-color: var(--red);
+  transform: scale(1.03) !important;
+  z-index: 5;
+}
+body.overview .slide.active {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px var(--red), 0 8px 30px rgba(204, 0, 0, 0.3);
+}
+body.overview .slide::before { display: none; }
+body.overview .slide > * {
+  pointer-events: none;
+  transform: scale(0.22);
+  transform-origin: top left;
+  width: 454%;
+  height: 454%;
+}
+body.overview .slide > .section-num,
+body.overview .slide > .brand-corner {
+  transform: scale(0.5);
+  width: auto;
+}
+body.overview .slide > .section-num { top: 0.4rem; left: 0.5rem; font-size: 0.5rem; }
+body.overview .slide > .brand-corner { display: none; }
+
+/* Overlay label sur chaque thumbnail */
+body.overview .slide::after {
+  content: attr(data-slide);
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.6rem;
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--txt);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.15em;
+  pointer-events: none;
+  z-index: 10;
+  display: block !important;
+}
+body.overview .nav-arrows,
+body.overview .dots-nav,
+body.overview .slide-counter { display: none; }
+
+body.overview .overview-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(to bottom, var(--bg) 60%, transparent);
+  padding: 1rem 2rem 2rem;
+  z-index: 200;
+  text-align: center;
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  color: var(--txt-s);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+body.overview .overview-banner strong { color: var(--red); }
+.overview-banner { display: none; }
+body.overview .overview-banner { display: block; }
+
+/* ════════════════════════════════════════════════════════════════
+   MODAL D'AIDE (touche ? ou H)
+   ════════════════════════════════════════════════════════════════ */
+.help-modal {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.help-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.help-box {
+  background: var(--sur);
+  border: 1px solid var(--brd);
+  border-top: 2px solid var(--red);
+  padding: 2.5rem 3rem;
+  max-width: 520px;
+  width: 90%;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(.23, 1, .32, 1);
+}
+.help-modal.open .help-box { transform: scale(1); }
+.help-title {
+  font-family: var(--font-d);
+  font-size: 1.8rem;
+  color: var(--txt);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+.help-title em { color: var(--red); font-family: var(--font-s); font-style: italic; }
+.help-sub {
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.help-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem 1.5rem;
+  font-family: var(--font-m);
+  font-size: 0.85rem;
+}
+.help-list dt {
+  display: flex; gap: 4px; align-items: center;
+  justify-self: start;
+}
+.help-list dt kbd {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--bg);
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 3px;
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+.help-list dd {
+  color: var(--txt-s);
+  letter-spacing: 0.02em;
+}
+.help-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--brd);
+  text-align: center;
+  font-family: var(--font-m);
+  font-size: 0.65rem;
+  color: var(--txt-t);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   AUTOPLAY — Indicateur visuel
+   ════════════════════════════════════════════════════════════════ */
+.autoplay-bar {
+  position: fixed;
+  top: 2px; left: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  width: 0;
+  z-index: 99;
+  pointer-events: none;
+}
+body.autoplay .autoplay-bar { animation: aplay 6s linear infinite; }
+@keyframes aplay {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CLICK ZONE (avancer en cliquant)
+   ════════════════════════════════════════════════════════════════ */
+.click-zone {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 25vw;
+  z-index: 50;
+  cursor: pointer;
+}
+.click-zone.left  { left: 0; }
+.click-zone.right { right: 0; }
+.click-zone::after {
+  content: '';
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.click-zone.left::after  { left: 1.5rem; background: radial-gradient(circle, rgba(204,0,0,0.2), transparent); }
+.click-zone.right::after { right: 1.5rem; background: radial-gradient(circle, rgba(204,0,0,0.2), transparent); }
+.click-zone:hover::after { opacity: 1; }
+body.overview .click-zone { display: none; }
+
+/* ════════════════════════════════════════════════════════════════
+   IMPRESSION (Ctrl+P)
+   ════════════════════════════════════════════════════════════════ */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: white; color: black; }
+  .progress-bar, .nav-arrows, .slide-counter, .dots-nav,
+  .toolbar, .help-modal, .autoplay-bar, .click-zone, .help-hint { display: none !important; }
+  .slideshow-container { display: block; height: auto; }
+  .slide {
+    position: relative !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    opacity: 1 !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: always;
+    background: var(--bg) !important;
+    color: var(--txt) !important;
+  }
+  .slide:last-child { page-break-after: auto; }
+}
+
+@media (max-width: 1100px) {
+  .s3-grid { grid-template-columns: repeat(3, 1fr); }
+  .s6-grid { grid-template-columns: repeat(2, 1fr); }
+  .s9-tables { grid-template-columns: repeat(2, 1fr); }
+  body.overview .slideshow-container { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .slide { padding: 3rem 1.5rem; }
+  .section-num { font-size: 0.65rem; left: 1.5rem; top: 1.5rem; }
+  .slide-title { font-size: 2.4rem; }
+  .s3-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  .s5-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .s6-grid { grid-template-columns: 1fr; }
+  .s7-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+  .s8-cols { grid-template-columns: 1fr; gap: 1.5rem; }
+  .s9-tables { grid-template-columns: 1fr; }
+  .s12-grid { grid-template-columns: 1fr; }
+  .s13-grid { grid-template-columns: 1fr; }
+  .dots-nav { display: none; }
+  .help-hint { display: none; }
+  .arch-node { min-width: unset; width: 100%; padding: 0.7rem 1rem; }
+  .cover-mega { font-size: 8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ BARRE DE PROGRESSION ═══ -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ═══ AUTOPLAY BAR (top) ═══ -->
+<div class="autoplay-bar" id="autoplayBar"></div>
+
+<!-- ═══ AIDE CLAVIER (disparaît après 4s) ═══ -->
+<div class="help-hint" id="helpHint">
+  <kbd>←</kbd> <kbd>→</kbd> navigation · <kbd>?</kbd> aide · <kbd>O</kbd> vue d'ensemble
+</div>
+
+<!-- ═══ TOOLBAR (top center) ═══ -->
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Outils de présentation">
+  <button class="tool-btn" id="btnOverview" data-key="O" title="Vue d'ensemble (O)" aria-label="Vue d'ensemble">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+    </svg>
+  </button>
+  <button class="tool-btn" id="btnFullscreen" data-key="F" title="Plein écran (F)" aria-label="Plein écran">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+    </svg>
+  </button>
+  <button class="tool-btn" id="btnAutoplay" data-key="A" title="Lecture auto (A)" aria-label="Lecture automatique">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>
+    </svg>
+  </button>
+  <button class="tool-btn" id="btnPrint" data-key="P" title="Imprimer (P)" aria-label="Imprimer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
+  </button>
+  <button class="tool-btn" id="btnHelp" data-key="?" title="Aide (?)" aria-label="Afficher les raccourcis">
+    ?
+  </button>
+</div>
+
+<!-- ═══ OVERVIEW BANNER ═══ -->
+<div class="overview-banner">
+  Vue d'ensemble · <strong>cliquez</strong> une slide pour la sélectionner · <strong>O</strong> ou <strong>Esc</strong> pour quitter
+</div>
+
+<!-- ═══ CLICK ZONES (avancer/reculer en cliquant les bords) ═══ -->
+<div class="click-zone left"  id="clickLeft"  aria-hidden="true"></div>
+<div class="click-zone right" id="clickRight" aria-hidden="true"></div>
+
+<!-- ═══ SLIDESHOW ═══ -->
+<div class="slideshow-container" id="slideshow">
+
+  <!-- SLIDE 1 — COVER ====================================================== -->
+  <section class="slide slide-1 active" data-slide="1">
+    <div class="cover-deco-line d1"></div>
+    <div class="cover-deco-line d2"></div>
+    <div class="reveal" data-d="1">
+      <div class="cover-mega">VMAX</div>
+    </div>
+    <div class="reveal" data-d="2">
+      <div class="cover-sub">Parfums de luxe pour homme</div>
+    </div>
+    <div class="reveal" data-d="3">
+      <div class="cover-line"></div>
+    </div>
+    <div class="reveal" data-d="4">
+      <div class="cover-tag">La puissance au masculin</div>
+    </div>
+    <div class="cover-author reveal" data-d="5">
+      <strong>Amine Ait Ali</strong><br>
+      Rapport Technique · 2026
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — PROJET ===================================================== -->
+  <section class="slide slide-2" data-slide="2">
+    <div class="section-num">01 / Projet</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Plateforme <em>premium</em><br>de bout en bout.</h1>
+    <p class="s2-intro reveal" data-d="2">
+      VMAX Parfums est une plateforme e-commerce <em>luxe</em> dédiée à une collection
+      de 22 fragrances masculines. Le projet incarne le positionnement
+      <em>« La puissance au masculin »</em> à travers une expérience utilisateur
+      cinématographique et une architecture technique moderne.
+    </p>
+    <div class="s2-box reveal" data-d="3">
+      <div class="s2-box-label">Pilliers du projet</div>
+      <div class="s2-box-list">
+        <span>E-commerce premium</span>
+        <span>Architecture full-stack</span>
+        <span>Authentification sécurisée</span>
+        <span>Catalogue interactif</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — CHIFFRES =================================================== -->
+  <section class="slide slide-3" data-slide="3">
+    <div class="section-num">02 / En chiffres</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Les chiffres <em>parlent.</em></h1>
+    <p class="slide-sub reveal" data-d="2">
+      Une plateforme dense, mesurée à chaque ligne. Aucune surcharge, aucune dépendance superflue.
+    </p>
+    <div class="s3-grid">
+      <div class="metric reveal" data-d="2">
+        <div class="metric-num" data-target="22">0</div>
+        <div class="metric-line"></div>
+        <div class="metric-label">Parfums</div>
+      </div>
+      <div class="metric reveal" data-d="3">
+        <div class="metric-num" data-target="6">0</div>
+        <div class="metric-line"></div>
+        <div class="metric-label">Boutiques</div>
+      </div>
+      <div class="metric reveal" data-d="4">
+        <div class="metric-num" data-target="28">0</div>
+        <div class="metric-line"></div>
+        <div class="metric-label">Routes API</div>
+      </div>
+      <div class="metric reveal" data-d="5">
+        <div class="metric-num" data-target="6">0</div>
+        <div class="metric-line"></div>
+        <div class="metric-label">Tables SQL</div>
+      </div>
+      <div class="metric reveal" data-d="6">
+        <div class="metric-num" data-target="9640">0</div>
+        <div class="metric-line"></div>
+        <div class="metric-label">Lignes code</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — ARCHITECTURE =============================================== -->
+  <section class="slide slide-4" data-slide="4">
+    <div class="section-num">03 / Architecture</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Architecture <em>simplifiée.</em></h1>
+    <p class="slide-sub reveal" data-d="2">
+      Client-serveur monolithique, frontend servi statiquement par Express. Zéro CORS, single-process.
+    </p>
+    <div class="arch-diagram">
+      <div class="arch-node reveal" data-d="2">
+        <div class="arch-node-label">Client</div>
+        <div class="arch-node-name">[ NAVIGATEUR ]</div>
+        <div class="arch-node-meta">HTML · CSS · JS vanilla</div>
+      </div>
+      <div class="arch-arrow reveal" data-d="3">↓<span>fetch HTTPS</span></div>
+      <div class="arch-node reveal" data-d="3">
+        <div class="arch-node-label">Backend</div>
+        <div class="arch-node-name">[ EXPRESS :3000 ]</div>
+        <div class="arch-node-meta">helmet · cors · rate-limit · JWT</div>
+      </div>
+      <div class="arch-arrow reveal" data-d="4">↓<span>better-sqlite3</span></div>
+      <div class="arch-node reveal" data-d="4">
+        <div class="arch-node-label">Persistance</div>
+        <div class="arch-node-name">[ SQLITE DB ]</div>
+        <div class="arch-node-meta">6 tables · ACID · prepared</div>
+      </div>
+      <div class="arch-tiers reveal" data-d="5">
+        <div class="arch-tier"><strong>↳</strong> Gmail SMTP</div>
+        <div class="arch-tier"><strong>↳</strong> Google OAuth 2.0</div>
+        <div class="arch-tier"><strong>↳</strong> Stripe</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — STACK FRONTEND ============================================= -->
+  <section class="slide slide-5" data-slide="5">
+    <div class="section-num">04 / Stack · Frontend</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Frontend <em>vanilla.</em></h1>
+    <p class="slide-sub reveal" data-d="2">Aucun framework, aucune lib, performance maximale.</p>
+    <div class="s5-grid">
+      <div class="tech-list">
+        <div class="tech-item reveal" data-d="2">
+          <div class="tech-num">01</div>
+          <div class="tech-text">
+            <div class="tech-name">HTML5 SÉMANTIQUE</div>
+            <div class="tech-desc">4 pages : index · product · quiz · checkout</div>
+          </div>
+        </div>
+        <div class="tech-item reveal" data-d="3">
+          <div class="tech-num">02</div>
+          <div class="tech-text">
+            <div class="tech-name">CSS3 VANILLA</div>
+            <div class="tech-desc">1 776 lignes · Grid · Flexbox · clip-path · keyframes</div>
+          </div>
+        </div>
+        <div class="tech-item reveal" data-d="4">
+          <div class="tech-num">03</div>
+          <div class="tech-text">
+            <div class="tech-name">JAVASCRIPT ES2022</div>
+            <div class="tech-desc">1 901 lignes · async/await · AbortSignal.timeout</div>
+          </div>
+        </div>
+        <div class="tech-item reveal" data-d="5">
+          <div class="tech-num">04</div>
+          <div class="tech-text">
+            <div class="tech-name">WEB APIs NATIVES</div>
+            <div class="tech-desc">fetch · localStorage · IntersectionObserver · Intl</div>
+          </div>
+        </div>
+      </div>
+      <div class="zero-dep-badge reveal" data-d="3">
+        <div class="zero-dep-num">0</div>
+        <div class="zero-dep-title">DÉPENDANCE</div>
+        <div class="zero-dep-sub">
+          Aucun CDN<br>Aucun npm front<br>3 fichiers servis
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — STACK BACKEND ============================================== -->
+  <section class="slide slide-6" data-slide="6">
+    <div class="section-num">04 / Stack · Backend</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Backend <em>maîtrisé.</em></h1>
+    <p class="slide-sub reveal" data-d="2">Node.js + Express + SQLite avec 9 briques de production.</p>
+    <div class="s6-grid">
+      <div class="brick reveal" data-d="2">
+        <div class="brick-name">Node.js ≥ 20</div>
+        <div class="brick-role">Runtime serveur, fetch natif</div>
+      </div>
+      <div class="brick reveal" data-d="2">
+        <div class="brick-name">Express 4</div>
+        <div class="brick-role">Framework HTTP, middleware chaîné</div>
+      </div>
+      <div class="brick reveal" data-d="2">
+        <div class="brick-name">better-sqlite3</div>
+        <div class="brick-role">Driver SQLite synchrone, ACID</div>
+      </div>
+      <div class="brick reveal" data-d="3">
+        <div class="brick-name">bcrypt</div>
+        <div class="brick-role">Hashing passwords · 12 rounds</div>
+      </div>
+      <div class="brick reveal" data-d="3">
+        <div class="brick-name">jsonwebtoken</div>
+        <div class="brick-role">JWT HS256 · expiration paramétrée</div>
+      </div>
+      <div class="brick reveal" data-d="3">
+        <div class="brick-name">nodemailer</div>
+        <div class="brick-role">SMTP Gmail · OTP & marketing</div>
+      </div>
+      <div class="brick reveal" data-d="4">
+        <div class="brick-name">helmet</div>
+        <div class="brick-role">Headers sécurité · CSP · X-Frame</div>
+      </div>
+      <div class="brick reveal" data-d="4">
+        <div class="brick-name">express-rate-limit</div>
+        <div class="brick-role">Anti brute-force · /login /register</div>
+      </div>
+      <div class="brick reveal" data-d="4">
+        <div class="brick-name">stripe</div>
+        <div class="brick-role">Paiement · webhook signé · test mode</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — FONCTIONNALITÉS ============================================ -->
+  <section class="slide slide-7" data-slide="7">
+    <div class="section-num">05 / Fonctionnalités</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Tout y est. <em>Et plus encore.</em></h1>
+    <div class="s7-grid">
+      <div class="feat reveal" data-d="2">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <div class="feat-name">AUTH MULTI-CANAL</div>
+        <div class="feat-desc">Email + Google OAuth · double OTP</div>
+      </div>
+      <div class="feat reveal" data-d="2">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h13M9 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+        </svg>
+        <div class="feat-name">PANIER & WISHLIST</div>
+        <div class="feat-desc">Codes promo · persistance localStorage</div>
+      </div>
+      <div class="feat reveal" data-d="2">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+        </svg>
+        <div class="feat-name">TUNNEL STRIPE</div>
+        <div class="feat-desc">Payment Intent · webhook · simulation</div>
+      </div>
+      <div class="feat reveal" data-d="3">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 2v7.31M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0M10 14h4"/>
+        </svg>
+        <div class="feat-name">QUIZ OLFACTIF</div>
+        <div class="feat-desc">7 questions pondérées · recommandations</div>
+      </div>
+      <div class="feat reveal" data-d="3">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="feat-name">BOUTIQUES TEMPS RÉEL</div>
+        <div class="feat-desc">6 villes · statut Intl · Google Maps</div>
+      </div>
+      <div class="feat reveal" data-d="3">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <div class="feat-name">ANALYTICS NATIF</div>
+        <div class="feat-desc">Tracking events · dashboard admin</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 — AUTH ======================================================= -->
+  <section class="slide slide-8" data-slide="8">
+    <div class="section-num">06 / Auth</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Double <em>flow.</em> Double sécurité.</h1>
+    <div class="s8-cols">
+      <div class="auth-flow auth-email reveal" data-d="2">
+        <div class="auth-flow-title">Flow Email</div>
+        <div class="timeline">
+          <div class="step" data-n="1">
+            <div class="step-text">Saisie prénom, nom, email, mot de passe</div>
+            <div class="step-meta">POST /api/register</div>
+          </div>
+          <div class="step" data-n="2">
+            <div class="step-text">Compte créé avec email_verified=0</div>
+            <div class="step-meta">bcrypt 12 rounds · table users</div>
+          </div>
+          <div class="step" data-n="3">
+            <div class="step-text">Code OTP 6 chiffres envoyé par email</div>
+            <div class="step-meta">Validité 10 minutes · Nodemailer</div>
+          </div>
+          <div class="step" data-n="4">
+            <div class="step-text">Saisie du code dans 6 inputs dédiés</div>
+            <div class="step-meta">POST /api/verify-email</div>
+          </div>
+          <div class="step" data-n="5">
+            <div class="step-text">JWT délivré · session active</div>
+            <div class="step-meta">localStorage.vmaxToken</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-flow auth-google reveal" data-d="3">
+        <div class="auth-flow-title">Flow Google + OTP</div>
+        <div class="timeline">
+          <div class="step" data-n="1">
+            <div class="step-text">Clic « Continuer avec Google »</div>
+            <div class="step-meta">GET /api/auth/google</div>
+          </div>
+          <div class="step" data-n="2">
+            <div class="step-text">Redirect vers accounts.google.com</div>
+            <div class="step-meta">OAuth 2.0 · scope email profile</div>
+          </div>
+          <div class="step" data-n="3">
+            <div class="step-text">Callback récupère le profil Google</div>
+            <div class="step-meta">GET /api/auth/google/callback</div>
+          </div>
+          <div class="step" data-n="4">
+            <div class="step-text">OTP généré et envoyé par email</div>
+            <div class="step-meta">email_verified forcé à 0</div>
+          </div>
+          <div class="step" data-n="5">
+            <div class="step-text">Redirect /?google_pending=true</div>
+            <div class="step-meta">Modal OTP s'ouvre côté frontend</div>
+          </div>
+          <div class="step" data-n="6">
+            <div class="step-text">Validation OTP → JWT · connecté</div>
+            <div class="step-meta">2FA même pour OAuth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 — DATABASE =================================================== -->
+  <section class="slide slide-9" data-slide="9">
+    <div class="section-num">07 / Base de données</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">SQLite · <em>6 tables.</em></h1>
+    <p class="slide-sub reveal" data-d="2">better-sqlite3 synchrone · ACID · zéro injection SQL.</p>
+    <div class="s9-tables">
+      <div class="db-table reveal" data-d="2">
+        <div class="db-table-name">users</div>
+        <div class="db-fields">
+          <div class="db-field"><strong>id</strong> · prenom · nom</div>
+          <div class="db-field"><strong>email</strong> · password (bcrypt)</div>
+          <div class="db-field">verification_code · expires</div>
+          <div class="db-field">is_admin · email_verified</div>
+        </div>
+      </div>
+      <div class="db-table reveal" data-d="2">
+        <div class="db-table-name">orders</div>
+        <div class="db-fields">
+          <div class="db-field"><strong>ref</strong> · user_id · email</div>
+          <div class="db-field">items (JSON) · total · promo</div>
+          <div class="db-field">payment · status · stripe_id</div>
+          <div class="db-field">address · city · phone</div>
+        </div>
+      </div>
+      <div class="db-table reveal" data-d="2">
+        <div class="db-table-name">wishlist</div>
+        <div class="db-fields">
+          <div class="db-field"><strong>user_id</strong> · product_id</div>
+          <div class="db-field">created_at</div>
+          <div class="db-field" style="opacity:.5">--</div>
+          <div class="db-field" style="opacity:.5">--</div>
+        </div>
+      </div>
+      <div class="db-table reveal" data-d="3">
+        <div class="db-table-name">analytics</div>
+        <div class="db-fields">
+          <div class="db-field"><strong>event</strong> · data (JSON)</div>
+          <div class="db-field">session_id · user_id</div>
+          <div class="db-field">page · ip · user_agent</div>
+          <div class="db-field">created_at</div>
+        </div>
+      </div>
+      <div class="db-table reveal" data-d="3">
+        <div class="db-table-name">quiz_results</div>
+        <div class="db-fields">
+          <div class="db-field"><strong>email</strong> · answers (JSON)</div>
+          <div class="db-field">recommended_ids</div>
+          <div class="db-field">top_category</div>
+          <div class="db-field">created_at</div>
+        </div>
+      </div>
+      <div class="db-table reveal" data-d="3">
+        <div class="db-table-name">products</div>
+        <div class="db-fields">
+          <div class="db-field" style="opacity:.6">Conservée pour reprise</div>
+          <div class="db-field" style="opacity:.6">admin future.</div>
+          <div class="db-field" style="opacity:.6">Source de vérité :</div>
+          <div class="db-field" style="opacity:.6">script.js (en dur)</div>
+        </div>
+      </div>
+    </div>
+    <div class="s9-bullets reveal" data-d="4">
+      <div class="s9-bullet">better-sqlite3 synchrone</div>
+      <div class="s9-bullet">Transactions ACID</div>
+      <div class="s9-bullet">Prepared statements partout</div>
+      <div class="s9-bullet">Comptes admin garantis au boot</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 — API REST ================================================== -->
+  <section class="slide slide-10" data-slide="10">
+    <div class="section-num">08 / API REST</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">28 routes. <em>Bien rangées.</em></h1>
+    <div class="s10-table">
+      <div class="s10-row reveal" data-d="2">
+        <div class="s10-cat">Authentification</div>
+        <div class="s10-count">10</div>
+        <div class="s10-verbs">
+          <span class="verb-badge v-post">POST × 7</span>
+          <span class="verb-badge v-get">GET × 3</span>
+        </div>
+      </div>
+      <div class="s10-row reveal" data-d="2">
+        <div class="s10-cat">Wishlist &amp; Commandes</div>
+        <div class="s10-count">5</div>
+        <div class="s10-verbs">
+          <span class="verb-badge v-get">GET × 3</span>
+          <span class="verb-badge v-post">POST × 2</span>
+        </div>
+      </div>
+      <div class="s10-row reveal" data-d="3">
+        <div class="s10-cat">Analytics &amp; Quiz</div>
+        <div class="s10-count">3</div>
+        <div class="s10-verbs">
+          <span class="verb-badge v-get">GET × 1</span>
+          <span class="verb-badge v-post">POST × 2</span>
+        </div>
+      </div>
+      <div class="s10-row reveal" data-d="3">
+        <div class="s10-cat">Paiement Stripe</div>
+        <div class="s10-count">2</div>
+        <div class="s10-verbs">
+          <span class="verb-badge v-post">POST × 2</span>
+        </div>
+      </div>
+      <div class="s10-row reveal" data-d="4">
+        <div class="s10-cat">Administration</div>
+        <div class="s10-count">8</div>
+        <div class="s10-verbs">
+          <span class="verb-badge v-get">GET × 3</span>
+          <span class="verb-badge v-post">POST × 4</span>
+          <span class="verb-badge v-patch">PATCH × 1</span>
+        </div>
+      </div>
+    </div>
+    <div class="s10-total reveal" data-d="5"><strong>28</strong> ROUTES · 100% PROTÉGÉES</div>
+  </section>
+
+  <!-- SLIDE 11 — SÉCURITÉ ================================================== -->
+  <section class="slide slide-11" data-slide="11">
+    <div class="section-num">09 / Sécurité</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Cinq couches. <em>Aucune faille.</em></h1>
+    <div class="s11-shields">
+      <div class="shield reveal" data-d="2">
+        <div class="shield-num">01</div>
+        <div class="shield-text">
+          <div class="shield-name">bcrypt 12 rounds</div>
+          <div class="shield-desc">Mots de passe jamais en clair · salage cryptographique</div>
+        </div>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="shield reveal" data-d="2">
+        <div class="shield-num">02</div>
+        <div class="shield-text">
+          <div class="shield-name">JWT HS256</div>
+          <div class="shield-desc">Signés serveur · expiration paramétrée · header Bearer</div>
+        </div>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+      </div>
+      <div class="shield reveal" data-d="3">
+        <div class="shield-num">03</div>
+        <div class="shield-text">
+          <div class="shield-name">Prepared statements</div>
+          <div class="shield-desc">Zéro requête concaténée · injection SQL impossible</div>
+        </div>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+        </svg>
+      </div>
+      <div class="shield reveal" data-d="3">
+        <div class="shield-num">04</div>
+        <div class="shield-text">
+          <div class="shield-name">Helmet + CSP custom</div>
+          <div class="shield-desc">X-Frame-Options · X-Content-Type-Options · Referrer-Policy</div>
+        </div>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="shield reveal" data-d="4">
+        <div class="shield-num">05</div>
+        <div class="shield-text">
+          <div class="shield-name">Rate Limiting</div>
+          <div class="shield-desc">Anti brute-force sur /login · /register · /forgot-password</div>
+        </div>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+    </div>
+    <div class="owasp-badge reveal" data-d="5">Conforme OWASP Top 10</div>
+  </section>
+
+  <!-- SLIDE 12 — DESIGN UX ================================================= -->
+  <section class="slide slide-12" data-slide="12">
+    <div class="section-num">10 / Design &amp; UX</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Une identité <em>cinéma.</em></h1>
+    <div class="s12-grid">
+      <div class="s12-zone reveal" data-d="2">
+        <div class="s12-zone-title">Palette VMAX</div>
+        <div class="swatches">
+          <div class="swatch" style="background:#CC0000"><span class="swatch-code">#CC0000</span></div>
+          <div class="swatch" style="background:#8B0000"><span class="swatch-code">#8B0000</span></div>
+          <div class="swatch" style="background:#0A0A0A;border:1px solid #2a2a2a"><span class="swatch-code">#0A0A0A</span></div>
+          <div class="swatch" style="background:#111111;border:1px solid #2a2a2a"><span class="swatch-code">#111111</span></div>
+          <div class="swatch" style="background:#1E1E1E"><span class="swatch-code">#1E1E1E</span></div>
+          <div class="swatch" style="background:#FFFFFF"><span class="swatch-code">#FFFFFF</span></div>
+          <div class="swatch" style="background:rgba(255,255,255,0.55);"><span class="swatch-code">.55α</span></div>
+        </div>
+        <div style="height:0.8rem"></div>
+      </div>
+      <div class="s12-zone reveal" data-d="3">
+        <div class="s12-zone-title">Patterns UI</div>
+        <div class="s12-list">
+          <span>Angles coupés clip-path</span>
+          <span>Animations reveal</span>
+          <span>Curseur custom</span>
+          <span>Toasts typés</span>
+          <span>Modaux fade+scale</span>
+        </div>
+      </div>
+      <div class="s12-zone reveal" data-d="4">
+        <div class="s12-zone-title">Accessibilité</div>
+        <div class="s12-list">
+          <span>ARIA labels</span>
+          <span>aria-modal</span>
+          <span>Navigation clavier</span>
+          <span>Focus visible</span>
+          <span>WCAG AA</span>
+        </div>
+      </div>
+      <div class="s12-zone reveal" data-d="5">
+        <div class="s12-zone-title">Responsive</div>
+        <div class="s12-list">
+          <span>≥ 1200px : grille 4 col</span>
+          <span>768–1199 : 3 col + navbar condensée</span>
+          <span>&lt; 768 : 1–2 col, menu burger</span>
+          <span>&lt; 540 : modaux plein écran</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13 — ADR ======================================================= -->
+  <section class="slide slide-13" data-slide="13">
+    <div class="section-num">11 / Décisions clé</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Quatre <em>ADR</em> structurants.</h1>
+    <div class="s13-grid">
+      <div class="adr reveal" data-d="2">
+        <div class="adr-label">ADR-01</div>
+        <div class="adr-decision">Source unique des produits</div>
+        <div class="adr-why">Les 22 parfums sont définis en dur dans <code>script.js</code> (PRODUCTS_FALLBACK). Pas de table active, pas de seed, pas de fetch. Aucun doublon possible.</div>
+      </div>
+      <div class="adr reveal" data-d="2">
+        <div class="adr-label">ADR-02</div>
+        <div class="adr-decision">OTP obligatoire même pour Google</div>
+        <div class="adr-why">Le callback OAuth génère systématiquement un OTP envoyé par email avant délivrance du JWT. 2FA par défaut, même via Google.</div>
+      </div>
+      <div class="adr reveal" data-d="3">
+        <div class="adr-label">ADR-03</div>
+        <div class="adr-decision">Page admin désactivée</div>
+        <div class="adr-why">admin.html renommé en .disabled, routes <code>/api/products*</code> commentées. Focus sur l'expérience client. Reprise admin facile (code conservé).</div>
+      </div>
+      <div class="adr reveal" data-d="3">
+        <div class="adr-label">ADR-04</div>
+        <div class="adr-decision">Zéro dépendance front</div>
+        <div class="adr-why">Aucun framework, aucun CDN, aucun npm front. Le navigateur charge 3 fichiers. Performance maximale, maîtrise totale du bundle.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14 — CONCLUSION ================================================ -->
+  <section class="slide slide-14" data-slide="14">
+    <div class="section-num">12 / Conclusion</div>
+    <div class="brand-corner">VMAX</div>
+    <h1 class="slide-title reveal" data-d="1">Et après ?</h1>
+    <div class="s14-claim reveal" data-d="2">
+      Une plateforme complète, sécurisée et <em>maîtrisée</em>,<br>
+      construite ligne par ligne, sans compromis.
+    </div>
+    <div class="s14-improvements">
+      <div class="improvement-pill reveal" data-d="3">i18n FR · EN · AR · ES</div>
+      <div class="improvement-pill reveal" data-d="3">PWA + Service Worker</div>
+      <div class="improvement-pill reveal" data-d="3">CMS léger (admin)</div>
+      <div class="improvement-pill reveal" data-d="4">Tests Jest + Supertest</div>
+      <div class="improvement-pill reveal" data-d="4">Migration PostgreSQL</div>
+      <div class="improvement-pill reveal" data-d="4">CDN images (WebP/AVIF)</div>
+    </div>
+    <div class="s14-quote reveal" data-d="5">
+      La puissance ne se définit pas. Elle se sent.
+    </div>
+    <div class="s14-signature reveal" data-d="6">
+      <strong>VMAX</strong> · Amine Ait Ali · 2026
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══ NAVIGATION FIXE ═══ -->
+<div class="nav-arrows">
+  <button class="nav-btn" id="prevBtn" aria-label="Précédent">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+  <button class="nav-btn" id="nextBtn" aria-label="Suivant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+</div>
+
+<div class="slide-counter" id="counter"><strong>01</strong> / 14</div>
+
+<div class="dots-nav" id="dotsNav"></div>
+
+<!-- ═══ HELP MODAL ═══ -->
+<div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-box">
+    <div class="help-sub">Raccourcis</div>
+    <h2 class="help-title" id="helpTitle">Naviguer <em>vite.</em></h2>
+    <dl class="help-list">
+      <dt><kbd>→</kbd><kbd>Space</kbd></dt><dd>Slide suivante</dd>
+      <dt><kbd>←</kbd></dt><dd>Slide précédente</dd>
+      <dt><kbd>Home</kbd></dt><dd>Première slide</dd>
+      <dt><kbd>End</kbd></dt><dd>Dernière slide</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Quitter overview / fermer modaux</dd>
+      <dt><kbd>O</kbd></dt><dd>Vue d'ensemble (grille thumbnails)</dd>
+      <dt><kbd>F</kbd></dt><dd>Plein écran</dd>
+      <dt><kbd>A</kbd></dt><dd>Lecture automatique (6 s/slide)</dd>
+      <dt><kbd>P</kbd></dt><dd>Imprimer / Exporter en PDF</dd>
+      <dt><kbd>?</kbd><kbd>H</kbd></dt><dd>Ouvrir cette aide</dd>
+      <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Saut direct à la slide N</dd>
+    </dl>
+    <div class="help-footer">VMAX · Appuyez sur Échap pour fermer</div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   VMAX — PRESENTATION CONTROLLER (v2 — overview · fullscreen ·
+   autoplay · help · hash sync · localStorage · click zones · print)
+   ════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* ── DOM ──────────────────────────────────────────────────── */
+  const slides     = document.querySelectorAll('.slide');
+  const total      = slides.length;
+  const counter    = document.getElementById('counter');
+  const progress   = document.getElementById('progressBar');
+  const prevBtn    = document.getElementById('prevBtn');
+  const nextBtn    = document.getElementById('nextBtn');
+  const dotsNav    = document.getElementById('dotsNav');
+  const helpHint   = document.getElementById('helpHint');
+  const helpModal  = document.getElementById('helpModal');
+  const btnOverview   = document.getElementById('btnOverview');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+  const btnAutoplay   = document.getElementById('btnAutoplay');
+  const btnPrint      = document.getElementById('btnPrint');
+  const btnHelp       = document.getElementById('btnHelp');
+  const clickLeft     = document.getElementById('clickLeft');
+  const clickRight    = document.getElementById('clickRight');
+
+  /* ── État ─────────────────────────────────────────────────── */
+  const STORAGE_KEY = 'vmax_pres_slide';
+  let current        = 0;
+  let isOverview     = false;
+  let isAutoplay     = false;
+  let autoplayTimer  = null;
+  let countedSlides  = new Set();
+
+  /* ── Construction des dots ───────────────────────────────── */
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Aller à la slide ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsNav.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  /* ── Navigation ──────────────────────────────────────────── */
+  function goTo(index, { silent = false } = {}) {
+    if (index < 0 || index >= total || index === current) return;
+    const prev = current;
+    current = index;
+    slides[prev].classList.remove('active');
+    slides[prev].classList.add('prev');
+    slides[current].classList.remove('prev');
+    slides[current].classList.add('active');
+    updateUI();
+    triggerSlideHooks(current);
+    if (!silent) syncHash();
+    saveState();
+  }
+  function next() {
+    if (current < total - 1) goTo(current + 1);
+    else if (isAutoplay) goTo(0);    // loop en autoplay
+  }
+  function prev() { if (current > 0) goTo(current - 1); }
+  function home() { goTo(0); }
+
+  function updateUI() {
+    counter.innerHTML = `<strong>${String(current + 1).padStart(2, '0')}</strong> / ${total}`;
+    progress.style.width = (((current + 1) / total) * 100) + '%';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  /* ── Hash sync ───────────────────────────────────────────── */
+  function syncHash() {
+    const slideNum = parseInt(slides[current].dataset.slide, 10);
+    history.replaceState(null, '', '#slide-' + slideNum);
+  }
+  function readHash() {
+    const m = location.hash.match(/^#slide-(\d+)$/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= total) return n - 1;
+    }
+    return null;
+  }
+  window.addEventListener('hashchange', () => {
+    const idx = readHash();
+    if (idx !== null && idx !== current) goTo(idx, { silent: true });
+  });
+
+  /* ── Persistance localStorage ────────────────────────────── */
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, String(current)); } catch {}
+  }
+  function loadState() {
+    try {
+      const v = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+      if (!isNaN(v) && v >= 0 && v < total) return v;
+    } catch {}
+    return null;
+  }
+
+  /* ── Hooks par slide ─────────────────────────────────────── */
+  function triggerSlideHooks(idx) {
+    const slide = slides[idx];
+    const slideNum = parseInt(slide.dataset.slide, 10);
+    if (slideNum === 3 && !countedSlides.has(3)) {
+      countedSlides.add(3);
+      const metrics = slide.querySelectorAll('.metric-num');
+      metrics.forEach((el, i) => {
+        const target = parseInt(el.dataset.target, 10);
+        setTimeout(() => countUp(el, target, 1200), 200 + i * 80);
+      });
+    }
+  }
+  function countUp(el, target, duration) {
+    const startTime = performance.now();
+    function tick(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const value = Math.floor(target * eased);
+      el.textContent = value.toLocaleString('fr-FR').replace(',', ' ');
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('fr-FR').replace(',', ' ');
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ── Mode OVERVIEW (grille thumbnails) ───────────────────── */
+  function toggleOverview(force) {
+    isOverview = (typeof force === 'boolean') ? force : !isOverview;
+    document.body.classList.toggle('overview', isOverview);
+    btnOverview.classList.toggle('active', isOverview);
+    if (isOverview) {
+      stopAutoplay();
+      // Scroll vers la slide active
+      setTimeout(() => {
+        slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 50);
+    }
+  }
+  slides.forEach((slide, i) => {
+    slide.addEventListener('click', () => {
+      if (isOverview) {
+        toggleOverview(false);
+        setTimeout(() => goTo(i), 200);
+      }
+    });
+  });
+
+  /* ── Mode PLEIN ÉCRAN ────────────────────────────────────── */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    btnFullscreen.classList.toggle('active', !!document.fullscreenElement);
+  });
+
+  /* ── AUTOPLAY ────────────────────────────────────────────── */
+  function toggleAutoplay() {
+    if (isAutoplay) stopAutoplay();
+    else startAutoplay();
+  }
+  function startAutoplay() {
+    isAutoplay = true;
+    document.body.classList.add('autoplay');
+    btnAutoplay.classList.add('active');
+    autoplayTimer = setInterval(() => next(), 6000);
+  }
+  function stopAutoplay() {
+    isAutoplay = false;
+    document.body.classList.remove('autoplay');
+    btnAutoplay.classList.remove('active');
+    if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+  }
+
+  /* ── HELP MODAL ──────────────────────────────────────────── */
+  function toggleHelp(force) {
+    const open = (typeof force === 'boolean') ? force : !helpModal.classList.contains('open');
+    helpModal.classList.toggle('open', open);
+    if (open) stopAutoplay();
+  }
+  helpModal.addEventListener('click', (e) => {
+    if (e.target === helpModal) toggleHelp(false);
+  });
+
+  /* ── PRINT ───────────────────────────────────────────────── */
+  function doPrint() {
+    if (isOverview) toggleOverview(false);
+    if (helpModal.classList.contains('open')) toggleHelp(false);
+    setTimeout(() => window.print(), 200);
+  }
+
+  /* ── Clavier ─────────────────────────────────────────────── */
+  document.addEventListener('keydown', (e) => {
+    // Si modal ouvert, Esc le ferme, sinon autres touches inactives
+    if (helpModal.classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); toggleHelp(false); }
+      return;
+    }
+
+    // Touches numériques 1-9 → saut direct
+    if (/^[1-9]$/.test(e.key)) {
+      e.preventDefault();
+      goTo(parseInt(e.key, 10) - 1);
+      return;
+    }
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+        e.preventDefault();
+        if (!isOverview) next();
+        break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault();
+        if (!isOverview) prev();
+        break;
+      case 'Escape':
+        e.preventDefault();
+        if (isOverview) toggleOverview(false);
+        else if (isAutoplay) stopAutoplay();
+        else home();
+        break;
+      case 'Home':
+        e.preventDefault(); goTo(0); break;
+      case 'End':
+        e.preventDefault(); goTo(total - 1); break;
+      case 'o': case 'O':
+        e.preventDefault(); toggleOverview(); break;
+      case 'f': case 'F':
+        e.preventDefault(); toggleFullscreen(); break;
+      case 'a': case 'A':
+        e.preventDefault(); toggleAutoplay(); break;
+      case 'p': case 'P':
+        e.preventDefault(); doPrint(); break;
+      case 'h': case 'H': case '?':
+        e.preventDefault(); toggleHelp(); break;
+    }
+  });
+
+  /* ── Boutons toolbar ─────────────────────────────────────── */
+  btnOverview.addEventListener('click', () => toggleOverview());
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+  btnAutoplay.addEventListener('click', toggleAutoplay);
+  btnPrint.addEventListener('click', doPrint);
+  btnHelp.addEventListener('click', () => toggleHelp());
+
+  /* ── Boutons souris (flèches) ────────────────────────────── */
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  /* ── Click zones (bords gauche/droit) ────────────────────── */
+  clickLeft.addEventListener('click', prev);
+  clickRight.addEventListener('click', next);
+
+  /* ── Swipe tactile ───────────────────────────────────────── */
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (isOverview) return;
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    const dy = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      if (dx < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  /* ── Mollette (avance/recule) ────────────────────────────── */
+  let wheelLock = false;
+  document.addEventListener('wheel', (e) => {
+    if (isOverview || wheelLock || Math.abs(e.deltaY) < 30) return;
+    wheelLock = true;
+    if (e.deltaY > 0) next(); else prev();
+    setTimeout(() => { wheelLock = false; }, 700);
+  }, { passive: true });
+
+  /* ── Interaction utilisateur stoppe l'autoplay ───────────── */
+  ['click', 'touchstart'].forEach(evt =>
+    document.addEventListener(evt, (e) => {
+      // Ne pas stopper si clic sur bouton autoplay
+      if (e.target.closest('#btnAutoplay')) return;
+      if (isAutoplay) stopAutoplay();
+    })
+  );
+
+  /* ── Masquer l'aide après 5s ─────────────────────────────── */
+  setTimeout(() => helpHint.classList.add('fade'), 5500);
+
+  /* ── INIT ────────────────────────────────────────────────── */
+  // Priorité de restauration : 1) hash URL, 2) localStorage, 3) slide 1
+  const hashIdx = readHash();
+  const savedIdx = loadState();
+  const initialIdx = (hashIdx !== null ? hashIdx : (savedIdx !== null ? savedIdx : 0));
+
+  if (initialIdx !== 0) {
+    slides[0].classList.remove('active');
+    slides[initialIdx].classList.add('active');
+    current = initialIdx;
+  }
+  updateUI();
+  syncHash();
+  triggerSlideHooks(current);
+
+  // Exposer pour debug console
+  window.__vmaxPres = { goTo, next, prev, toggleOverview, toggleAutoplay };
+})();
+</script>
+</body>
+</html>

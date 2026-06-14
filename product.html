@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">VMAX — Produit</title>
+  <meta name="description" content="Découvrez les parfums masculins de luxe VMAX." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── PRODUCT PAGE SPECIFIC STYLES ── */
+
+    #vmaxScrollBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      z-index: 99999; transition: width .1s;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: calc(var(--nav-h) + 28px) 24px 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--white-60);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .breadcrumb a { color: var(--white-60); text-decoration: none; transition: color .3s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb-sep { color: var(--red); font-size: 10px; }
+    .breadcrumb-current { color: var(--gold); font-family: var(--font-display); letter-spacing: 3px; }
+
+    /* Product Main Layout — densifié */
+    .product-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 42px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .product-main { grid-template-columns: 1fr; gap: 24px; padding: 0 16px 40px; }
+    }
+
+    /* Product Image Column */
+    .product-img-col { position: sticky; top: calc(var(--nav-h) + 20px); }
+    @media (max-width: 900px) { .product-img-col { position: static; } }
+
+    .product-img-wrap {
+      position: relative;
+      background: var(--black-mid);
+      border: 1px solid var(--black-border);
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .6s var(--transition);
+    }
+    .product-img-wrap:hover img { transform: scale(1.03); }
+
+    .product-tag-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--red); color: #fff;
+      font-family: var(--font-display); font-size: 11px; letter-spacing: 2px;
+      padding: 5px 14px;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      z-index: 2;
+    }
+    .product-tag-badge.gold { background: var(--gold); }
+    .product-tag-badge.new  { background: #1a6b3c; }
+
+    .product-stock-badge {
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(154,123,79,.9); color: #fff;
+      font-family: var(--font-body); font-size: 11px; letter-spacing: 1px;
+      padding: 5px 12px; border-radius: 2px; z-index: 2;
+    }
+
+    /* Product Info Column — gap réduit */
+    .product-info-col { display: flex; flex-direction: column; gap: 18px; }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 56px);
+      letter-spacing: .08em; line-height: .98;
+      color: var(--white); text-transform: uppercase;
+    }
+    .product-sub {
+      font-family: var(--font-serif); font-size: 15px; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase; margin-top: 4px; font-style: italic;
+    }
+
+    /* ─── Signature olfactive (mots-clés sous le nom) ─── */
+    .product-keywords {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .kw-tag {
+      font-family: var(--font-body);
+      font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--black-border);
+      color: var(--white-60);
+      transition: all .3s;
+    }
+    .kw-tag::before { content: '·'; color: var(--red); margin-right: 5px; }
+    .kw-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── Performance Bars (Sillage / Tenue / Intensité) ─── */
+    .perf-block {
+      background: var(--black-mid);
+      border: 1px solid var(--black-border);
+      border-left: 2px solid var(--red);
+      padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .perf-row {
+      display: grid; grid-template-columns: 78px 1fr 28px;
+      align-items: center; gap: 12px;
+    }
+    .perf-label {
+      font-family: var(--font-display);
+      font-size: 10px; letter-spacing: 2px; color: var(--white-60);
+      text-transform: uppercase;
+    }
+    .perf-bar {
+      height: 4px; background: rgba(255,255,255,.06);
+      position: relative; overflow: hidden;
+    }
+    .perf-fill {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      transition: width 1.1s cubic-bezier(.23,1,.32,1);
+    }
+    .perf-val {
+      font-family: var(--font-display);
+      font-size: 11px; color: var(--gold); letter-spacing: 1px;
+      text-align: right; font-variant-numeric: tabular-nums;
+    }
+
+    /* ─── Moment idéal ─── */
+    .product-mood {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--black-mid);
+      border: 1px solid var(--black-border);
+      padding: 12px 16px;
+    }
+    .mood-icon {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      background: rgba(212,175,55,.08);
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .mood-text {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 13px; color: var(--white-60);
+      line-height: 1.4;
+    }
+    .mood-text strong {
+      color: var(--white); font-family: var(--font-display);
+      font-style: normal; letter-spacing: 2px; font-size: 11px; text-transform: uppercase;
+      display: block; margin-bottom: 1px;
+    }
+
+    /* ─── Citation poétique ─── */
+    .product-quote {
+      padding: 14px 18px;
+      border-top: 1px solid var(--black-border);
+      border-bottom: 1px solid var(--black-border);
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--white-60);
+      font-size: 15px;
+      line-height: 1.6;
+      position: relative;
+    }
+    .product-quote::before {
+      content: '"';
+      position: absolute;
+      left: 4px; top: 0;
+      font-size: 38px;
+      color: var(--red);
+      line-height: 1;
+      opacity: .6;
+    }
+    .product-quote-author {
+      display: block; margin-top: 6px;
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: 10px; letter-spacing: 2.5px;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    .product-rating-row { display: flex; align-items: center; gap: 10px; }
+    .product-stars { color: var(--gold); font-size: 18px; letter-spacing: 3px; }
+    .product-rating-count { font-size: 12px; color: var(--white-60); letter-spacing: 1px; }
+
+    /* Volume Selector */
+    .volume-label {
+      font-family: var(--font-display); font-size: 12px; letter-spacing: 3px;
+      color: var(--white-60); margin-bottom: 12px;
+    }
+    .volume-btns { display: flex; gap: 10px; }
+    .vol-btn {
+      flex: 1; padding: 14px 10px;
+      background: transparent; border: 1px solid var(--black-border);
+      color: var(--white-60); font-family: var(--font-display); font-size: 13px; letter-spacing: 2px;
+      cursor: pointer; transition: all .3s; text-align: center;
+    }
+    .vol-btn .vol-price {
+      display: block; font-family: var(--font-body); font-size: 11px;
+      color: var(--white-30); margin-top: 4px; letter-spacing: 1px;
+    }
+    .vol-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .vol-btn.active { border-color: var(--red); background: rgba(204,0,0,.08); color: var(--white); }
+    .vol-btn.active .vol-price { color: var(--gold); }
+
+    /* Price */
+    .product-price-row { display: flex; align-items: baseline; gap: 12px; }
+    .product-price {
+      font-family: var(--font-display); font-size: 42px; letter-spacing: 2px;
+      color: var(--white); transition: all .3s;
+    }
+    .product-price-currency { font-family: var(--font-body); font-size: 16px; color: var(--white-60); letter-spacing: 2px; }
+
+    /* Actions */
+    .product-actions { display: flex; gap: 12px; align-items: stretch; }
+    .btn-add-cart {
+      flex: 1; padding: 18px 28px;
+      background: var(--red); color: #fff; border: none;
+      font-family: var(--font-display); font-size: 14px; letter-spacing: 4px;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      transition: background .3s, transform .2s; text-transform: uppercase;
+    }
+    .btn-add-cart:hover { background: #e00000; transform: translateY(-2px); }
+    .btn-add-cart:active { transform: translateY(0); }
+    .btn-add-cart:disabled { opacity: .5; cursor: not-allowed; transform: none; background: var(--red); }
+
+    .btn-wishlist-product {
+      width: 58px; background: transparent; border: 1px solid var(--black-border);
+      color: var(--white-60); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s; flex-shrink: 0;
+    }
+    .btn-wishlist-product:hover, .btn-wishlist-product.liked { border-color: var(--red); color: var(--red); }
+
+    /* Advantages — densifié en grille 3 col */
+    .product-advantages {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      background: var(--black-mid); border: 1px solid var(--black-border);
+      border-left: 2px solid var(--gold);
+    }
+    @media (max-width: 540px) { .product-advantages { grid-template-columns: 1fr; } }
+    .advantage-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 14px 10px; text-align: center;
+      font-size: 11px; color: var(--white-60); letter-spacing: .8px;
+      border-right: 1px solid var(--black-border);
+    }
+    .advantage-item:last-child { border-right: none; }
+    @media (max-width: 540px) {
+      .advantage-item { border-right: none; border-bottom: 1px solid var(--black-border); }
+      .advantage-item:last-child { border-bottom: none; }
+    }
+    .advantage-item svg { color: var(--gold); flex-shrink: 0; }
+    .advantage-item strong { color: var(--white); font-family: var(--font-display); letter-spacing: 1.8px; font-size: 10.5px; display: block; }
+
+    .product-sep { height: 1px; background: var(--black-border); }
+
+    /* TABS — padding réduit */
+    .product-tabs-section { max-width: 1400px; margin: 0 auto; padding: 0 24px 48px; }
+    @media (max-width: 768px) { .product-tabs-section { padding: 0 16px 36px; } }
+
+    .tabs-nav { display: flex; border-bottom: 1px solid var(--black-border); margin-bottom: 24px; }
+    .tab-btn {
+      padding: 14px 32px; background: transparent; border: none;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      color: var(--white-60); font-family: var(--font-display); font-size: 12px; letter-spacing: 3px;
+      cursor: pointer; transition: all .3s; text-transform: uppercase;
+    }
+    .tab-btn:hover { color: var(--white); }
+    .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+    @media (max-width: 480px) { .tab-btn { padding: 12px 16px; font-size: 11px; letter-spacing: 2px; } }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Description Tab */
+    .product-desc-text {
+      max-width: 720px; font-family: var(--font-serif); font-size: 17px;
+      line-height: 1.9; color: var(--white-60); font-style: italic;
+    }
+    .product-desc-text p + p { margin-top: 20px; }
+    .product-desc-text strong { color: var(--gold); font-style: normal; }
+
+    /* Notes Tab — gap réduit */
+    .notes-pyramid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 680px) { .notes-pyramid { grid-template-columns: 1fr; gap: 10px; } }
+
+    .notes-level {
+      background: var(--black-mid); border: 1px solid var(--black-border);
+      padding: 20px 18px; transition: border-color .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .notes-level:hover { transform: translateY(-2px); }
+    .notes-level::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: var(--red); transform: scaleY(0); transform-origin: top;
+      transition: transform .4s ease;
+    }
+    .notes-level:hover::before { transform: scaleY(1); }
+    .notes-level.top::before    { background: var(--gold); }
+    .notes-level.heart::before  { background: var(--red); }
+    .notes-level.base::before   { background: var(--white-30); }
+    .notes-level:hover { border-color: var(--red); }
+    .notes-level-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .notes-level-icon {
+      width: 36px; height: 36px; background: rgba(204,0,0,.1); border: 1px solid rgba(204,0,0,.3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--red); flex-shrink: 0;
+    }
+    .notes-level-title { font-family: var(--font-display); font-size: 13px; letter-spacing: 3px; color: var(--white); }
+    .notes-level-sub { font-size: 10px; color: var(--white-30); letter-spacing: 2px; margin-top: 2px; }
+    .notes-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note-tag {
+      padding: 5px 14px; border: 1px solid rgba(255,255,255,.12);
+      color: var(--white-60); font-size: 11px; letter-spacing: 1.5px;
+      border-radius: 2px; transition: all .3s;
+    }
+    .note-tag:hover { border-color: var(--gold); color: var(--gold); }
+    .notes-level.top .note-tag   { border-color: rgba(212,175,55,.3); }
+    .notes-level.heart .note-tag { border-color: rgba(204,0,0,.3); }
+    .notes-level.base .note-tag  { border-color: rgba(255,255,255,.08); }
+
+    /* Avis Tab — densifié */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .review-card {
+      background: var(--black-mid); border: 1px solid var(--black-border);
+      padding: 20px 22px; transition: border-color .3s, transform .3s;
+    }
+    .review-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .review-stars { color: var(--gold); font-size: 16px; letter-spacing: 3px; margin-bottom: 14px; }
+    .review-text { font-family: var(--font-serif); font-size: 15px; line-height: 1.7; color: var(--white-60); font-style: italic; margin-bottom: 20px; }
+    .review-author-row { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 13px; color: #fff; flex-shrink: 0;
+    }
+    .review-author-name { font-family: var(--font-display); font-size: 12px; letter-spacing: 2px; color: var(--white); }
+    .review-author-loc { font-size: 11px; color: var(--white-30); letter-spacing: 1px; margin-top: 2px; }
+    .review-verified {
+      margin-left: auto; font-size: 10px; color: #2ecc71; letter-spacing: 1px;
+      border: 1px solid rgba(46,204,113,.3); padding: 3px 8px;
+    }
+
+    /* Related Products — padding réduit */
+    .related-section { padding: 32px 24px 56px; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 768px) { .related-section { padding: 24px 16px 40px; } }
+    .related-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+    .related-eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; font-family: var(--font-body); }
+    .related-title { font-family: var(--font-display); font-size: clamp(22px, 3vw, 34px); letter-spacing: 4px; color: var(--white); text-transform: uppercase; }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .related-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+    .related-card {
+      background: var(--black-mid); border: 1px solid var(--black-border);
+      cursor: pointer; transition: border-color .3s, transform .3s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .related-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .related-card-img { aspect-ratio: 3/4; overflow: hidden; position: relative; background: #0d0d0d; }
+    .related-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .related-card:hover .related-card-img img { transform: scale(1.05); }
+    .related-card-info { padding: 14px 14px 16px; }
+    .related-card-name { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; color: var(--white); }
+    .related-card-sub { font-size: 10px; color: var(--white-30); letter-spacing: 1px; margin-top: 3px; }
+    .related-card-price { font-family: var(--font-display); font-size: 16px; color: var(--gold); margin-top: 8px; letter-spacing: 1px; }
+
+    .section-divider { height: 1px; background: var(--black-border); max-width: 1400px; margin: 0 auto; }
+
+    #vmaxStickyCart {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(10,10,10,.96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      border-top: 1px solid var(--gold); padding: 14px 20px; z-index: 9998;
+      justify-content: space-between; align-items: center;
+    }
+
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px; width: 44px; height: 44px;
+      background: var(--black-mid); border: 1px solid var(--black-border); color: var(--white-60);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: all .3s; z-index: 100;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { border-color: var(--red); color: var(--red); }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="vmaxScrollBar"></div>
+
+  <!-- Sticky Cart (mobile) -->
+  <div id="vmaxStickyCart">
+    <div style="font-family:var(--font-display);letter-spacing:2px;color:var(--gold);font-size:14px">
+      <span id="stickyCartCount">0</span> ARTICLE(S) &middot; <span id="stickyCartTotal">0</span> MAD
+    </div>
+    <button onclick="document.getElementById('cartDrawer')?.classList.add('open')"
+            style="background:var(--red);color:#fff;border:none;padding:12px 22px;font-family:var(--font-display);letter-spacing:3px;font-size:13px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer">
+      VOIR PANIER
+    </button>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo" aria-label="VMAX Accueil">
+        <span class="nav-logo-text">VMAX</span>
+        <span class="nav-logo-sub">POUR HOMMES</span>
+      </a>
+      <style>
+        .nav-logo{text-decoration:none;display:inline-flex;flex-direction:column;align-items:flex-start;flex-shrink:0;position:relative}
+        .nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:900;line-height:1;letter-spacing:.15em;background:linear-gradient(90deg,#fff 0%,#fff 40%,#CC0000 50%,#fff 60%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logoShine 4s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(204,0,0,.3));transition:filter .3s}
+        .nav-logo:hover .nav-logo-text{filter:drop-shadow(0 0 16px rgba(204,0,0,.6))}
+        @keyframes logoShine{0%,100%{background-position:200% 0}50%{background-position:-200% 0}}
+        .nav-logo-sub{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:.4em;color:#CC0000;text-transform:uppercase;margin-top:2px}
+        @media(max-width:768px){.nav-logo-text{font-size:22px}}
+      </style>
+
+      <div class="nav-search-wrap" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input id="navSearchInput" type="search" placeholder="Rechercher un parfum VMAX..."
+               autocomplete="off" aria-label="Rechercher un parfum" aria-expanded="false"
+               aria-autocomplete="list" aria-controls="searchSuggestions" />
+        <button id="searchClear" class="search-clear" hidden aria-label="Effacer">&#x2715;</button>
+        <div id="searchSuggestions" class="search-suggestions" role="listbox" hidden></div>
+      </div>
+
+      <div class="nav-icons" role="toolbar" aria-label="Actions">
+
+        <button class="nav-icon-btn" id="btnStore" data-tooltip="Trouver un magasin" aria-label="Trouver un magasin">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </button>
+
+        <button class="nav-icon-btn" id="btnWishlistNav" data-tooltip="Mes favoris" aria-label="Mes favoris">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="nav-badge" id="wishlistCount" aria-hidden="true">0</span>
+        </button>
+
+        <button class="nav-icon-btn" id="navAccount" data-tooltip="Mon compte" aria-label="Mon compte">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+
+        <button class="nav-icon-btn" id="btnContact" data-tooltip="Nous contacter" aria-label="Nous contacter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+
+        <div class="nav-sep" aria-hidden="true"></div>
+
+        <button class="nav-icon-btn" id="navCart" data-tooltip="Mon panier" aria-label="Mon panier">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="nav-badge" id="cartCount" aria-hidden="true">0</span>
+        </button>
+
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Store Modal -->
+  <div id="storeModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="storeClose" aria-label="Fermer">&#x2715;</button>
+      <h2 id="storeModalTitle">NOS POINTS DE VENTE</h2>
+      <div class="store-list">
+        <div class="store-item">
+          <div class="store-name">VMAX Casablanca</div>
+          <div class="store-addr">Morocco Mall, Bd de la Corniche &mdash; Niveau 2</div>
+          <div class="store-hours">Lun&ndash;Sam 10h&ndash;22h &middot; Dim 11h&ndash;21h</div>
+          <a href="https://maps.google.com/?q=Morocco+Mall+Casablanca" target="_blank" rel="noopener" class="store-map-btn">Itin&eacute;raire &rarr;</a>
+        </div>
+        <div class="store-item">
+          <div class="store-name">VMAX Rabat</div>
+          <div class="store-addr">Avenue Mohammed V, Centre Commercial Agdal</div>
+          <div class="store-hours">Lun&ndash;Sam 9h30&ndash;20h &middot; Dim 10h&ndash;19h</div>
+          <a href="https://maps.google.com/?q=Agdal+Rabat+Maroc" target="_blank" rel="noopener" class="store-map-btn">Itin&eacute;raire &rarr;</a>
+        </div>
+        <div class="store-item">
+          <div class="store-name">VMAX Paris</div>
+          <div class="store-addr">15 Rue du Faubourg Saint-Honor&eacute;, 75008 Paris</div>
+          <div class="store-hours">Mar&ndash;Sam 10h&ndash;19h</div>
+          <a href="https://maps.google.com/?q=15+Rue+du+Faubourg+Saint+Honore+Paris" target="_blank" rel="noopener" class="store-map-btn">Itin&eacute;raire &rarr;</a>
+        </div>
+        <div class="store-item">
+          <div class="store-name">VMAX Dubai</div>
+          <div class="store-addr">Dubai Mall, Fashion Avenue &mdash; Level 2</div>
+          <div class="store-hours">Dim&ndash;Jeu 10h&ndash;22h &middot; Ven&ndash;Sam 10h&ndash;24h</div>
+          <a href="https://maps.google.com/?q=Dubai+Mall+Fashion+Avenue" target="_blank" rel="noopener" class="store-map-btn">Itin&eacute;raire &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link" onclick="closeMobile()">ACCUEIL</a>
+      <a href="index.html#collection" class="mobile-link" onclick="closeMobile()">COLLECTION</a>
+      <a href="index.html#bestseller" class="mobile-link" onclick="closeMobile()">BESTSELLER</a>
+      <a href="index.html#pyramide" class="mobile-link" onclick="closeMobile()">PYRAMIDE</a>
+      <a href="index.html#coffrets" class="mobile-link" onclick="closeMobile()">COFFRETS</a>
+      <a href="index.html#contact" class="mobile-link" onclick="closeMobile()">CONTACT</a>
+    </div>
+  </div>
+
+  <!-- Auth Modal shell -->
+  <div id="authOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-modal">
+      <button class="modal-close" id="authClose" aria-label="Fermer">&#x2715;</button>
+      <div id="authError" class="auth-error" hidden></div>
+      <div id="authLogin" class="auth-state">
+        <h2 id="authTitle" class="auth-heading">VOTRE ESPACE VMAX</h2>
+        <div class="auth-field">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" required placeholder="votre@email.com" />
+        </div>
+        <div class="auth-field">
+          <label for="loginPass">Mot de passe</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPass" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" />
+            <button type="button" class="pass-toggle" onclick="togglePass('loginPass',this)" aria-label="Afficher">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="#" class="auth-forgot" onclick="event.preventDefault();showAuthState(5)">Mot de passe oubli&eacute;&nbsp;?</a>
+        <button class="auth-btn primary" onclick="handleLogin()">M'IDENTIFIER</button>
+        <div class="auth-divider-line"></div>
+        <button class="auth-btn secondary" onclick="showAuthState(2)">CR&Eacute;ER MON COMPTE</button>
+      </div>
+      <div id="authRegister" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">&larr; Retour</button>
+        <h2 class="auth-heading">CR&Eacute;ER MON COMPTE</h2>
+        <div class="auth-row">
+          <div class="auth-field"><label for="regFirst">Pr&eacute;nom</label><input type="text" id="regFirst" required placeholder="Votre pr&eacute;nom" /></div>
+          <div class="auth-field"><label for="regLast">Nom</label><input type="text" id="regLast" required placeholder="Votre nom" /></div>
+        </div>
+        <div class="auth-field"><label for="regEmail">E-mail</label><input type="email" id="regEmail" required placeholder="votre@email.com" /></div>
+        <div class="auth-field">
+          <label for="regPass">Mot de passe</label>
+          <div class="pass-wrap">
+            <input type="password" id="regPass" required oninput="checkPassStrength(this.value)" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" />
+            <button type="button" class="pass-toggle" onclick="togglePass('regPass',this)" aria-label="Afficher"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="pass-strength" id="passStrength"><div class="pass-bar"></div><span class="pass-label"></span></div>
+        </div>
+        <div class="auth-field"><label for="regPassConfirm">Confirmer</label><input type="password" id="regPassConfirm" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" /></div>
+        <label class="auth-check"><input type="checkbox" id="regCGV" /> J'accepte les CGV</label>
+        <button class="auth-btn primary" onclick="handleRegister()">CR&Eacute;ER MON COMPTE</button>
+      </div>
+      <div id="authOTP" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">&larr; Retour</button>
+        <h2 class="auth-heading">V&Eacute;RIFICATION EMAIL</h2>
+        <p class="otp-info">Code envoy&eacute; &agrave;&nbsp;: <strong id="otpEmail">uti***@gmail.com</strong></p>
+        <div id="devCodeBanner" class="dev-code-banner" hidden><span class="dev-code-label">CODE (dev)&nbsp;:</span><span class="dev-code-value" id="devCodeValue">------</span></div>
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 1" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 2" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 3" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 4" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 5" />
+          <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" aria-label="Chiffre 6" />
+        </div>
+        <button class="auth-btn primary" onclick="verifyOTP()">V&Eacute;RIFIER</button>
+      </div>
+      <div id="authSuccess" class="auth-state" hidden>
+        <h2 class="auth-heading">BIENVENUE, <span id="authUserName">CLIENT</span>&nbsp;!</h2>
+        <p class="auth-success-sub">Votre compte VMAX est actif.</p>
+        <button class="auth-btn primary" onclick="document.getElementById('authOverlay').hidden=true">CONTINUER</button>
+        <button class="auth-btn secondary" onclick="handleLogout()" style="margin-top:8px">SE D&Eacute;CONNECTER</button>
+      </div>
+      <div id="authForgot" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(1)">&larr; Retour</button>
+        <h2 class="auth-heading">MOT DE PASSE OUBLI&Eacute;</h2>
+        <div class="auth-field"><label for="forgotEmail">E-mail</label><input type="email" id="forgotEmail" required placeholder="votre@email.com" /></div>
+        <button class="auth-btn primary" onclick="handleForgotPassword()">ENVOYER LE CODE</button>
+      </div>
+      <div id="authReset" class="auth-state" hidden>
+        <button class="auth-back" onclick="showAuthState(5)">&larr; Retour</button>
+        <h2 class="auth-heading">NOUVEAU MOT DE PASSE</h2>
+        <div class="auth-field"><label for="resetCode">Code</label><input type="text" id="resetCode" required maxlength="6" inputmode="numeric" placeholder="123456" /></div>
+        <div class="auth-field">
+          <label for="resetNewPass">Nouveau mot de passe</label>
+          <div class="pass-wrap">
+            <input type="password" id="resetNewPass" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" />
+            <button type="button" class="pass-toggle" onclick="togglePass('resetNewPass',this)" aria-label="Afficher"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="auth-field"><label for="resetConfirmPass">Confirmer</label><input type="password" id="resetConfirmPass" required placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" /></div>
+        <button class="auth-btn primary" onclick="handleResetPassword()">R&Eacute;INITIALISER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">ACCUEIL</a>
+      <span class="breadcrumb-sep">&rsaquo;</span>
+      <a href="index.html#collection">COLLECTION</a>
+      <span class="breadcrumb-sep">&rsaquo;</span>
+      <span class="breadcrumb-current" id="breadcrumbName">PRODUIT</span>
+    </nav>
+
+    <!-- ═══ PRODUCT MAIN ═══ -->
+    <section class="product-main" id="productMain" aria-label="Fiche produit">
+
+      <!-- Left: Image -->
+      <div class="product-img-col">
+        <div class="product-img-wrap">
+          <img id="productImg"
+               src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80"
+               alt="VMAX Parfum"
+               onerror="this.src='https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80'" />
+          <span class="product-tag-badge" id="productTagBadge" style="display:none"></span>
+          <span class="product-stock-badge" id="productStockBadge" style="display:none"></span>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="product-info-col">
+
+        <div>
+          <h1 class="product-name" id="productName">VMAX</h1>
+          <div class="product-sub" id="productSub"></div>
+          <!-- Signature olfactive — mots-clés dynamiques -->
+          <div class="product-keywords" id="productKeywords"></div>
+        </div>
+
+        <div class="product-rating-row">
+          <div class="product-stars" id="productStars" aria-label="Note produit"></div>
+          <div class="product-rating-count" id="productRatingCount"></div>
+        </div>
+
+        <!-- Performance — barres animées Sillage / Tenue / Intensité -->
+        <div class="perf-block" id="perfBlock">
+          <div class="perf-row">
+            <span class="perf-label">Sillage</span>
+            <div class="perf-bar"><div class="perf-fill" id="perfSillage"></div></div>
+            <span class="perf-val" id="perfSillageVal">0/10</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Tenue</span>
+            <div class="perf-bar"><div class="perf-fill" id="perfTenue"></div></div>
+            <span class="perf-val" id="perfTenueVal">0/10</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Intensité</span>
+            <div class="perf-bar"><div class="perf-fill" id="perfIntensite"></div></div>
+            <span class="perf-val" id="perfIntensiteVal">0/10</span>
+          </div>
+        </div>
+
+        <!-- Volume -->
+        <div>
+          <div class="volume-label">CHOISIR UN FORMAT</div>
+          <div class="volume-btns" id="volumeBtns" role="radiogroup" aria-label="Volume">
+            <button class="vol-btn" data-vol="30" data-mult="0.68" onclick="selectVolume(this)" role="radio" aria-checked="false">
+              30 ML<span class="vol-price" id="vol30Price"></span>
+            </button>
+            <button class="vol-btn active" data-vol="50" data-mult="1.0" onclick="selectVolume(this)" role="radio" aria-checked="true">
+              50 ML<span class="vol-price" id="vol50Price"></span>
+            </button>
+            <button class="vol-btn" data-vol="100" data-mult="1.42" onclick="selectVolume(this)" role="radio" aria-checked="false">
+              100 ML<span class="vol-price" id="vol100Price"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="product-price-row">
+          <div class="product-price" id="productPrice">0</div>
+          <div class="product-price-currency">MAD</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-actions">
+          <button class="btn-add-cart" id="btnAddCart" onclick="handleAddToCart()">
+            AJOUTER AU PANIER
+          </button>
+          <button class="btn-wishlist-product" id="btnWishlistProduct"
+                  onclick="handleWishlistToggle()" aria-label="Ajouter aux favoris">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" id="wishlistBtnSvg">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Moment idéal — dynamique selon catégorie -->
+        <div class="product-mood" id="productMoodBox">
+          <div class="mood-icon" id="moodIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="mood-text">
+            <strong id="moodTitle">MOMENT IDÉAL</strong>
+            <span id="moodText">—</span>
+          </div>
+        </div>
+
+        <!-- Citation poétique unique par parfum -->
+        <div class="product-quote" id="productQuoteBox">
+          <span id="productQuote">—</span>
+          <span class="product-quote-author">— Signature VMAX</span>
+        </div>
+
+        <!-- Advantages — grille 3 col compacte -->
+        <div class="product-advantages">
+          <div class="advantage-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="1"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <strong>LIVRAISON 48H</strong>
+            <span>Gratuit dès 800 MAD</span>
+          </div>
+          <div class="advantage-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-6H7"/>
+            </svg>
+            <strong>RETOUR 14J</strong>
+            <span>Satisfait ou remboursé</span>
+          </div>
+          <div class="advantage-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <strong>AUTHENTIQUE</strong>
+            <span>Conçu en France</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ TABS ═══ -->
+    <section class="product-tabs-section" aria-label="Informations produit">
+
+      <div class="tabs-nav" role="tablist" aria-label="Onglets produit">
+        <button class="tab-btn active" role="tab" aria-selected="true"  id="tabBtnDesc"   onclick="switchTab('desc')">DESCRIPTION</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" id="tabBtnNotes"  onclick="switchTab('notes')">NOTES OLFACTIVES</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" id="tabBtnReview" onclick="switchTab('review')">AVIS</button>
+      </div>
+
+      <!-- Description -->
+      <div id="tabDesc" class="tab-pane active" role="tabpanel" aria-labelledby="tabBtnDesc">
+        <div class="product-desc-text" id="productDescText">
+          <p>Chargement de la description&hellip;</p>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div id="tabNotes" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnNotes">
+        <div class="notes-pyramid">
+
+          <div class="notes-level top">
+            <div class="notes-level-header">
+              <div class="notes-level-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="notes-level-title">NOTES DE T&Ecirc;TE</div>
+                <div class="notes-level-sub">PREMI&Egrave;RE IMPRESSION &middot; 0&ndash;30 MIN</div>
+              </div>
+            </div>
+            <div class="notes-tags" id="notesTete"></div>
+          </div>
+
+          <div class="notes-level heart">
+            <div class="notes-level-header">
+              <div class="notes-level-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="notes-level-title">NOTES DE C&OElig;UR</div>
+                <div class="notes-level-sub">SIGNATURE &middot; 30&ndash;180 MIN</div>
+              </div>
+            </div>
+            <div class="notes-tags" id="notesCoeur"></div>
+          </div>
+
+          <div class="notes-level base">
+            <div class="notes-level-header">
+              <div class="notes-level-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </div>
+              <div>
+                <div class="notes-level-title">NOTES DE FOND</div>
+                <div class="notes-level-sub">SILLAGE &middot; +3 HEURES</div>
+              </div>
+            </div>
+            <div class="notes-tags" id="notesFond"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Avis -->
+      <div id="tabReview" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnReview">
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══ RELATED ═══ -->
+    <section class="related-section" id="relatedSection" aria-label="Vous aimerez aussi">
+      <div class="related-header">
+        <span class="related-eyebrow">COLLECTION</span>
+        <h2 class="related-title">VOUS AIMEREZ AUSSI</h2>
+      </div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <!-- ═══════════ BLOC A : Réassurance ═══════════ -->
+  <section class="vmax-reassurance" aria-label="Nos garanties">
+    <div class="container">
+      <div class="reassurance-grid">
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <div><strong>LIVRAISON 48H</strong><span>Gratuite d&egrave;s 800 MAD</span></div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-6H7"/></svg>
+          <div><strong>RETOURS 14J</strong><span>Satisfait ou rembours&eacute;</span></div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div><strong>PAIEMENT S&Eacute;CURIS&Eacute;</strong><span>SSL &middot; 3D Secure</span></div>
+        </div>
+        <div class="reassurance-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><strong>100% AUTHENTIQUE</strong><span>Certifi&eacute;, con&ccedil;u en France</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer" aria-labelledby="footerHeading">
+    <h2 id="footerHeading" class="sr-only" style="position:absolute;left:-9999px">Pied de page</h2>
+    <div class="container">
+
+      <div class="footer-main">
+        <div class="footer-col-brand">
+          <a href="index.html#top" class="footer-logo" aria-label="Accueil VMAX">VMAX</a>
+          <p class="footer-tagline">La puissance au masculin.</p>
+          <p class="footer-baseline">
+            Maison de parfumerie n&eacute;e de la passion, forg&eacute;e dans l'excellence.
+            Une signature olfactive pour l'homme qui ne se contente pas du commun.
+          </p>
+          <ul class="footer-social" aria-label="R&eacute;seaux sociaux">
+            <li><a href="https://www.instagram.com/amine__a_a_a/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer me" aria-label="TikTok" title="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78c.27 0 .54.04.78.1v-3.5a6.37 6.37 0 0 0-.78-.05A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.63a6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 3.76.92V6.17a4.83 4.83 0 0 1 0 .52z"/></svg></a></li>
+            <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer me" aria-label="Facebook" title="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+            <li><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer me" aria-label="YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">Collections <span class="footer-acc-arrow" aria-hidden="true">+</span></h3>
+          <ul class="footer-col-body">
+            <li><a href="index.html#collection">Intenses</a></li>
+            <li><a href="index.html#collection">Bois&eacute;s</a></li>
+            <li><a href="index.html#collection">Orientaux</a></li>
+            <li><a href="index.html#collection">Frais</a></li>
+            <li><a href="index.html#coffrets">Coffrets Prestige</a></li>
+            <li><a href="quiz.html">Quiz olfactif</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">Aide &amp; Service <span class="footer-acc-arrow" aria-hidden="true">+</span></h3>
+          <ul class="footer-col-body">
+            <li><a href="cgv.html#livraison">Livraison &amp; d&eacute;lais</a></li>
+            <li><a href="cgv.html#retours">Retours sous 14 jours</a></li>
+            <li><a href="cgv.html">Conditions G&eacute;n&eacute;rales</a></li>
+            <li><a href="politique-confidentialite.html">Vie priv&eacute;e &amp; RGPD</a></li>
+            <li><a class="footer-whatsapp-link" href="https://wa.me/212645240352" target="_blank" rel="noopener noreferrer"><span class="wa-dot" aria-hidden="true"></span>Discuter sur WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col" data-acc>
+          <h3 class="footer-col-title">Nos Boutiques <span class="footer-acc-arrow" aria-hidden="true">+</span></h3>
+          <address class="footer-col-body footer-addresses">
+            <span class="footer-addr">Casablanca <em>&middot; Morocco Mall</em></span>
+            <span class="footer-addr">Rabat <em>&middot; Mega Mall</em></span>
+            <span class="footer-addr">Marrakech <em>&middot; Marjane M&eacute;nara</em></span>
+            <span class="footer-addr">Paris <em>&middot; Faubourg St-Honor&eacute;</em></span>
+            <span class="footer-addr">Dubai <em>&middot; Dubai Mall</em></span>
+            <div class="footer-contact-mini">
+              <a class="footer-contact-row" href="tel:+212645240352" aria-label="Appeler VMAX">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.4 2 2 0 0 1 3.56 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +212 6 45 24 03 52
+              </a>
+              <a class="footer-contact-row" href="#" id="footerEmail" data-user="contact" data-domain="vmax-parfums.ma" aria-label="Email VMAX">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+                <span>contact <span aria-hidden="true">[at]</span> vmax-parfums.ma</span>
+              </a>
+              <span class="footer-hours-mini">Lun&ndash;Ven &middot; 9h&ndash;19h &nbsp;&middot;&nbsp; WhatsApp 7j/7</span>
+            </div>
+          </address>
+        </div>
+      </div>
+
+      <!-- Bloc C : Newsletter -->
+      <div class="footer-newsletter-band">
+        <div class="footer-newsletter-text">
+          <span class="footer-news-eyebrow">&mdash; Newsletter Exclusive</span>
+          <h3 class="footer-news-title">B&eacute;n&eacute;ficiez de <em>-15%</em> sur votre premi&egrave;re commande.</h3>
+        </div>
+        <form class="footer-newsletter-form" id="footerNewsletter" novalidate aria-label="Inscription newsletter">
+          <input type="email" id="footerNewsEmail" name="email" placeholder="Votre adresse email" required autocomplete="email" aria-label="Adresse email" />
+          <button type="submit" aria-label="S'inscrire">
+            <span>S'INSCRIRE</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="footer-newsletter-feedback" id="footerNewsFb" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span id="footerYear">2026</span> VMAX Parfums &mdash; Tous droits r&eacute;serv&eacute;s.</p>
+        <div class="footer-payment-mono" aria-label="Moyens de paiement">
+          <span class="pay-logo-mono" title="Visa"><svg width="30" height="12" viewBox="0 0 48 16"><path fill="currentColor" d="M22 0L18 16h-4l3-13c1-2 2-3 5-3zM30 16l3-13c1-2 2-3 5-3l-4 16zM44 0c-3 0-6 1-7 3l-2 9 4-2-1 6h4l3-16zM12 0L8 11 6 0H0v1c3 1 5 2 6 4l3 11h5L24 0z"/></svg></span>
+          <span class="pay-logo-mono" title="Mastercard"><svg width="28" height="18" viewBox="0 0 48 32"><circle cx="18" cy="16" r="13" fill="currentColor" opacity=".7"/><circle cx="30" cy="16" r="13" fill="currentColor" opacity=".4"/></svg></span>
+          <span class="pay-logo-mono" title="Amex"><svg width="32" height="12" viewBox="0 0 48 16"><text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="9" fill="currentColor" letter-spacing="0.3">AMEX</text></svg></span>
+          <span class="pay-logo-mono" title="CMI"><svg width="28" height="12" viewBox="0 0 48 16"><text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="9" fill="currentColor" letter-spacing="0.4">CMI</text></svg></span>
+          <span class="pay-logo-mono" title="COD"><svg width="28" height="12" viewBox="0 0 48 16"><text x="24" y="11" text-anchor="middle" font-family="Impact, sans-serif" font-size="8" fill="currentColor" letter-spacing="0.25">COD</text></svg></span>
+        </div>
+        <p class="footer-credit-right">
+          <span class="footer-made-in"><span aria-hidden="true">&#127474;&#127462;</span> Con&ccedil;u avec passion au Maroc</span>
+          <span class="footer-credit-sep" aria-hidden="true">|</span>
+          <a href="mentions-legales.html">Mentions l&eacute;gales</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ DRAWERS & UI ═══════════ -->
+
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-backdrop" onclick="closeCart()"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>MON PANIER</h3>
+        <button class="cart-close" onclick="closeCart()" aria-label="Fermer">&#x2715;</button>
+      </div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="cart-total"><span>TOTAL</span><span id="cartTotal">0 MAD</span></div>
+        <button class="btn-primary cart-checkout" id="btnCheckout">COMMANDER</button>
+        <p class="cart-secure">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Paiement 100% s&eacute;curis&eacute;
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="wishlistDrawer" class="wishlist-drawer" aria-hidden="true" role="dialog" aria-label="Mes favoris">
+    <div class="wishlist-backdrop" onclick="closeWishlist()"></div>
+    <div class="wishlist-panel">
+      <div class="cart-header">
+        <h3>MES FAVORIS</h3>
+        <button class="cart-close" onclick="closeWishlist()" aria-label="Fermer">&#x2715;</button>
+      </div>
+      <div class="cart-body" id="wishlistBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <div id="cookieBanner" class="cookie-banner" hidden>
+    <p>VMAX utilise des cookies pour am&eacute;liorer votre exp&eacute;rience.</p>
+    <div class="cookie-btns">
+      <button class="btn-primary" onclick="acceptCookies()">ACCEPTER</button>
+      <button class="btn-ghost cookie-decline" onclick="acceptCookies()">REFUSER</button>
+    </div>
+  </div>
+
+  <button id="backToTop" class="back-to-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="script.js"></script>
+  <script>
+    /* ═══════════════════════════════════════════════
+       VMAX — PRODUCT PAGE LOGIC
+       Depends on: products[], PYRAMIDE, addToCart(),
+       toggleWishlist(), wishlist[], showToast()
+       all loaded from script.js above.
+       ═══════════════════════════════════════════════ */
+
+    const IS_OFFLINE = (window.location.protocol === 'file:');
+    /* VMAX FIX — same-origin pour fonctionner sur n'importe quel port */
+    const API_BASE   = IS_OFFLINE ? null : '';
+
+    /* ─── Notes fallback par catégorie ─── */
+    const CATEGORY_NOTES = {
+      intense:  { top: ['Poivre Noir','Bergamote'],     heart: ['Cuir Fumé','Oud','Encens'],       base: ['Ambre','Vétiver','Musc'] },
+      frais:    { top: ['Bergamote','Citron','Menthe'],  heart: ['Jasmin','Iris'],                  base: ['Musc Blanc','Cèdre'] },
+      boise:    { top: ['Cardamome','Gingembre'],        heart: ['Cèdre','Santal'],                 base: ['Vétiver','Patchouli','Mousse'] },
+      oriental: { top: ['Safran','Cardamome'],            heart: ['Rose','Oud','Encens'],            base: ['Ambre','Benjoin','Musc Oriental'] },
+    };
+
+    /* ─── DONNÉES PERSONNALISÉES par catégorie (sillage / tenue / intensité + signature) ─── */
+    const CATEGORY_META = {
+      intense: {
+        sillage: 9, tenue: 9, intensite: 10,
+        keywords: ['Magnétique', 'Dominant', 'Nocturne'],
+        moodTitle: 'IDÉAL LE SOIR',
+        mood: 'Soirées, occasions marquantes, rendez-vous où l\'on veut être inoubliable.',
+      },
+      frais: {
+        sillage: 6, tenue: 7, intensite: 5,
+        keywords: ['Cristallin', 'Énergique', 'Solaire'],
+        moodTitle: 'IDÉAL EN JOURNÉE',
+        mood: 'Bureau, sport, voyages, climats chauds — la fraîcheur qui dure.',
+      },
+      boise: {
+        sillage: 8, tenue: 9, intensite: 8,
+        keywords: ['Authentique', 'Profond', 'Naturel'],
+        moodTitle: 'IDÉAL EN AUTOMNE',
+        mood: 'Saisons fraîches, sorties élégantes, instants de contemplation.',
+      },
+      oriental: {
+        sillage: 9, tenue: 10, intensite: 9,
+        keywords: ['Mystérieux', 'Opulent', 'Voyageur'],
+        moodTitle: 'IDÉAL EN HIVER',
+        mood: 'Cérémonies, dîners, atmosphères feutrées et nuits prolongées.',
+      },
+      sport: {
+        sillage: 5, tenue: 6, intensite: 6,
+        keywords: ['Dynamique', 'Athlétique', 'Pur'],
+        moodTitle: 'IDÉAL EN MOUVEMENT',
+        mood: 'Activités physiques, journées actives, énergie en continu.',
+      },
+    };
+
+    /* ─── CITATIONS poétiques UNIQUES par produit (par id) ─── */
+    const PRODUCT_QUOTES = {
+      1:  'L\'absolu n\'est jamais bruyant. Il se devine, puis il s\'impose.',
+      2:  'Une vague qui se brise, puis le souvenir d\'un océan tout entier.',
+      3:  'Le bois ancien parle à voix basse. Il faut savoir l\'écouter.',
+      4:  'L\'Orient n\'est pas un lieu, c\'est un état de l\'âme.',
+      5:  'Le feu sacré des épices, distillé pour les nuits qui comptent.',
+      6:  'L\'éclat des agrumes au lever du jour. Simple, vif, parfait.',
+      7:  'Du sable, du soleil, et le vertige des dunes infinies.',
+      8:  'Une lumière qui ne s\'éteint qu\'à l\'aube — et encore.',
+      9:  'L\'élégance n\'a pas besoin de se justifier. Elle se sent.',
+      10: 'Le minimalisme comme luxe absolu. Rien de trop, rien de manquant.',
+      11: 'Le froid précieux, comme un diamant que l\'on porte sur la peau.',
+      12: 'L\'intensité brute, sans détour, sans excuse.',
+      13: 'Le plaisir prend la forme d\'un parfum. Inattendu, gourmand, magnétique.',
+      14: 'Demain commence ici, dans un sillage que personne n\'a encore senti.',
+      15: 'La fleur n\'est plus féminine. Elle redevient humaine.',
+      16: 'Le mouvement pur, capturé dans une note. Vivant.',
+      17: 'Le souffle d\'été qui s\'attarde sur la peau, longtemps après le coucher.',
+      18: 'Léger comme une promesse, fidèle comme un serment.',
+      19: 'La terre, la pierre, la racine. Tout ce qui nous tient debout.',
+      20: 'Au-delà du noir, il y a un autre noir. Plus profond. C\'est ici.',
+      21: 'L\'édition compte. Le geste, lui, est éternel.',
+      22: 'Quand le blanc devient une couleur. Pure, intense, infinie.',
+    };
+
+    /* ─── Descriptions luxueuses par catégorie ─── */
+    const CATEGORY_DESC = {
+      intense: [
+        '<p>Une fragrance con&ccedil;ue pour les hommes qui refusent de passer inaper&ccedil;us. <strong>Intense, dominateur, inoubliable.</strong> Le sillage s\'impose avec autorit&eacute;, m&ecirc;lant l\'ardeur du poivre noir &agrave; la profondeur myst&eacute;rieuse de l\'oud.</p>',
+        '<p>Chaque note a &eacute;t&eacute; s&eacute;lectionn&eacute;e pour son caract&egrave;re affirm&eacute;, sa long&eacute;vit&eacute; et sa capacit&eacute; &agrave; marquer les esprits. De l\'explosion initiale des &eacute;pices jusqu\'au fond chaleureux de musc et d\'ambre, cette fragrance accompagne l\'homme du matin au soir, du bureau &agrave; la soir&eacute;e.</p>'
+      ],
+      frais: [
+        '<p>La fra&icirc;cheur &eacute;lev&eacute;e au rang d\'art. <strong>Claire, nette, respirante.</strong> Une ode &agrave; la puret&eacute; masculine, compos&eacute;e de notes marines et d\'agrumes du bassin m&eacute;diterran&eacute;en.</p>',
+        '<p>La l&eacute;g&egrave;ret&eacute; de cette fragrance ne doit pas tromper&nbsp;: elle poss&egrave;de un caract&egrave;re affirm&eacute;, une pr&eacute;sence discr&egrave;te mais constante. Id&eacute;ale pour l\'homme moderne qui cultive l\'&eacute;l&eacute;gance sans ostentation.</p>'
+      ],
+      boise: [
+        '<p>Les profondeurs de la for&ecirc;t primaire, captur&eacute;es dans un flacon. <strong>Terreux, enracin&eacute;, vivant.</strong> Les essences de bois pr&eacute;cieux &mdash; c&egrave;dre de l\'Atlas, santal, v&eacute;tiver &mdash; se fondent en une composition d\'une richesse rare.</p>',
+        '<p>Une fragrance pour l\'homme ancr&eacute; dans ses valeurs, qui appr&eacute;cie les mati&egrave;res nobles et les compositions qui r&eacute;v&egrave;lent leur complexit&eacute; au fil des heures. La beaut&eacute; de la nature sauvage transcrite en parfumerie de luxe.</p>'
+      ],
+      oriental: [
+        '<p>Un voyage sensoriel au c&oelig;ur de l\'Orient myst&eacute;rieux. <strong>Chaleureux, envo&ucirc;tant, ancestral.</strong> Le safran, l\'oud et l\'encens s\'entrelacent pour cr&eacute;er une composition d\'une richesse opulente.</p>',
+        '<p>Cette fragrance &eacute;voque les souks parfum&eacute;s, les nuits &eacute;toil&eacute;es du d&eacute;sert et le luxe des palais ottomans. Un sillage royal qui ne laisse personne indiff&eacute;rent, et qui marque la m&eacute;moire de ceux qui le croisent.</p>'
+      ],
+    };
+
+    /* ─── Avis statiques par catégorie ─── */
+    const CATEGORY_REVIEWS = {
+      intense: [
+        { stars: 5, text: 'Un parfum qui impose le respect d&egrave;s les premi&egrave;res secondes. Le sillage dure toute la journ&eacute;e. Absolument exceptionnel.', name: 'Karim B.', loc: 'Casablanca', initials: 'KB' },
+        { stars: 5, text: 'Je cherchais quelque chose d\'unique et de puissant. J\'ai trouv&eacute;. Ce parfum est une v&eacute;ritable d&eacute;claration de caract&egrave;re.', name: 'Youssef M.', loc: 'Rabat', initials: 'YM' },
+        { stars: 4, text: 'Tr&egrave;s belle tenue sur la peau. Le rapport qualit&eacute;-prix est imbattable pour un parfum de cette lign&eacute;e.', name: 'Omar S.', loc: 'Paris', initials: 'OS' },
+      ],
+      frais: [
+        { stars: 5, text: 'Une fra&icirc;cheur incomparable, m&ecirc;me sous la chaleur marocaine. Mon parfum pour le bureau et les voyages.', name: 'Mehdi L.', loc: 'Marrakech', initials: 'ML' },
+        { stars: 4, text: 'Tr&egrave;s propre, tr&egrave;s &eacute;l&eacute;gant. Id&eacute;al pour ceux qui veulent une signature discr&egrave;te et raffin&eacute;e.', name: 'Sami J.', loc: 'Lyon', initials: 'SJ' },
+        { stars: 5, text: 'J\'ai essay&eacute; beaucoup de fragrances fra&icirc;ches. Celle-ci est dans une autre cat&eacute;gorie. Bravo VMAX.', name: 'Hamza K.', loc: 'Duba&iuml;', initials: 'HK' },
+      ],
+      boise: [
+        { stars: 5, text: 'Des notes de c&egrave;dre et v&eacute;tiver qui &eacute;voquent une for&ecirc;t ancienne. Profond, masculin, ensorcelant.', name: 'Rachid E.', loc: 'Paris', initials: 'RE' },
+        { stars: 5, text: 'Un parfum bois&eacute; d\'une sophistication rare. Je le porte pour les occasions importantes.', name: 'Idriss B.', loc: 'Bruxelles', initials: 'IB' },
+        { stars: 4, text: 'Le santal et le patchouli en fond sont une merveille. Longue tenue, projection excellente.', name: 'Anas T.', loc: 'F&egrave;s', initials: 'AT' },
+      ],
+      oriental: [
+        { stars: 5, text: 'Le safran et l\'oud de haute qualit&eacute; sont perceptibles d&egrave;s l\'ouverture. Un voyage sensoriel complet.', name: 'Ahmed R.', loc: 'Marrakech', initials: 'AR' },
+        { stars: 5, text: 'Le meilleur oriental que j\'ai port&eacute; depuis des ann&eacute;es. La projection et la long&eacute;vit&eacute; sont hors normes.', name: 'Nabil F.', loc: 'Bordeaux', initials: 'NF' },
+        { stars: 5, text: 'Un chef-d\'oeuvre olfactif. Chaud, enveloppant, luxueux. Compliments garantis.', name: 'Walid A.', loc: 'Oujda', initials: 'WA' },
+      ],
+    };
+
+    /* ─── State ─── */
+    var currentProduct    = null;
+    var currentBasePrice  = 0;
+    var currentMultiplier = 1.0;
+    var currentVolLabel   = '50 ML';
+
+    /* ─── URL params ─── */
+    var _params    = new URLSearchParams(window.location.search);
+    var productId  = parseInt(_params.get('id'), 10);
+
+    /* ─── Helpers ─── */
+    function renderStars(n) {
+      var s = '';
+      for (var i = 0; i < 5; i++) s += (i < n) ? '&#9733;' : '&#9734;';
+      return s;
+    }
+    function calcPrice(base, mult) { return Math.round(base * mult); }
+    function fmtPrice(n) { return n.toLocaleString('fr-FR'); }
+
+    /* ─── Volume selector ─── */
+    function selectVolume(btn) {
+      document.querySelectorAll('.vol-btn').forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-checked', 'true');
+      currentMultiplier = parseFloat(btn.dataset.mult);
+      currentVolLabel   = btn.dataset.vol + ' ML';
+      updateDisplayedPrice();
+    }
+
+    function updateDisplayedPrice() {
+      var price = calcPrice(currentBasePrice, currentMultiplier);
+      var el    = document.getElementById('productPrice');
+      if (!el) return;
+      el.style.opacity   = '0';
+      el.style.transform = 'translateY(6px)';
+      el.style.transition = 'opacity .25s, transform .25s';
+      setTimeout(function() {
+        el.textContent     = fmtPrice(price);
+        el.style.opacity   = '1';
+        el.style.transform = 'translateY(0)';
+      }, 180);
+    }
+
+    function populateVolumePrices(base) {
+      document.getElementById('vol30Price').textContent  = fmtPrice(calcPrice(base, 0.68))  + ' MAD';
+      document.getElementById('vol50Price').textContent  = fmtPrice(calcPrice(base, 1.0))   + ' MAD';
+      document.getElementById('vol100Price').textContent = fmtPrice(calcPrice(base, 1.42)) + ' MAD';
+    }
+
+    /* ─── Populate notes ─── */
+    function populateNotes(product) {
+      var topNotes, heartNotes, baseNotes;
+      var entry = (typeof PYRAMIDE !== 'undefined') ? PYRAMIDE[product.name] : null;
+
+      if (entry) {
+        topNotes   = entry.top   || [];
+        heartNotes = entry.heart || [];
+        baseNotes  = entry.base  || [];
+      } else {
+        var fb = CATEGORY_NOTES[product.category] || CATEGORY_NOTES.intense;
+        topNotes   = fb.top;
+        heartNotes = fb.heart;
+        baseNotes  = fb.base;
+      }
+
+      function tagsHTML(arr) {
+        return arr.map(function(n) { return '<span class="note-tag">' + n + '</span>'; }).join('');
+      }
+
+      var tEl = document.getElementById('notesTete');
+      var cEl = document.getElementById('notesCoeur');
+      var fEl = document.getElementById('notesFond');
+      if (tEl) tEl.innerHTML = tagsHTML(topNotes);
+      if (cEl) cEl.innerHTML = tagsHTML(heartNotes);
+      if (fEl) fEl.innerHTML = tagsHTML(baseNotes);
+    }
+
+    /* ─── Populate signature : keywords + mood + quote + perf bars ─── */
+    function populateSignature(product) {
+      var meta = CATEGORY_META[product.category] || CATEGORY_META.intense;
+
+      /* Mots-clés */
+      var kwEl = document.getElementById('productKeywords');
+      if (kwEl) {
+        kwEl.innerHTML = meta.keywords.map(function(k) {
+          return '<span class="kw-tag">' + k + '</span>';
+        }).join('');
+      }
+
+      /* Moment idéal */
+      var mt = document.getElementById('moodTitle');
+      var mx = document.getElementById('moodText');
+      if (mt) mt.textContent = meta.moodTitle;
+      if (mx) mx.textContent = meta.mood;
+
+      /* Citation poétique */
+      var qEl = document.getElementById('productQuote');
+      if (qEl) qEl.textContent = PRODUCT_QUOTES[product.id] || 'Une signature à part. Unique. Inoubliable.';
+
+      /* Perf bars — reset puis animation au reveal */
+      var sill = document.getElementById('perfSillage');
+      var ten  = document.getElementById('perfTenue');
+      var ints = document.getElementById('perfIntensite');
+      var sVal = document.getElementById('perfSillageVal');
+      var tVal = document.getElementById('perfTenueVal');
+      var iVal = document.getElementById('perfIntensiteVal');
+      if (sill) sill.style.width = '0';
+      if (ten)  ten.style.width  = '0';
+      if (ints) ints.style.width = '0';
+      if (sVal) sVal.textContent = meta.sillage + '/10';
+      if (tVal) tVal.textContent = meta.tenue + '/10';
+      if (iVal) iVal.textContent = meta.intensite + '/10';
+
+      /* Animation : décalée pour effet cascade */
+      setTimeout(function() { if (sill) sill.style.width = (meta.sillage   * 10) + '%'; }, 150);
+      setTimeout(function() { if (ten)  ten.style.width  = (meta.tenue     * 10) + '%'; }, 280);
+      setTimeout(function() { if (ints) ints.style.width = (meta.intensite * 10) + '%'; }, 410);
+    }
+
+    /* ─── Populate description ─── */
+    function populateDescription(product) {
+      var el    = document.getElementById('productDescText');
+      if (!el) return;
+      var entry = (typeof PYRAMIDE !== 'undefined') ? PYRAMIDE[product.name] : null;
+      var catD  = CATEGORY_DESC[product.category] || CATEGORY_DESC.intense;
+      var html  = '';
+      if (entry && entry.desc) html += '<p><strong>' + entry.desc + '</strong></p>';
+      html += catD.join('');
+      el.innerHTML = html;
+    }
+
+    /* ─── Populate reviews ─── */
+    function populateReviews(product) {
+      var grid = document.getElementById('reviewsGrid');
+      if (!grid) return;
+      var reviews = CATEGORY_REVIEWS[product.category] || CATEGORY_REVIEWS.intense;
+      grid.innerHTML = reviews.map(function(r) {
+        return '<div class="review-card">' +
+          '<div class="review-stars" aria-label="' + r.stars + ' étoiles">' + renderStars(r.stars) + '</div>' +
+          '<div class="review-text">&ldquo;' + r.text + '&rdquo;</div>' +
+          '<div class="review-author-row">' +
+            '<div class="review-avatar" aria-hidden="true">' + r.initials + '</div>' +
+            '<div>' +
+              '<div class="review-author-name">' + r.name + '</div>' +
+              '<div class="review-author-loc">' + r.loc + '</div>' +
+            '</div>' +
+            '<div class="review-verified">V&Eacute;RIFI&Eacute;</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    /* ─── Populate related products ─── */
+    function populateRelated(product) {
+      var grid = document.getElementById('relatedGrid');
+      if (!grid) return;
+      var related = (typeof products !== 'undefined')
+        ? products.filter(function(p) { return p.category === product.category && p.id !== product.id; }).slice(0, 4)
+        : [];
+
+      if (!related.length) {
+        var sec = document.getElementById('relatedSection');
+        if (sec) sec.style.display = 'none';
+        return;
+      }
+
+      grid.innerHTML = related.map(function(p) {
+        return '<a href="product.html?id=' + p.id + '" class="related-card" aria-label="Voir ' + p.name + '">' +
+          '<div class="related-card-img">' +
+            '<img src="' + p.img + '" alt="VMAX ' + p.name + '" loading="lazy"' +
+                 ' onerror="this.src=\'https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80\'" />' +
+          '</div>' +
+          '<div class="related-card-info">' +
+            '<div class="related-card-name">VMAX ' + p.name + '</div>' +
+            '<div class="related-card-sub">' + p.sub + '</div>' +
+            '<div class="related-card-price">' + fmtPrice(p.price) + ' MAD</div>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+    }
+
+    /* ─── Add to cart ─── */
+    function handleAddToCart() {
+      if (!currentProduct) return;
+      var price = calcPrice(currentBasePrice, currentMultiplier);
+      var item  = {
+        id:      currentProduct.id,
+        name:    currentProduct.name + ' (' + currentVolLabel + ')',
+        price:   price,
+        img:     currentProduct.img,
+        sub:     currentProduct.sub + ' · ' + currentVolLabel,
+        variant: currentVolLabel,
+      };
+      var prod = (typeof products !== 'undefined') ? products.find(function(p) { return p.id === currentProduct.id; }) : null;
+      if (prod && prod.stock === 0) {
+        if (typeof showToast === 'function') showToast('Ce parfum est épuisé.', 'error');
+        return;
+      }
+      if (typeof addToCart === 'function') addToCart(item);
+    }
+
+    /* ─── Wishlist toggle ─── */
+    function handleWishlistToggle() {
+      if (!currentProduct) return;
+      var btn = document.getElementById('btnWishlistProduct');
+      if (typeof toggleWishlist === 'function') toggleWishlist(currentProduct.id, btn);
+      var inList = (typeof wishlist !== 'undefined') && wishlist.includes(currentProduct.id);
+      var svg = document.getElementById('wishlistBtnSvg');
+      if (svg) svg.setAttribute('fill', inList ? '#CC0000' : 'none');
+    }
+
+    /* ─── Tab switching ─── */
+    function switchTab(tab) {
+      var map = { desc: 'tabDesc', notes: 'tabNotes', review: 'tabReview' };
+      var btnMap = { desc: 'tabBtnDesc', notes: 'tabBtnNotes', review: 'tabBtnReview' };
+      Object.keys(map).forEach(function(t) {
+        var pane = document.getElementById(map[t]);
+        var btn  = document.getElementById(btnMap[t]);
+        var on   = (t === tab);
+        if (pane) pane.classList.toggle('active', on);
+        if (btn)  { btn.classList.toggle('active', on); btn.setAttribute('aria-selected', String(on)); }
+      });
+    }
+
+    /* ─── Render product ─── */
+    function renderProduct(product) {
+      currentProduct    = product;
+      currentBasePrice  = product.price;
+      currentMultiplier = 1.0;
+      currentVolLabel   = '50 ML';
+
+      /* Page title */
+      document.title = 'VMAX \u2014 ' + product.name + ' | Parfum Masculin de Luxe';
+
+      /* Breadcrumb */
+      var bcEl = document.getElementById('breadcrumbName');
+      if (bcEl) bcEl.textContent = product.name.toUpperCase();
+
+      /* Image */
+      var imgEl = document.getElementById('productImg');
+      if (imgEl) { imgEl.src = product.img; imgEl.alt = 'VMAX ' + product.name + ' \u2014 ' + product.sub; }
+
+      /* Tag badge */
+      var tagBadge = document.getElementById('productTagBadge');
+      if (tagBadge) {
+        if (product.tag) {
+          tagBadge.textContent = product.tag;
+          tagBadge.style.display = '';
+          tagBadge.className = 'product-tag-badge' +
+            (product.tag === 'Exclusif' || product.tag === '\u00C9dition Limit\u00E9e' ? ' gold' :
+             product.tag === 'Nouveau' ? ' new' : '');
+        } else {
+          tagBadge.style.display = 'none';
+        }
+      }
+
+      /* Stock badge */
+      var stockBadge = document.getElementById('productStockBadge');
+      var addBtn     = document.getElementById('btnAddCart');
+      if (stockBadge) {
+        if (product.stock === 0) {
+          stockBadge.textContent = '\u00C9PUIS\u00C9';
+          stockBadge.style.display = '';
+          stockBadge.style.background = 'rgba(100,0,0,.9)';
+          if (addBtn) { addBtn.disabled = true; addBtn.textContent = '\u00C9PUIS\u00C9'; addBtn.style.opacity = '.5'; }
+        } else if (product.stock <= 5) {
+          stockBadge.textContent = product.stock + ' restant' + (product.stock > 1 ? 's' : '') + ' en stock';
+          stockBadge.style.display = '';
+        } else {
+          stockBadge.style.display = 'none';
+        }
+      }
+
+      /* Name & Sub */
+      var nameEl = document.getElementById('productName');
+      var subEl  = document.getElementById('productSub');
+      if (nameEl) nameEl.textContent = 'VMAX ' + product.name.toUpperCase();
+      if (subEl)  subEl.textContent  = product.sub;
+
+      /* Stars */
+      var starsEl = document.getElementById('productStars');
+      var countEl = document.getElementById('productRatingCount');
+      if (starsEl) starsEl.innerHTML = renderStars(product.rating);
+      if (countEl) countEl.textContent = product.rating + '/5 \u00B7 ' + (12 + product.id) + ' avis';
+
+      /* Volume prices & default display */
+      populateVolumePrices(product.price);
+      var priceEl = document.getElementById('productPrice');
+      if (priceEl) priceEl.textContent = fmtPrice(product.price);
+
+      /* Wishlist button state */
+      var wBtn   = document.getElementById('btnWishlistProduct');
+      var wSvg   = document.getElementById('wishlistBtnSvg');
+      var inList = (typeof wishlist !== 'undefined') && wishlist.includes(product.id);
+      if (wBtn) wBtn.classList.toggle('liked', inList);
+      if (wSvg) wSvg.setAttribute('fill', inList ? '#CC0000' : 'none');
+
+      /* Personnalisation par parfum */
+      populateSignature(product);
+
+      /* Content tabs */
+      populateDescription(product);
+      populateNotes(product);
+      populateReviews(product);
+      populateRelated(product);
+    }
+
+    /* ─── Analytics ─── */
+    function trackProductView(id) {
+      if (!IS_OFFLINE && API_BASE) {
+        fetch(API_BASE + '/api/analytics', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ event: 'product_view', data: { id: id }, page: 'product.html' }),
+        }).catch(function() {});
+      }
+    }
+
+    /* ─── Init ─── */
+    document.addEventListener('DOMContentLoaded', function() {
+
+      /* Validate */
+      if (isNaN(productId)) { window.location.href = 'index.html#collection'; return; }
+      var product = (typeof products !== 'undefined')
+        ? products.find(function(p) { return p.id === productId; })
+        : null;
+      if (!product) { window.location.href = 'index.html#collection'; return; }
+
+      renderProduct(product);
+      trackProductView(productId);
+
+      /* Scroll events */
+      var nav    = document.getElementById('navbar');
+      var btt    = document.getElementById('backToTop');
+      var bar    = document.getElementById('vmaxScrollBar');
+      var sticky = document.getElementById('vmaxStickyCart');
+
+      window.addEventListener('scroll', function() {
+        var y = window.scrollY;
+        if (nav) nav.classList.toggle('scrolled', y > 60);
+        if (btt) btt.classList.toggle('visible', y > 500);
+        if (bar) {
+          var h   = document.documentElement;
+          var pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+          bar.style.width = (isFinite(pct) ? pct : 0) + '%';
+        }
+        if (sticky) {
+          var c       = JSON.parse(localStorage.getItem('vmaxCart') || '[]');
+          var mobile  = window.innerWidth <= 768;
+          sticky.style.display = (mobile && y > 600 && c.length) ? 'flex' : 'none';
+          if (c.length) {
+            var cnt = c.reduce(function(s, i) { return s + (i.qty || 1); }, 0);
+            var tot = c.reduce(function(s, i) { return s + (i.price * (i.qty || 1)); }, 0);
+            var cEl = document.getElementById('stickyCartCount');
+            var tEl = document.getElementById('stickyCartTotal');
+            if (cEl) cEl.textContent = cnt;
+            if (tEl) tEl.textContent = tot.toLocaleString('fr-FR');
+          }
+        }
+      }, { passive: true });
+
+      /* Cart icon */
+      document.getElementById('navCart')?.addEventListener('click', function() {
+        if (typeof openCart === 'function') openCart();
+      });
+
+      /* Wishlist icon */
+      document.getElementById('btnWishlistNav')?.addEventListener('click', function() {
+        if (typeof openWishlist === 'function') openWishlist();
+      });
+
+      /* Account icon */
+      document.getElementById('navAccount')?.addEventListener('click', function() {
+        var o = document.getElementById('authOverlay');
+        if (o) o.hidden = false;
+      });
+
+      /* Store icon */
+      document.getElementById('btnStore')?.addEventListener('click', function() {
+        var m = document.getElementById('storeModal');
+        if (m) m.hidden = false;
+      });
+      document.getElementById('storeClose')?.addEventListener('click', function() {
+        var m = document.getElementById('storeModal');
+        if (m) m.hidden = true;
+      });
+
+      /* Auth close */
+      document.getElementById('authClose')?.addEventListener('click', function() {
+        var o = document.getElementById('authOverlay');
+        if (o) o.hidden = true;
+      });
+
+      /* Checkout */
+      document.getElementById('btnCheckout')?.addEventListener('click', function() {
+        var c = (typeof cart !== 'undefined') ? cart : [];
+        if (!c.length) { if (typeof showToast === 'function') showToast('Votre panier est vide.', 'warning'); return; }
+        localStorage.setItem('vmaxCart', JSON.stringify(c));
+        window.location.href = 'checkout.html';
+      });
+
+      /* Escape key */
+      document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Escape') return;
+        if (typeof closeCart     === 'function') closeCart();
+        if (typeof closeMobile   === 'function') closeMobile();
+        if (typeof closeWishlist === 'function') closeWishlist();
+        var o = document.getElementById('authOverlay');  if (o) o.hidden = true;
+        var m = document.getElementById('storeModal');   if (m) m.hidden = true;
+      });
+
+      /* Cookie banner */
+      if (typeof initCookieBanner === 'function') initCookieBanner();
+
+      /* Cursor */
+      if (typeof initCursor === 'function') initCursor();
+
+      /* Search */
+      if (typeof initSearch === 'function') initSearch();
+
+      /* Hamburger */
+      if (typeof initHamburger === 'function') initHamburger();
+
+      /* Wishlist count */
+      if (typeof updateWishlistCount === 'function') updateWishlistCount();
+
+    });
+  </script>
+</body>
+</html>

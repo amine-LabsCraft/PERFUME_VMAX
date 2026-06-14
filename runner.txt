@@ -1,0 +1,3 @@
+:: Ctrl+C dans le terminal serveur, puis :
+cd backend
+npm run dev

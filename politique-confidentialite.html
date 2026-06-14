@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politique de confidentialité — VMAX Parfums</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: #0a0a0a; color: #e8e8e8; font-family: Georgia, serif; cursor: auto !important; }
+  a, button { cursor: pointer !important; }
+  main { max-width: 760px; margin: 4rem auto; padding: 2rem; line-height: 1.7; }
+  h1 { font-family: Impact, sans-serif; color: #CC0000; font-size: 3rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  h2 { color: #fff; margin: 2rem 0 0.7rem; font-size: 1.3rem; border-left: 3px solid #CC0000; padding-left: 0.8rem; }
+  p, li { color: rgba(255,255,255,.7); font-size: 0.95rem; }
+  ul { padding-left: 1.5rem; margin: 0.5rem 0 1rem; }
+  a { color: #CC0000; }
+  .box { background: #111; border: 1px solid #1e1e1e; padding: 1.5rem; margin: 1.5rem 0; border-left: 3px solid #CC0000; }
+  .box strong { color: #fff; }
+  .back { display: inline-block; margin-top: 3rem; padding: 0.8rem 1.5rem; border: 1px solid #1e1e1e; color: #fff; text-decoration: none; letter-spacing: 0.15em; font-family: monospace; font-size: 0.8rem; text-transform: uppercase; }
+  .back:hover { border-color: #CC0000; color: #CC0000; }
+  .tag { font-family: monospace; font-size: 0.7rem; letter-spacing: 0.3em; color: #CC0000; text-transform: uppercase; }
+  code { background: #111; padding: 2px 6px; border-radius: 2px; color: #CC0000; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">— Vie privée &amp; RGPD</div>
+  <h1>Confidentialité</h1>
+
+  <h2>1. Responsable du traitement</h2>
+  <p>
+    VMAX Parfums — Casablanca, Maroc — <a href="mailto:contact@vmax-parfums.ma">contact@vmax-parfums.ma</a>
+  </p>
+
+  <h2>2. Données collectées</h2>
+  <ul>
+    <li><strong>Compte</strong> : prénom, nom, email, mot de passe (haché bcrypt)</li>
+    <li><strong>Commandes</strong> : adresse de livraison, téléphone, historique d'achat</li>
+    <li><strong>Navigation</strong> : événements anonymisés (clic produit, durée session) pour analytics interne</li>
+    <li><strong>Paiement</strong> : aucune donnée bancaire stockée — traitée exclusivement par Stripe (PCI-DSS niveau 1)</li>
+  </ul>
+
+  <h2>3. Finalités</h2>
+  <ul>
+    <li>Gestion du compte et de l'authentification</li>
+    <li>Traitement et expédition des commandes</li>
+    <li>Communication relative aux commandes (emails transactionnels)</li>
+    <li>Amélioration du service via analytics anonymisée</li>
+  </ul>
+
+  <h2>4. Base légale</h2>
+  <p>
+    Exécution du contrat (vente), consentement (newsletter optionnelle), obligation légale
+    (facturation), intérêt légitime (sécurité &amp; prévention fraude).
+  </p>
+
+  <h2>5. Durée de conservation</h2>
+  <ul>
+    <li><strong>Compte actif</strong> : tant que le compte n'est pas supprimé</li>
+    <li><strong>Historique commandes</strong> : 10 ans (obligation comptable)</li>
+    <li><strong>Données analytics</strong> : 13 mois maximum</li>
+    <li><strong>Codes OTP &amp; reset</strong> : 10 minutes, puis automatiquement purgés</li>
+  </ul>
+
+  <h2>6. Vos droits (RGPD)</h2>
+  <div class="box">
+    <p>
+      Vous disposez à tout moment des droits suivants :
+    </p>
+    <ul>
+      <li><strong>Accès</strong> : récupérer toutes vos données via <code>GET /api/me/export-data</code> (téléchargement JSON depuis votre espace compte)</li>
+      <li><strong>Rectification</strong> : modifier vos informations depuis votre profil</li>
+      <li><strong>Effacement</strong> : supprimer votre compte (anonymisation immédiate) via <code>DELETE /api/me/account</code></li>
+      <li><strong>Opposition</strong> : refuser le traitement à des fins marketing (newsletter)</li>
+      <li><strong>Portabilité</strong> : récupérer vos données au format JSON structuré</li>
+    </ul>
+    <p>
+      Pour exercer vos droits, contactez-nous à
+      <a href="mailto:contact@vmax-parfums.ma">contact@vmax-parfums.ma</a>.
+      Réponse sous 30 jours.
+    </p>
+  </div>
+
+  <h2>7. Cookies</h2>
+  <p>
+    Le site utilise uniquement des cookies <strong>strictement nécessaires</strong> au fonctionnement
+    (panier, session). Aucun cookie publicitaire ni de tracking tiers. Pas de Google Analytics.
+  </p>
+
+  <h2>8. Sécurité</h2>
+  <p>
+    Vos données sont protégées par :
+  </p>
+  <ul>
+    <li>Hashing bcrypt 12 rounds pour les mots de passe</li>
+    <li>JWT signés (HS256) avec expiration</li>
+    <li>HTTPS / TLS 1.3 en production</li>
+    <li>OTP obligatoire à 6 chiffres pour toute connexion (y compris Google OAuth)</li>
+    <li>Rate limiting anti brute-force</li>
+  </ul>
+
+  <h2>9. Transferts hors UE</h2>
+  <p>
+    Aucun transfert de données hors UE/Maroc. Les serveurs Stripe (paiement) sont conformes au
+    Privacy Shield et aux clauses contractuelles types CE.
+  </p>
+
+  <h2>10. Réclamations</h2>
+  <p>
+    En cas de litige non résolu, vous pouvez introduire une réclamation auprès de la
+    <strong>CNDP</strong> (Commission Nationale de contrôle de la protection des Données à
+    caractère Personnel) au Maroc.
+  </p>
+
+  <a class="back" href="index.html">← Retour au site</a>
+</main>
+</body>
+</html>

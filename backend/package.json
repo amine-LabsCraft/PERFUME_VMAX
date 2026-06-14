@@ -1,0 +1,41 @@
+{
+  "name": "vmax-backend",
+  "version": "1.1.0",
+  "description": "VMAX Parfums — Serveur Express + SQLite (auth · orders · wishlist · analytics · quiz · stripe)",
+  "main": "server.js",
+  "scripts": {
+    "start":       "node server.js",
+    "dev":         "node --watch server.js",
+    "test":        "jest --runInBand",
+    "test:watch":  "jest --watch",
+    "test:cov":    "jest --coverage --runInBand",
+    "lint":        "eslint . --ext .js --ignore-pattern node_modules",
+    "backup":      "node scripts/backup.js",
+    "audit:fix":   "npm audit fix"
+  },
+  "dependencies": {
+    "bcrypt":             "^5.1.1",
+    "better-sqlite3":     "^11.7.0",
+    "compression":        "^1.7.5",
+    "cors":               "^2.8.5",
+    "dotenv":             "^17.4.2",
+    "express":            "^4.21.0",
+    "express-rate-limit": "^8.4.1",
+    "helmet":             "^8.1.0",
+    "jsonwebtoken":       "^9.0.2",
+    "nodemailer":         "^6.9.16",
+    "stripe":             "^22.1.0"
+  },
+  "devDependencies": {
+    "eslint":    "^9.0.0",
+    "jest":      "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": ["/node_modules/"]
+  }
+}

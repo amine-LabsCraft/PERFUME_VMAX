@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VMAX — Paiement Sécurisé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════
+       VMAX CHECKOUT — STANDALONE STYLES
+       ═══════════════════════════════════════════ */
+    :root {
+      --black: #000000;
+      --black-soft: #0a0a0a;
+      --black-mid: #111111;
+      --black-card: #161616;
+      --black-border: #1e1e1e;
+      --red: #CC0000;
+      --white: #ffffff;
+      --white-90: rgba(255,255,255,0.9);
+      --white-60: rgba(255,255,255,0.6);
+      --white-30: rgba(255,255,255,0.3);
+      --white-10: rgba(255,255,255,0.1);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-body: 'Rajdhani', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--black-soft);
+      color: var(--white);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAVBAR ─── */
+    .ck-nav {
+      position: sticky; top: 0; z-index: 100;
+      height: 64px; background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(204,0,0,0.15);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+    }
+    .ck-back {
+      font-family: var(--font-body); font-size: 14px;
+      color: var(--white-60); display: flex; align-items: center; gap: 8px;
+      transition: color 0.2s; cursor: pointer; background: none; border: none;
+    }
+    .ck-back:hover { color: var(--red); }
+    .ck-logo {
+      font-family: var(--font-display); font-size: 24px;
+      letter-spacing: 0.2em;
+    }
+    .ck-secure {
+      font-family: var(--font-body); font-size: 13px;
+      color: var(--white-30); display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ─── LAYOUT ─── */
+    .ck-container {
+      max-width: 1200px; margin: 0 auto; padding: 40px 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px;
+      align-items: start;
+    }
+
+    /* ─── FORM SECTIONS ─── */
+    .ck-section {
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      padding: 32px; margin-bottom: 24px;
+    }
+    .ck-section-title {
+      font-family: var(--font-display); font-size: 20px;
+      letter-spacing: 0.15em; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ck-section-num {
+      width: 32px; height: 32px; background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 16px;
+      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+    }
+    .ck-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ck-field { margin-bottom: 16px; }
+    .ck-field label {
+      display: block; font-size: 11px; letter-spacing: 0.1em;
+      color: var(--white-60); margin-bottom: 6px; text-transform: uppercase;
+    }
+    .ck-field input, .ck-field select {
+      width: 100%; padding: 12px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--white-10); border-radius: 2px;
+      color: var(--white); font-family: var(--font-body); font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .ck-field input:focus, .ck-field select:focus {
+      outline: none; border-color: var(--red);
+    }
+    .ck-field input.error { border-color: var(--red); }
+    .ck-field input.valid { border-color: #2ecc71; }
+    .ck-field select { cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23CC0000' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .ck-field select option { background: #111; }
+
+    /* Shipping options */
+    .ck-shipping-options { display: flex; flex-direction: column; gap: 12px; }
+    .ck-ship-opt {
+      display: flex; align-items: center; gap: 12px; padding: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--white-10); cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .ck-ship-opt:hover, .ck-ship-opt.active { border-color: var(--red); }
+    .ck-ship-opt input[type="radio"] { accent-color: var(--red); }
+    .ck-ship-label { flex: 1; }
+    .ck-ship-name { font-size: 14px; font-weight: 600; }
+    .ck-ship-desc { font-size: 12px; color: var(--white-30); }
+    .ck-ship-price { font-family: var(--font-display); font-size: 15px; color: var(--red); }
+
+    /* Payment tabs */
+    .ck-pay-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+    .ck-pay-tab {
+      flex: 1; padding: 12px; text-align: center;
+      background: none; border: 1px solid var(--white-10);
+      color: var(--white-60); font-family: var(--font-display);
+      font-size: 14px; letter-spacing: 0.1em;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .ck-pay-tab.active { border-color: var(--red); color: var(--white); background: rgba(204,0,0,0.1); }
+    .ck-card-type { font-size: 12px; color: var(--white-30); margin-top: 4px; min-height: 16px; }
+    .ck-remember {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--white-60); cursor: pointer; margin-top: 8px;
+    }
+    .ck-remember input { accent-color: var(--red); }
+
+    /* ─── ORDER SUMMARY (right column) ─── */
+    .ck-summary {
+      position: sticky; top: 80px;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      padding: 32px;
+    }
+    .ck-summary-title {
+      font-family: var(--font-display); font-size: 20px;
+      letter-spacing: 0.15em; margin-bottom: 24px;
+    }
+    .ck-order-item {
+      display: flex; gap: 12px; padding: 12px 0;
+      border-bottom: 1px solid var(--black-border);
+    }
+    .ck-order-img {
+      width: 60px; height: 75px; object-fit: cover;
+      border-radius: 2px; flex-shrink: 0;
+    }
+    .ck-order-info { flex: 1; }
+    .ck-order-name {
+      font-family: var(--font-display); font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+    .ck-order-qty { font-size: 12px; color: var(--white-30); }
+    .ck-order-price {
+      font-family: var(--font-display); font-size: 14px;
+      color: var(--red); text-align: right;
+    }
+    .ck-totals { margin-top: 20px; }
+    .ck-total-row {
+      display: flex; justify-content: space-between;
+      padding: 8px 0; font-size: 14px; color: var(--white-60);
+    }
+    .ck-total-row.grand {
+      border-top: 1px solid var(--black-border);
+      padding-top: 16px; margin-top: 8px;
+      font-family: var(--font-display); font-size: 22px;
+      color: var(--white); letter-spacing: 0.1em;
+    }
+    .ck-submit {
+      width: 100%; padding: 16px; margin-top: 24px;
+      background: var(--red); color: var(--white); border: none;
+      font-family: var(--font-display); font-size: 16px;
+      letter-spacing: 0.2em; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background 0.3s;
+      position: relative;
+    }
+    .ck-submit:hover { background: #e60000; }
+    .ck-submit:disabled { background: #333; cursor: not-allowed; }
+    .ck-submit .spinner {
+      display: none; width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%; animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ck-trust {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      margin-top: 16px; font-size: 12px; color: var(--white-30);
+    }
+
+    /* ─── CONFIRMATION ─── */
+    .ck-confirmation {
+      display: none; text-align: center; padding: 80px 24px;
+      max-width: 600px; margin: 0 auto;
+    }
+    .ck-confirmation.show { display: block; }
+    .ck-conf-icon { font-size: 72px; margin-bottom: 24px; }
+    .ck-conf-title {
+      font-family: var(--font-display); font-size: 36px;
+      letter-spacing: 0.15em; margin-bottom: 12px;
+    }
+    .ck-conf-order {
+      font-family: var(--font-display); font-size: 20px;
+      color: var(--red); margin-bottom: 16px; letter-spacing: 0.1em;
+    }
+    .ck-conf-text { font-size: 15px; color: var(--white-60); margin-bottom: 32px; line-height: 1.6; }
+    .ck-conf-btn {
+      display: inline-flex; padding: 14px 36px;
+      background: var(--red); color: var(--white); border: none;
+      font-family: var(--font-display); font-size: 15px;
+      letter-spacing: 0.2em; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background 0.3s;
+    }
+    .ck-conf-btn:hover { background: #e60000; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .ck-container { grid-template-columns: 1fr; }
+      .ck-summary { position: static; }
+      .ck-row { grid-template-columns: 1fr; }
+      .ck-secure { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="ck-nav">
+    <a href="index.html" class="ck-back">← Retour à la boutique</a>
+    <div class="ck-logo">VMAX</div>
+    <div class="ck-secure">Paiement Sécurisé 🔒</div>
+  </nav>
+
+  <!-- MAIN FORM -->
+  <div class="ck-container" id="checkoutForm">
+
+    <!-- LEFT COLUMN -->
+    <div class="ck-left">
+
+      <!-- 01 LIVRAISON -->
+      <div class="ck-section">
+        <div class="ck-section-title"><span class="ck-section-num">01</span> LIVRAISON</div>
+        <div class="ck-row">
+          <div class="ck-field">
+            <label for="ckFirst">Prénom *</label>
+            <input type="text" id="ckFirst" required />
+          </div>
+          <div class="ck-field">
+            <label for="ckLast">Nom *</label>
+            <input type="text" id="ckLast" required />
+          </div>
+        </div>
+        <div class="ck-row">
+          <div class="ck-field">
+            <label for="ckEmail">Email *</label>
+            <input type="email" id="ckEmail" required />
+          </div>
+          <div class="ck-field">
+            <label for="ckPhone">Téléphone</label>
+            <input type="tel" id="ckPhone" />
+          </div>
+        </div>
+        <div class="ck-field">
+          <label for="ckAddr">Adresse *</label>
+          <input type="text" id="ckAddr" required />
+        </div>
+        <div class="ck-row">
+          <div class="ck-field">
+            <label for="ckCity">Ville *</label>
+            <input type="text" id="ckCity" required />
+          </div>
+          <div class="ck-field">
+            <label for="ckZip">Code Postal *</label>
+            <input type="text" id="ckZip" required />
+          </div>
+        </div>
+        <div class="ck-field">
+          <label for="ckCountry">Pays *</label>
+          <select id="ckCountry">
+            <option value="MA" selected>Maroc</option>
+            <option value="FR">France</option>
+            <option value="AE">Émirats Arabes Unis</option>
+            <option value="BE">Belgique</option>
+            <option value="CA">Canada</option>
+          </select>
+        </div>
+        <div class="ck-shipping-options">
+          <label class="ck-ship-opt active" onclick="selectShipping(this, 0)">
+            <input type="radio" name="shipping" value="0" checked />
+            <div class="ck-ship-label">
+              <div class="ck-ship-name">Standard (3-5 jours)</div>
+              <div class="ck-ship-desc">Livraison à domicile</div>
+            </div>
+            <div class="ck-ship-price">Gratuit</div>
+          </label>
+          <label class="ck-ship-opt" onclick="selectShipping(this, 49)">
+            <input type="radio" name="shipping" value="49" />
+            <div class="ck-ship-label">
+              <div class="ck-ship-name">Express (24h)</div>
+              <div class="ck-ship-desc">Livraison express garantie</div>
+            </div>
+            <div class="ck-ship-price">49 MAD</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 02 PAIEMENT -->
+      <div class="ck-section">
+        <div class="ck-section-title"><span class="ck-section-num">02</span> PAIEMENT</div>
+        <div class="ck-pay-tabs">
+          <button class="ck-pay-tab active" onclick="selectPayment('card', this)">💳 Carte</button>
+          <button class="ck-pay-tab" onclick="selectPayment('paypal', this)">PayPal</button>
+          <button class="ck-pay-tab" onclick="selectPayment('virement', this)">Virement</button>
+        </div>
+        <div id="payCard">
+          <div class="ck-field">
+            <label for="ckCardNum">Numéro de carte *</label>
+            <input type="text" id="ckCardNum" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" oninput="formatCard(this)" />
+            <div class="ck-card-type" id="cardType"></div>
+          </div>
+          <div class="ck-field">
+            <label for="ckCardName">Titulaire *</label>
+            <input type="text" id="ckCardName" />
+          </div>
+          <div class="ck-row">
+            <div class="ck-field">
+              <label for="ckExp">Expiration *</label>
+              <input type="text" id="ckExp" placeholder="MM/AA" maxlength="5" inputmode="numeric" oninput="formatExp(this)" />
+            </div>
+            <div class="ck-field">
+              <label for="ckCVV">CVV *</label>
+              <input type="text" id="ckCVV" maxlength="4" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')" />
+            </div>
+          </div>
+          <label class="ck-remember"><input type="checkbox" /> Mémoriser cette carte</label>
+        </div>
+        <div id="payPaypal" style="display:none">
+          <p style="color:var(--white-60);padding:20px 0;text-align:center">Vous serez redirigé vers PayPal pour finaliser le paiement.</p>
+        </div>
+        <div id="payVirement" style="display:none">
+          <p style="color:var(--white-60);padding:20px 0;text-align:center">Les détails de virement vous seront envoyés par email après confirmation.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN — ORDER SUMMARY -->
+    <div class="ck-summary">
+      <div class="ck-summary-title">VOTRE COMMANDE</div>
+      <div id="ckOrderItems">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="ck-totals">
+        <div class="ck-total-row">
+          <span>Sous-total</span>
+          <span id="ckSubtotal">0 MAD</span>
+        </div>
+        <div class="ck-total-row">
+          <span>Livraison</span>
+          <span id="ckShipping">Gratuit</span>
+        </div>
+        <div class="ck-total-row grand">
+          <span>TOTAL</span>
+          <span id="ckTotal">0 MAD</span>
+        </div>
+      </div>
+      <button class="ck-submit" id="ckSubmit" onclick="submitOrder()">
+        <span class="ck-submit-text">CONFIRMER MA COMMANDE</span>
+        <div class="spinner"></div>
+      </button>
+      <div class="ck-trust">
+        <span>🔒 Paiement 100% sécurisé</span>
+        <span>🔄 Retours 30 jours</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONFIRMATION PAGE -->
+  <div class="ck-confirmation" id="ckConfirmation">
+    <div class="ck-conf-icon">✅</div>
+    <div class="ck-conf-title">COMMANDE CONFIRMÉE</div>
+    <div class="ck-conf-order" id="ckOrderNum"></div>
+    <div class="ck-conf-text">
+      Vous recevrez un email de confirmation à l'adresse indiquée.<br>
+      Merci de votre confiance. L'équipe VMAX prépare votre commande avec soin.
+    </div>
+    <a href="index.html" class="ck-conf-btn">RETOURNER À LA BOUTIQUE</a>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════
+       CHECKOUT JS
+       ═══════════════════════════════════════ */
+
+    let ckCart = [];
+    let shippingCost = 0;
+
+    /* Init */
+    document.addEventListener('DOMContentLoaded', () => {
+      ckCart = JSON.parse(localStorage.getItem('vmaxCart') || '[]');
+      renderOrderSummary();
+      initValidation();
+    });
+
+    /* Render order */
+    function renderOrderSummary() {
+      const container = document.getElementById('ckOrderItems');
+      if (!container) return;
+
+      if (!ckCart.length) {
+        container.innerHTML = '<p style="color:var(--white-30);text-align:center;padding:20px 0">Votre panier est vide</p>';
+        return;
+      }
+
+      container.innerHTML = ckCart.map(item => `
+        <div class="ck-order-item">
+          <img src="${item.img}" alt="${item.name}" class="ck-order-img" />
+          <div class="ck-order-info">
+            <div class="ck-order-name">VMAX ${item.name}</div>
+            <div class="ck-order-qty">Qté : ${item.qty || 1}</div>
+          </div>
+          <div class="ck-order-price">${(item.price * (item.qty || 1)).toLocaleString('fr-FR')} MAD</div>
+        </div>
+      `).join('');
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+      const subtotal = ckCart.reduce((s, c) => s + c.price * (c.qty || 1), 0);
+      document.getElementById('ckSubtotal').textContent = subtotal.toLocaleString('fr-FR') + ' MAD';
+      document.getElementById('ckShipping').textContent = shippingCost ? shippingCost + ' MAD' : 'Gratuit';
+      document.getElementById('ckTotal').textContent = (subtotal + shippingCost).toLocaleString('fr-FR') + ' MAD';
+    }
+
+    /* Shipping */
+    function selectShipping(el, cost) {
+      document.querySelectorAll('.ck-ship-opt').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      shippingCost = cost;
+      updateTotals();
+    }
+
+    /* Payment tabs */
+    function selectPayment(type, btn) {
+      document.querySelectorAll('.ck-pay-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('payCard').style.display = type === 'card' ? '' : 'none';
+      document.getElementById('payPaypal').style.display = type === 'paypal' ? '' : 'none';
+      document.getElementById('payVirement').style.display = type === 'virement' ? '' : 'none';
+    }
+
+    /* VMAX ADD: Card formatting */
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 16);
+      let formatted = v.replace(/(.{4})/g, '$1 ').trim();
+      input.value = formatted;
+
+      /* Detect card type */
+      const type = document.getElementById('cardType');
+      if (v.startsWith('4')) {
+        type.textContent = '💳 Visa';
+        type.style.color = '#1a73e8';
+      } else if (v.startsWith('5')) {
+        type.textContent = '💳 Mastercard';
+        type.style.color = '#eb001b';
+      } else if (v.length > 0) {
+        type.textContent = '💳 Carte détectée';
+        type.style.color = 'var(--white-30)';
+      } else {
+        type.textContent = '';
+      }
+    }
+
+    /* VMAX ADD: Expiration formatting */
+    function formatExp(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 4);
+      if (v.length >= 2) v = v.slice(0, 2) + '/' + v.slice(2);
+      input.value = v;
+    }
+
+    /* VMAX ADD: Real-time validation */
+    function initValidation() {
+      const fields = document.querySelectorAll('.ck-field input[required], .ck-field input[type="email"]');
+      fields.forEach(f => {
+        f.addEventListener('blur', () => validateField(f));
+        f.addEventListener('input', () => {
+          if (f.classList.contains('error')) validateField(f);
+        });
+      });
+    }
+
+    function validateField(f) {
+      let valid = true;
+      if (f.required && !f.value.trim()) valid = false;
+      if (f.type === 'email' && f.value && !f.value.includes('@')) valid = false;
+      f.classList.toggle('error', !valid);
+      f.classList.toggle('valid', valid && f.value.trim().length > 0);
+      return valid;
+    }
+
+    /* Submit order */
+    function submitOrder() {
+      /* Validate required fields */
+      const requiredIds = ['ckFirst','ckLast','ckEmail','ckAddr','ckCity','ckZip'];
+      let allValid = true;
+      requiredIds.forEach(id => {
+        const f = document.getElementById(id);
+        if (!f || !f.value.trim()) {
+          if (f) { f.classList.add('error'); f.classList.remove('valid'); }
+          allValid = false;
+        }
+      });
+
+      if (!allValid) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return;
+      }
+
+      if (!ckCart.length) {
+        alert('Votre panier est vide.');
+        return;
+      }
+
+      /* Show spinner */
+      const btn = document.getElementById('ckSubmit');
+      const txt = btn.querySelector('.ck-submit-text');
+      const spin = btn.querySelector('.spinner');
+      btn.disabled = true;
+      txt.style.display = 'none';
+      spin.style.display = 'block';
+
+      /* Simulate payment */
+      setTimeout(() => {
+        const orderNum = '#VMAX-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('ckOrderNum').textContent = 'Numéro : ' + orderNum;
+
+        /* Clear cart */
+        localStorage.removeItem('vmaxCart');
+
+        /* Show confirmation */
+        document.getElementById('checkoutForm').style.display = 'none';
+        const conf = document.getElementById('ckConfirmation');
+        conf.classList.add('show');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# ════════════════════════════════════════════════════════════
+#  VMAX — Stack docker-compose (prod-ready)
+#  Lancement : docker compose up -d
+# ════════════════════════════════════════════════════════════
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: vmax-parfums:latest
+    container_name: vmax-app
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    volumes:
+      # Persistance de la base SQLite
+      - vmax-db:/app/backend/data
+      - ./backend/backups:/app/backend/backups
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: vmax-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx/logs:/var/log/nginx
+
+  backup:
+    image: node:20-alpine
+    container_name: vmax-backup
+    depends_on:
+      - app
+    volumes:
+      - vmax-db:/data:ro
+      - ./backend/backups:/backups
+    command: >
+      sh -c "
+        while true; do
+          STAMP=$$(date -u +%Y%m%dT%H%M%S);
+          cp /data/vmax_users.db /backups/vmax_$$STAMP.db &&
+          find /backups -mtime +30 -name 'vmax_*.db' -delete &&
+          echo \"[backup] $$STAMP OK\";
+          sleep 86400;
+        done"
+
+volumes:
+  vmax-db:
