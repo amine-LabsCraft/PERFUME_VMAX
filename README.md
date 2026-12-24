@@ -1,544 +1,461 @@
-<div align="center">
+<a name="haut"></a>
+<img src="./docs/readme/hero.svg" alt="VMAX Parfums. Quatre flacons se succèdent : dominez, éclatez, libérez, sublimez." width="100%">
 
-<img src="./docs/readme/hero.svg" alt="VMAX Parfums, la puissance au masculin. Flacon Noir Absolu dans une fumée rouge." width="100%">
+<h1 align="center">VMAX Parfums</h1>
 
-# VMAX PARFUMS
+<p align="center">
+<b>Une boutique en ligne de parfums pour homme, complète, sans aucun framework côté navigateur.</b><br>
+22 parfums, un quiz olfactif, un compte client, un panier et un paiement Stripe. Projet de démonstration.
+</p>
 
-### *La puissance au masculin.*
-
-**Plateforme e-commerce premium dédiée à une collection de 22 fragrances masculines de luxe.**
-
-![Node](https://img.shields.io/badge/Node.js-≥20-2ecc71?style=flat-square&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4-CC0000?style=flat-square&logo=express&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![JWT](https://img.shields.io/badge/Auth-JWT_+_OAuth_+_OTP-0A0A0A?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-CC0000?style=flat-square)
-
-[![Dernière mise à jour](https://img.shields.io/github/last-commit/amine-LabsCraft/PERFUME_VMAX?style=flat-square&label=Mise%20%C3%A0%20jour&color=9a7b4f)](https://github.com/amine-LabsCraft/PERFUME_VMAX/commits/main)
-
-</div>
+<p align="center">
+<a href="#installer"><img src="./docs/readme/btn-installer.svg" alt="Installer le projet" width="32%"></a>
+<a href="#quiz"><img src="./docs/readme/btn-essayer.svg" alt="Trouver son parfum" width="32%"></a>
+<a href="./docs/Rapport.pdf"><img src="./docs/readme/btn-rapport.svg" alt="Lire le rapport technique en PDF" width="32%"></a>
+</p>
 
 <img src="./docs/readme/bandeau.svg" alt="Pouvoir, intensité, domination, caractère, audace, force" width="100%">
 
-## 📜 Sommaire
+<p align="center">Un parfum se découvre en trois temps, ce README aussi. <b>Cliquez sur un étage de la pyramide.</b></p>
 
-1. [Aperçu](#-aperçu)
-2. [Démarrage rapide](#-démarrage-rapide)
-3. [Stack technique](#-stack-technique)
-4. [Structure du projet](#-structure-du-projet)
-5. [Pages & fonctionnalités](#-pages--fonctionnalités)
-6. [API REST](#-api-rest)
-7. [Schéma de la base de données](#-schéma-de-la-base-de-données)
-8. [Flux d'authentification](#-flux-dauthentification)
-9. [Variables d'environnement](#-variables-denvironnement)
-10. [Sécurité](#-sécurité)
-11. [Mode offline (sans backend)](#-mode-offline-sans-backend)
-12. [Documentation complète](#-documentation-complète)
+<p align="center">
+<a href="#tete"><img src="./docs/readme/nav-tete.svg" alt="Note de tête : le site, la collection, le quiz" width="100%"></a>
+<a href="#coeur"><img src="./docs/readme/nav-coeur.svg" alt="Note de cœur : installer, parcourir, appeler l'API" width="100%"></a>
+<a href="#fond"><img src="./docs/readme/nav-fond.svg" alt="Note de fond : architecture, données, sécurité, dépannage" width="100%"></a>
+</p>
 
----
+<br>
 
-## ✨ Aperçu
+<a name="tete"></a>
+<img src="./docs/readme/acte-tete.svg" alt="Note de tête. Trente secondes pour comprendre VMAX." width="100%">
 
-VMAX est une plateforme web full-stack construite **sans framework frontend** (HTML/CSS/JS vanilla), avec un backend Node.js + Express + SQLite. Le projet incarne le positionnement *« La puissance au masculin »* à travers une expérience cinématographique : hero vidéo, pyramide olfactive interactive, quiz de recommandation, modal boutiques en temps réel, et tunnel de commande Stripe.
+## Le site
 
-<img src="./docs/readme/collection.svg" alt="La collection VMAX qui défile : flacons, noms et familles olfactives" width="100%">
+<img src="./docs/readme/vitrine.svg" alt="La page d'accueil défile dans un navigateur et sur un téléphone : accroche, best-seller, collection" width="100%">
 
-| 🛍️ Catalogue | 🔐 Auth | 🛒 Commerce | 📊 Data |
-|:---:|:---:|:---:|:---:|
-| **22** parfums | Email + Google OAuth | Stripe + COD | Analytics natif |
-| 5 catégories | OTP obligatoire | Codes promo | Quiz olfactif |
-| Pyramide notes | JWT HS256 | 6 boutiques live | Tableau de bord |
+La page change de décor toutes les 6 secondes, la pyramide olfactive réagit au clic et les 6 boutiques affichent si elles sont ouvertes en ce moment. Tout est écrit en HTML, CSS et JavaScript natifs.
 
-> **Chiffres clés :** 22 parfums · 6 boutiques · 28 routes API · 6 tables SQL · 9 640 lignes de code
+## La collection
 
----
+<img src="./docs/readme/collection.svg" alt="Les 22 parfums défilent sur deux rangées, avec leur accord et leur prix" width="100%">
 
-## 🚀 Démarrage rapide
+<details>
+<summary><b>Voir les 22 parfums en liste</b></summary>
 
-### Prérequis
-- **Node.js ≥ 20** (utilise `fetch` natif et `AbortSignal.timeout`)
-- npm
-- Un compte Gmail (App Password) pour l'envoi des OTP
-- (optionnel) Identifiants OAuth Google et clé Stripe
+| Famille | Parfum | Accord | Prix (50 ml) |
+|---|---|---|---:|
+| Intense | [Noir Absolu](./images/Parfum%20signature.jpg) | Signature, intense | 950 MAD |
+| Intense | [Épicé](./images/Parfum%20%C3%A9pic%C3%A9.png) | Intense, addictif | 890 MAD |
+| Intense | [Nocturne](./images/Parfum%20nocturne.png) | Séduction, nuit | 920 MAD |
+| Intense | [Intense](./images/Parfum%20intense.jpg) | Puissance, brute | 1 200 MAD |
+| Intense | [Black Edition](./images/special1.png) | Intense, dominant | 1 500 MAD |
+| Boisé | [Boisé](./images/Parfum%20bois%C3%A9.png) | Boisé, profond | 850 MAD |
+| Boisé | [Élégant](./images/Parfum%20%C3%A9l%C3%A9gant%20.png) | Raffiné, prestige | 1 050 MAD |
+| Boisé | [Floral Masculin](./images/Parfum%20floral%20masculin.png) | Floral, viril | 820 MAD |
+| Boisé | [Naturel](./images/Parfum%20naturel.jpg) | Terre, authentique | 700 MAD |
+| Oriental | [Oriental](./images/Parfum%20oriental%20%28chaud%20%26%20myst%C3%A9rieux%29.png) | Chaud, mystérieux | 1 100 MAD |
+| Oriental | [Désert](./images/Parfum%20d%C3%A9sert.png) | Oriental, mystique | 980 MAD |
+| Oriental | [Gourmand](./images/Parfum%20gourmand.png) | Chocolat, vanille | 870 MAD |
+| Frais | [Aquatique](./images/Parfum%20aquatique.png) | Frais, marin | 750 MAD |
+| Frais | [Citrus](./images/Parfum%20citrus.png) | Frais, explosif | 680 MAD |
+| Frais | [Frais](./images/Parfum%20frais.png) | Clean, moderne | 650 MAD |
+| Frais | [Glacé](./images/Parfum%20glac%C3%A9.png) | Froid, cristallin | 780 MAD |
+| Frais | [Futurist](./images/Parfum%20futurist.png) | Avant-garde, techno | 990 MAD |
+| Frais | [Sportif](./images/Parfum%20sportif.png) | Énergie, adrénaline | 620 MAD |
+| Frais | [Pluie](./images/Parfum%20pluie.png) | Pétrichor, renouveau | 760 MAD |
+| Frais | [Estival](./images/Parfum%20estival.png) | Solaire, libre | 710 MAD |
+| Frais | [Léger](./images/Parfum%20l%C3%A9ger.jpg) | Subtil, brise | 580 MAD |
+| Frais | [White Edition](./images/special2.png) | Frais, élégant | 1 500 MAD |
 
-### Installation
+</details>
+
+<a name="quiz"></a>
+
+## Quel VMAX êtes-vous ?
+
+Une seule question, tirée du vrai quiz du site : **quelle matière vous attire le plus ?** Cliquez sur votre réponse.
+
+<details>
+<summary><picture><img src="./docs/readme/quiz-cuir.svg" alt="Cuir et épices" width="94%"></picture></summary>
+<br>
+<img src="./docs/readme/famille-cuir.svg" alt="Famille Intense : Noir Absolu à 950 MAD, Épicé à 890 MAD, Nocturne à 920 MAD" width="100%">
+
+**Vous êtes de la famille Intense.** Vous entrez, la pièce se tait.
+</details>
+
+<details>
+<summary><picture><img src="./docs/readme/quiz-oud.svg" alt="Oud et ambre" width="94%"></picture></summary>
+<br>
+<img src="./docs/readme/famille-oud.svg" alt="Famille Oriental : Oriental à 1 100 MAD, Désert à 980 MAD, Gourmand à 870 MAD" width="100%">
+
+**Vous êtes de la famille Oriental.** On se souvient de vous longtemps après votre départ.
+</details>
+
+<details>
+<summary><picture><img src="./docs/readme/quiz-citrus.svg" alt="Citrus et menthe" width="94%"></picture></summary>
+<br>
+<img src="./docs/readme/famille-citrus.svg" alt="Famille Frais : Aquatique à 750 MAD, Citrus à 680 MAD, Frais à 650 MAD" width="100%">
+
+**Vous êtes de la famille Frais.** Vous êtes déjà parti courir pendant que les autres dorment.
+</details>
+
+<details>
+<summary><picture><img src="./docs/readme/quiz-bois.svg" alt="Bois et cèdre" width="94%"></picture></summary>
+<br>
+<img src="./docs/readme/famille-bois.svg" alt="Famille Boisé : Boisé à 850 MAD, Élégant à 1 050 MAD, Floral Masculin à 820 MAD" width="100%">
+
+**Vous êtes de la famille Boisé.** Vous parlez peu, et on vous écoute.
+</details>
+
+Le quiz complet pose 5 questions, additionne les familles et propose les 3 premiers parfums de la famille gagnante.
+
+<br>
+
+<a name="coeur"></a>
+<img src="./docs/readme/acte-coeur.svg" alt="Note de cœur. L'essayer, l'installer, le parcourir." width="100%">
+
+## L'essayer sans rien installer
+
+Téléchargez le projet et ouvrez `index.html`. Le catalogue, la recherche, le panier, les favoris et le quiz fonctionnent sans serveur. Le bouton Google ouvre un compte de démonstration et le paiement est simulé ; l'inscription par e-mail demande le serveur.
+
+<a name="installer"></a>
+
+## L'installer
+
+Il faut Node.js 20 ou plus récent.
 
 ```bash
-# 1. Cloner le projet et entrer dans le backend
-cd backend
-
-# 2. Installer les dépendances
+git clone https://github.com/amine-LabsCraft/PERFUME_VMAX.git
+cd PERFUME_VMAX/backend
 npm install
-
-# 3. Créer le fichier .env à partir du modèle
-cp .env.example .env       # macOS / Linux
-copy .env.example .env     # Windows
-
-# 4. Éditer .env (voir la section "Variables d'environnement")
-
-# 5. Démarrer le serveur
-node server.js
+cp .env.example .env
+npm start
 ```
 
-✅ Le serveur s'expose sur **http://localhost:3000**
-✅ Le frontend est servi automatiquement par Express depuis la racine du projet
-✅ Comptes admin garantis au démarrage (voir [Sécurité](#-sécurité))
+Ouvrez **http://localhost:3000**. Express sert le site et l'API sur le même port, et la base SQLite se crée toute seule.
 
-### Pages accessibles
-
-| URL | Page |
-|---|---|
-| `http://localhost:3000/` | Accueil (vitrine + catalogue) |
-| `http://localhost:3000/product.html?id=1` | Fiche produit (1 → 22) |
-| `http://localhost:3000/quiz.html` | Quiz olfactif |
-| `http://localhost:3000/checkout.html` | Tunnel de commande |
-| `http://localhost:3000/docs/presentation.html` | Présentation slides 🎥 |
-
----
-
-## 🧰 Stack technique
-
-### Frontend (zéro dépendance)
-
-| Composant | Détails |
-|---|---|
-| HTML5 sémantique | 4 pages : `index.html` · `product.html` · `quiz.html` · `checkout.html` |
-| CSS3 vanilla | **1 776 lignes** · Grid · Flexbox · `clip-path` · `@keyframes` · variables CSS |
-| JavaScript ES2022 | **1 901 lignes** · `async/await` · `IntersectionObserver` · `AbortSignal.timeout()` · `Intl.DateTimeFormat` |
-| Web APIs natives | `fetch` · `localStorage` · `URLSearchParams` |
-
-### Backend
-
-| Brique | Rôle |
-|---|---|
-| **Node.js ≥ 20** | Runtime (fetch natif, AbortSignal) |
-| **Express 4** | Framework HTTP, routing déclaratif |
-| **better-sqlite3** | Driver SQLite synchrone, transactions ACID |
-| **bcrypt** | Hash passwords (12 rounds) |
-| **jsonwebtoken** | JWT HS256 avec expiration paramétrée |
-| **nodemailer** | SMTP Gmail (App Password) — OTP & marketing |
-| **helmet** | Headers de sécurité (CSP, X-Frame-Options) |
-| **express-rate-limit** | Anti brute-force sur `/login`, `/register`, `/forgot-password` |
-| **stripe** | Paiement Payment Intent (mode test ou simulation) |
-
----
-
-## 📁 Structure du projet
-
-```
-Vmax_ri7a_2/
-├── index.html              ← Accueil (vitrine + catalogue)
-├── product.html            ← Fiche produit (lit ?id=N)
-├── quiz.html               ← Quiz olfactif interactif
-├── checkout.html           ← Tunnel de commande
-├── styles.css              ← Feuille de style globale (1 776 l.)
-├── script.js               ← Logique frontend complète (1 901 l.)
-├── admin.html.disabled     ← Panneau admin désactivé (conservé)
-├── README.md               ← Ce fichier
-│
-├── images/                 ← 22 visuels produits + assets
-│   ├── Parfum signature.jpg
-│   ├── Parfum aquatique.png
-│   ├── ... (22 fichiers)
-│   ├── special1.png · special2.png
-│   └── vedio.mp4           ← Hero vidéo (orthographe d'origine)
-│
-├── docs/                   ← Documentation
-│   ├── rapport.tex         ← Rapport technique LaTeX (~900 l.)
-│   ├── presentation.html   ← Slideshow interactif 14 slides
-│   ├── readme/             ← Visuels animés du README (SVG)
-│   └── README.md           ← Guide compilation + présentation
-│
-└── backend/
-    ├── server.js           ← Serveur Express + routes (1 075 l.)
-    ├── vmax_users.db       ← Base SQLite (auto-créée)
-    ├── .env                ← Variables d'env (non versionné)
-    ├── .env.example        ← Modèle public
-    └── package.json
-```
-
----
-
-## 🛍️ Pages & fonctionnalités
-
-### `index.html` — La vitrine
-- **Hero vidéo** : `<video autoplay muted loop>` avec contrôles overlayed
-- **Collection** : grille des 22 parfums, filtres par catégorie (intense · boisé · oriental · frais · sport)
-- **Pyramide olfactive interactive** sur 4 fragrances signature
-- **Témoignages** carrousel auto-scroll (13 avis)
-- **Modal boutiques** : 6 villes avec statut temps réel (Casablanca, Rabat, Marrakech, Khouribga, Paris, Dubai)
-- **Modaux** : authentification, panier drawer, wishlist, cookies
-
-<img src="./docs/readme/pyramide.svg" alt="Pyramide olfactive de Noir Absolu. Tête (0 à 30 min) : poivre noir, bergamote, cardamome. Cœur (30 à 180 min) : cuir fumé, oud noir, rose noire, encens. Fond (plus de 3 h) : ambre gris, vétiver, musc noir, vanille fumée, patchouli." width="100%">
-
-### `product.html` — Fiche produit
-- Lecture du paramètre `?id=N` (1 à 22)
-- Notes olfactives détaillées + timeline d'évolution (0–30 min · 30 min–3 h · +3 h)
-- Sélecteur de contenance (50 ml · 100 ml · 200 ml)
-- Produits similaires
-
-### `quiz.html` — Recommandation olfactive
-- **7 questions pondérées** sur les goûts et l'occasion
-- Recommandation de 2–3 fragrances correspondant au profil
-- Sauvegarde anonyme dans `quiz_results`
-
-### `checkout.html` — Tunnel de commande
-- Récapitulatif du panier (lu depuis `localStorage`)
-- Codes promo : `VMAX20` · `NOIR50` · `BIENVENUE` · `VMAX10`
-- Stripe Payment Intent (test) ou COD (Cash on Delivery)
-- Référence générée : `VMAX-YYYYMMDD-XXXX`
-- Timeline de livraison
-
----
-
-## 🔗 API REST
-
-**28 routes** au total, organisées en 5 groupes.
+> [!TIP]
+> Tous les services externes sont facultatifs en développement. Sans clé Stripe, le paiement est simulé. Sans Gmail, le code de vérification s'affiche directement à l'écran.
 
 <details>
-<summary><strong>🔐 Authentification — 10 routes</strong></summary>
+<summary><b>Configurer le fichier <code>.env</code></b></summary>
 
-| Verbe | Route | Auth | Description |
-|---|---|---|---|
-| POST | `/api/register` | Public | Création de compte + envoi OTP |
-| POST | `/api/verify-email` | Public | Validation OTP, renvoi JWT |
-| POST | `/api/resend-code` | Public | Renvoi du code OTP |
-| POST | `/api/login` | Public | Connexion classique |
-| GET | `/api/me` | Bearer | Profil utilisateur courant |
-| POST | `/api/forgot-password` | Public | Envoi code de réinitialisation |
-| POST | `/api/reset-password` | Public | Réinitialisation du mot de passe |
-| POST | `/api/logout` | Bearer | Déconnexion |
-| GET | `/api/auth/google` | Public | Redirige vers Google OAuth |
-| GET | `/api/auth/google/callback` | Public | Callback : génère OTP, redirige |
+<br>
 
-</details>
-
-<details>
-<summary><strong>🛒 Wishlist & Commandes — 5 routes</strong></summary>
-
-| Verbe | Route | Auth | Description |
-|---|---|---|---|
-| GET | `/api/wishlist` | Bearer | Liste des produits favoris |
-| POST | `/api/wishlist` | Bearer | Toggle produit en wishlist |
-| POST | `/api/orders` | Optional | Création de commande |
-| GET | `/api/orders/:ref` | Optional | Détail d'une commande |
-| GET | `/api/me/orders` | Bearer | Historique utilisateur |
-
-</details>
-
-<details>
-<summary><strong>📊 Analytics & Quiz — 3 routes</strong></summary>
-
-| Verbe | Route | Auth | Description |
-|---|---|---|---|
-| POST | `/api/analytics` | Optional | Tracking d'événement |
-| GET | `/api/analytics/summary` | Admin | Tableau de bord agrégé |
-| POST | `/api/quiz` | Optional | Sauvegarde réponses quiz |
-
-</details>
-
-<details>
-<summary><strong>💳 Paiement Stripe — 2 routes</strong></summary>
-
-| Verbe | Route | Description |
-|---|---|---|
-| POST | `/api/create-payment-intent` | Génère un Payment Intent Stripe |
-| POST | `/api/webhook/stripe` | Webhook Stripe (raw body, signé) |
-
-</details>
-
-<details>
-<summary><strong>⚙️ Administration — 8 routes (réservées admin)</strong></summary>
-
-| Verbe | Route | Description |
-|---|---|---|
-| GET | `/api/admin/users` | Liste de tous les utilisateurs |
-| GET | `/api/orders/all` | Toutes les commandes |
-| PATCH | `/api/orders/:ref/status` | Changement de statut commande |
-| POST | `/api/admin/promote` | Accorde droits admin |
-| POST | `/api/admin/demote` | Révoque droits admin |
-| GET | `/api/users` | Liste rapide (dev only) |
-
-> Le panneau `admin.html` est désactivé. Les routes sont conservées pour reprise future.
-
-</details>
-
-### Conventions
-
-```json
-// Succès
-{ "success": true, "data": ... }
-
-// Erreur
-{ "error": "Message en français" }    // 400 / 401 / 403 / 404 / 500
-```
-
-**Authentification :** header `Authorization: Bearer <jwt>` pour les routes protégées.
-
----
-
-## 🗄️ Schéma de la base de données
-
-`vmax_users.db` (SQLite, créée automatiquement au premier lancement).
-
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│     users       │    │     orders      │    │    wishlist     │
-├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│ id PK           │    │ id PK           │    │ user_id FK      │
-│ prenom · nom    │    │ ref UNIQUE      │    │ product_id      │
-│ email UNIQUE    │◄───┤ user_id FK      │◄───┤ created_at      │
-│ password (hash) │    │ email · phone   │    └─────────────────┘
-│ email_verified  │    │ items (JSON)    │
-│ verif_code      │    │ total · promo   │    ┌─────────────────┐
-│ verif_expires   │    │ payment · status│    │   analytics     │
-│ reset_code      │    │ stripe_id       │    ├─────────────────┤
-│ reset_expires   │    │ address · city  │    │ event · data    │
-│ is_admin        │    │ created_at      │    │ session_id      │
-│ created_at      │    └─────────────────┘    │ user_id · ip    │
-│ last_login      │                           │ created_at      │
-└─────────────────┘    ┌─────────────────┐    └─────────────────┘
-                       │  quiz_results   │
-                       ├─────────────────┤    ┌─────────────────┐
-                       │ email · answers │    │   products      │
-                       │ recommended_ids │    │ (conservée mais │
-                       │ top_category    │    │  inutilisée —   │
-                       │ created_at      │    │  source en dur  │
-                       └─────────────────┘    │  dans script.js)│
-                                              └─────────────────┘
-```
-
----
-
-## 🔐 Flux d'authentification
-
-### Flow 1 — Inscription email + OTP
-
-```
-1. POST /api/register       → bcrypt 12 rounds + INSERT users
-2. sendVerificationEmail()  → OTP 6 chiffres (10 min)
-3. Frontend affiche écran OTP (showAuthState 3)
-4. POST /api/verify-email   → email_verified=1, JWT signé
-5. localStorage.vmaxToken   → connecté
-```
-
-### Flow 2 — Google OAuth + OTP (double facteur)
-
-```
-1. Clic « Continuer avec Google »
-   → GET /api/auth/google
-   → Redirect accounts.google.com (scope openid email profile)
-
-2. Callback /api/auth/google/callback
-   → Échange code → access_token
-   → Récupère profil Google
-   → Crée/met à jour user avec email_verified=0
-   → Génère OTP + sendVerificationEmail()
-   → Redirect /?google_pending=true&email=...&prenom=...
-
-3. Frontend handleGoogleCallback()
-   → Détecte google_pending=true
-   → Ouvre l'écran OTP avec l'email pré-rempli
-
-4. POST /api/verify-email   → email_verified=1, JWT
-   → Même 2FA que pour l'inscription classique
-```
-
-> **Pourquoi un OTP même avec Google ?** Un pirate qui obtiendrait un cookie Google valide ne pourrait pas usurper le compte sans accès à la boîte email. Conforme aux exigences 2FA des banques.
-
-### Flow 3 — Vérification de session au lancement
-
-```
-checkExistingLogin()
-  ├─ Token absent       → ouvre modal auth après 800 ms
-  ├─ Token valide       → GET /api/me → connecté silencieux
-  ├─ Token expiré (401) → nettoyer localStorage + ouvrir modal
-  └─ Serveur HS         → mode dégradé (conserve session locale)
-```
-
----
-
-## 🔧 Variables d'environnement
-
-Fichier `backend/.env` (non versionné, modèle dans `.env.example`) :
+Générez des secrets solides, puis copiez-les dans `backend/.env` :
 
 ```bash
-PORT=3000
-NODE_ENV=development
-
-# JWT — chaîne aléatoire 64+ caractères
-JWT_SECRET=<générer avec : openssl rand -hex 32>
-
-# Gmail SMTP (App Password depuis Google Account > Sécurité)
-GMAIL_USER=votre.adresse@gmail.com
-GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
-
-# Google OAuth (Google Cloud Console > Credentials)
-GOOGLE_CLIENT_ID=<id>.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=<secret>
-GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
-
-# Stripe (laisser vide pour mode simulation)
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
-
-# CORS production
-FRONTEND_URL=http://localhost:3000
+node scripts/generate-secrets.js
 ```
 
-> Si `GMAIL_APP_PASSWORD` est vide, les OTP s'affichent en console (`[DEV] Code pour ...`).
-> Si `STRIPE_SECRET_KEY` est vide, le paiement passe en mode simulation.
-
----
-
-## 🛡️ Sécurité
-
-### 5 couches défensives (OWASP Top 10)
-
-1. **bcrypt 12 rounds** — passwords jamais en clair
-2. **JWT HS256** — signés serveur, expiration paramétrée
-3. **Prepared statements** — zéro requête concaténée, injection SQL impossible
-4. **Helmet + CSP** — headers `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`
-5. **Rate limiting** — anti brute-force sur `/login`, `/register`, `/forgot-password`
-
-### Comptes admin garantis au démarrage
-
-```
-amineaitali2005@gmail.com
-amineaitalioff.pro@gmail.com
-```
-
-> Créés ou confirmés par `ensureAdminAccounts()` (idempotent) lorsque `BOOTSTRAP_ADMINS=true`.
-> Le mot de passe se définit uniquement dans `backend/.env` (`ADMIN_BOOTSTRAP_PASSWORD`, 12 caractères minimum).
-
-### Gestion des secrets
-
-- Tous les secrets vivent **uniquement dans `.env`** (jamais committé)
-- `.env.example` fournit le modèle public sans valeurs
-- En production, `NODE_ENV=production` bloque la route `/api/users` (dev-only)
-
----
-
-## 📡 Mode offline (sans backend)
-
-Le frontend détecte le protocole `file://` (variable `IS_FILE_PROTOCOL`) pour fonctionner **sans serveur** :
-
-| Fonctionnalité | Mode offline |
-|---|---|
-| Catalogue 22 produits | ✅ codé en dur dans `script.js` |
-| Panier + wishlist | ✅ via `localStorage` |
-| Recherche · filtres · quiz | ✅ logique 100 % frontend |
-| Connexion | ⚠️ simulation (toast informatif) |
-| Paiement | ⚠️ confirmation locale uniquement |
-
-```bash
-# Ouvrir directement dans le navigateur :
-file:///C:/Users/.../Vmax_ri7a_2/index.html
-```
-
----
-
-## 📚 Documentation complète
-
-Le dossier [`docs/`](./docs) contient :
-
-| Fichier | Format | Description |
+| Variable | Rôle | Si elle est vide |
 |---|---|---|
-| **`rapport.tex`** | LaTeX | Rapport technique complet (12 chapitres, ~900 lignes) |
-| **`presentation.html`** | HTML autonome | Slideshow interactif 14 slides (navigation clavier + tactile) |
-| **`README.md`** | Markdown | Guide de compilation LaTeX + visualisation slideshow |
+| `JWT_SECRET` | Signe les sessions | Secret temporaire en développement, refus de démarrer en production |
+| `JWT_EXPIRES` | Durée d'une session | 7 jours |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | Envoi des codes et des confirmations | Messages envoyés à une boîte de test Ethereal |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Connexion avec Google | Bouton Google inutilisable |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Paiement par carte | Paiement simulé |
+| `FRONTEND_URL` | Adresse du site | `http://localhost:3000` |
+| `BOOTSTRAP_ADMINS`, `ADMIN_EMAILS`, `ADMIN_BOOTSTRAP_PASSWORD` | Création des comptes administrateur (12 caractères minimum) | Aucun compte créé |
 
-### Compiler le rapport en PDF
-
-```bash
-cd docs
-pdflatex -shell-escape rapport.tex
-pdflatex -shell-escape rapport.tex   # 2e passe pour la TOC
-```
-
-Ou utiliser [Overleaf](https://overleaf.com) sans installation locale.
-
-### Lancer la présentation
-
-```
-http://localhost:3000/docs/presentation.html
-```
-
-Navigation : `←` `→` ou `Space` ou swipe tactile · `Escape` retourne au début.
-
----
-
-## 🏛️ Décisions d'architecture (ADR)
-
-| ADR | Décision | Raison |
-|---|---|---|
-| **01** | Produits codés en dur dans `script.js` | Élimine les doublons API/local, débogage centralisé |
-| **02** | OTP obligatoire même pour Google OAuth | 2FA par défaut, sécurité bancaire |
-| **03** | Page admin désactivée (`.disabled`) | Focus UX client, code conservé pour reprise |
-| **04** | Zéro dépendance frontend | Performance maximale, 3 fichiers servis |
-
-Détails complets dans le rapport LaTeX (chapitre 11).
-
----
-
-## 🐛 Dépannage
+</details>
 
 <details>
-<summary><strong>Le serveur ne démarre pas — <code>EADDRINUSE</code></strong></summary>
+<summary><b>Lancer avec Docker</b></summary>
+
+<br>
+
+```bash
+docker compose up -d
+```
+
+La pile contient l'application, un serveur nginx devant elle et une sauvegarde automatique de la base, conservée 30 jours.
+
+</details>
+
+<details>
+<summary><b>Lancer les tests</b></summary>
+
+<br>
+
+```bash
+cd backend
+npm test
+```
+
+172 tests Jest couvrent les comptes, les commandes, les e-mails, la sécurité et les pages. La CI les exécute sur Node 20 et 22.
+
+</details>
+
+## Le parcourir
+
+| Page | Ce qu'on y fait |
+|---|---|
+| [`index.html`](./index.html) | Découvrir la collection, filtrer par famille, explorer la pyramide, trouver une boutique |
+| [`product.html?id=1`](./product.html) | Lire les notes d'un parfum, choisir 30, 50 ou 100 ml, l'ajouter au panier |
+| [`quiz.html`](./quiz.html) | Répondre à 5 questions et recevoir 3 recommandations |
+| [`checkout.html`](./checkout.html) | Payer par carte ou à la livraison |
+| [`docs/presentation.html`](./docs/presentation.html) | Faire défiler les 14 diapositives du projet |
+
+Essayez un code au moment de payer : `VMAX20`, `BIENVENUE`, `NOIR50` ou `VMAX10`.
+
+## Appeler l'API
+
+32 routes, toutes en JSON. Les routes protégées attendent l'en-tête `Authorization: Bearer <jwt>`. La description OpenAPI est dans [`docs/openapi.yaml`](./docs/openapi.yaml).
+
+<details>
+<summary><b>Compte client</b>, 12 routes</summary>
+
+| Méthode | Route | Accès | Effet |
+|---|---|---|---|
+| POST | `/api/register` | Public | Crée un compte et envoie un code |
+| POST | `/api/verify-email` | Public | Valide le code et ouvre la session |
+| POST | `/api/resend-code` | Public | Renvoie un code |
+| POST | `/api/login` | Public | Connecte par e-mail |
+| GET | `/api/auth/google` | Public | Redirige vers Google |
+| GET | `/api/auth/google/callback` | Public | Reçoit le retour de Google et envoie un code |
+| POST | `/api/forgot-password` | Public | Envoie un code de réinitialisation |
+| POST | `/api/reset-password` | Public | Change le mot de passe |
+| POST | `/api/logout` | Connecté | Révoque la session |
+| GET | `/api/me` | Connecté | Renvoie le profil |
+| GET | `/api/me/export-data` | Connecté | Exporte les données personnelles |
+| DELETE | `/api/me/account` | Connecté | Anonymise le compte |
+
+</details>
+
+<details>
+<summary><b>Commandes, favoris et paiement</b>, 7 routes</summary>
+
+| Méthode | Route | Accès | Effet |
+|---|---|---|---|
+| POST | `/api/orders` | Public | Crée une commande |
+| GET | `/api/orders/:ref` | Public | Affiche une commande |
+| GET | `/api/me/orders` | Connecté | Liste ses commandes |
+| GET | `/api/wishlist` | Connecté | Liste ses favoris |
+| POST | `/api/wishlist` | Connecté | Ajoute ou retire un favori |
+| POST | `/api/create-payment-intent` | Public | Prépare un paiement Stripe |
+| POST | `/api/webhook/stripe` | Stripe | Reçoit la confirmation signée |
+
+</details>
+
+<details>
+<summary><b>Quiz, statistiques et newsletter</b>, 4 routes</summary>
+
+| Méthode | Route | Accès | Effet |
+|---|---|---|---|
+| POST | `/api/quiz` | Public | Enregistre un résultat de quiz |
+| POST | `/api/analytics` | Public | Enregistre un événement |
+| POST | `/api/newsletter` | Public | Inscrit une adresse |
+| POST | `/api/newsletter/unsubscribe` | Public | Désinscrit une adresse |
+
+</details>
+
+<details>
+<summary><b>Administration et supervision</b>, 9 routes</summary>
+
+| Méthode | Route | Accès | Effet |
+|---|---|---|---|
+| GET | `/api/admin/users` | Admin | Liste les comptes |
+| POST | `/api/admin/promote` | Admin | Donne les droits d'administration |
+| POST | `/api/admin/demote` | Admin | Retire les droits d'administration |
+| POST | `/api/admin/notify-product-disabled` | Admin | Prévient les clients d'un retrait de produit |
+| GET | `/api/orders/all` | Admin | Liste toutes les commandes. Actuellement masquée par `/api/orders/:ref`, déclarée avant elle |
+| PATCH | `/api/orders/:ref/status` | Admin | Change le statut d'une commande |
+| GET | `/api/analytics/summary` | Admin | Résume les statistiques |
+| GET | `/api/users` | Développement | Liste rapide des comptes |
+| GET | `/healthz` | Public | Indique si le serveur répond |
+
+</details>
+
+<br>
+
+<a name="fond"></a>
+<img src="./docs/readme/acte-fond.svg" alt="Note de fond. Ce qui reste : architecture, données, sécurité." width="100%">
+
+## L'architecture
+
+<img src="./docs/readme/anatomie.svg" alt="Un flacon éclaté représente l'architecture. Le bouchon est le navigateur, l'atomiseur l'API REST Express, le verre la protection, le jus la logique métier, le socle la base SQLite. La brume représente Google, Stripe et Gmail." width="100%">
+
+Le point lumineux suit une requête : elle part du navigateur, passe par l'API, traverse la logique, lit la base et revient.
+
+| Choix | Raison |
+|---|---|
+| Aucun framework côté navigateur | Trois fichiers à servir, rien à compiler |
+| Catalogue écrit dans `script.js` | Le site reste utilisable sans serveur |
+| Code par e-mail, même avec Google | La boîte mail confirme chaque nouvelle connexion Google |
+| SQLite | Une base à copier pour sauvegarder, aucun service à administrer |
+
+<details>
+<summary><b>Voir l'arborescence</b></summary>
+
+```text
+PERFUME_VMAX/
+├── index.html · product.html · quiz.html · checkout.html
+├── cgv.html · mentions-legales.html · politique-confidentialite.html
+├── styles.css · script.js
+├── images/              22 parfums, sons et vidéo
+├── backend/
+│   ├── server.js        API Express et logique métier
+│   ├── __tests__/       172 tests Jest
+│   ├── scripts/         sauvegarde et génération de secrets
+│   └── .env.example     modèle de configuration
+├── docs/
+│   ├── Rapport.pdf      rapport technique (source : rapport.tex)
+│   ├── presentation.html
+│   ├── openapi.yaml
+│   └── readme/          visuels de cette page
+├── nginx/ · docker-compose.yml
+└── .github/workflows/   tests et scan de secrets
+```
+
+</details>
+
+## Le parcours d'inscription
+
+```mermaid
+sequenceDiagram
+    actor C as Client
+    participant S as Site
+    participant A as API
+    participant G as Google
+    participant M as Boîte mail
+    alt Par e-mail
+        C->>S: Remplit le formulaire
+        S->>A: POST /api/register
+    else Avec Google
+        C->>S: Clique sur Continuer avec Google
+        S->>A: GET /api/auth/google
+        A->>G: Demande le profil
+        G-->>A: Profil
+    end
+    A->>M: Code à 6 chiffres, valable 10 minutes
+    M-->>C: Lit le code
+    C->>S: Saisit le code
+    S->>A: POST /api/verify-email
+    A-->>S: Session ouverte, 7 jours
+```
+
+## Les données
+
+```mermaid
+erDiagram
+    users ||--o{ orders : passe
+    users ||--o{ wishlist : aime
+    users ||--o{ quiz_results : obtient
+    users ||--o{ analytics : "génère"
+    users ||--o{ revoked_tokens : "révoque"
+    users {
+        int id PK
+        text email UK
+        text password "haché avec bcrypt"
+        int email_verified
+        int is_admin
+    }
+    orders {
+        int id PK
+        text ref UK
+        int user_id FK
+        text items "JSON"
+        real total
+        text status
+    }
+    wishlist {
+        int user_id FK
+        int product_id
+    }
+    quiz_results {
+        int user_id FK
+        text answers
+        text top_category
+    }
+    analytics {
+        int user_id
+        text event
+        text page
+    }
+    revoked_tokens {
+        text jti PK
+        int user_id
+        int expires_at
+    }
+    products {
+        int id PK
+        text name
+        real price50
+    }
+    newsletter_subscribers {
+        int id PK
+        text email UK
+    }
+```
+
+La table `products` est remplie au premier démarrage, mais le site lit encore le catalogue de `script.js`.
+
+## La sécurité
+
+| Protection | Détail |
+|---|---|
+| Mots de passe | Hachés avec bcrypt, 12 tours |
+| Sessions | JWT de 7 jours, révoqués à la déconnexion |
+| Requêtes SQL | Préparées avec better-sqlite3 |
+| En-têtes HTTP | Helmet, avec une politique CSP en production |
+| Limites de débit | 15 essais par 15 minutes sur l'authentification, 5 commandes et 3 inscriptions newsletter par minute |
+| Prix des parfums | Relus dans le catalogue du serveur à chaque commande |
+| Dépôt | Scan de secrets à chaque push |
+
+## Le dépannage
+
+<details>
+<summary><b>Le port 3000 est déjà utilisé</b></summary>
+
+<br>
 
 ```bash
 npx kill-port 3000
-node server.js
+npm start
 ```
+
 </details>
 
 <details>
-<summary><strong>Les emails OTP n'arrivent pas</strong></summary>
+<summary><b>Le code de vérification n'arrive pas</b></summary>
 
-1. Vérifier que `GMAIL_USER` et `GMAIL_APP_PASSWORD` sont bien définis dans `.env`
-2. Le mot de passe doit être un **App Password** Google (pas le mot de passe du compte)
-3. En mode dev, le code OTP s'affiche dans la console serveur : `[DEV] Code pour user@x.com: 123456`
+<br>
+
+`GMAIL_APP_PASSWORD` doit être un mot de passe d'application Google, pas celui du compte. En développement, le code s'affiche aussi à l'écran après une inscription par e-mail. Il n'est jamais renvoyé au navigateur quand `NODE_ENV=production`.
+
 </details>
 
 <details>
-<summary><strong>Google OAuth renvoie une erreur</strong></summary>
+<summary><b>Google affiche une erreur de redirection</b></summary>
 
-1. Vérifier dans Google Cloud Console que `http://localhost:3000/api/auth/google/callback` est dans les URI de redirection autorisés
-2. `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET` doivent correspondre au même projet
+<br>
+
+Ajoutez `http://localhost:3000/api/auth/google/callback` aux adresses autorisées dans Google Cloud Console. L'identifiant et le secret doivent venir du même projet.
+
 </details>
 
 <details>
-<summary><strong>Stripe — paiement bloqué</strong></summary>
+<summary><b>L'installation échoue sur bcrypt</b></summary>
 
-Si `STRIPE_SECRET_KEY` est vide ou invalide, le backend passe automatiquement en mode simulation. Vérifier la console serveur pour les logs Stripe.
+<br>
+
+```bash
+npm install --build-from-source
+```
+
 </details>
 
----
+<br>
 
-<div align="center">
+<img src="./docs/readme/etiquette.svg" alt="L'étiquette du flacon. Ingrédients : Node.js, Express 4, better-sqlite3, bcrypt, jsonwebtoken, helmet, express-rate-limit, nodemailer, Stripe. Composé par Amine Ait Ali, licence MIT." width="100%">
 
-### *« La puissance ne se définit pas. Elle se sent. »*
+<p align="center">
+<a href="https://github.com/amine-LabsCraft"><img src="./docs/readme/btn-github.svg" alt="GitHub d'Amine Ait Ali" width="32%"></a>
+<a href="https://amine-aitali-5752.netlify.app/"><img src="./docs/readme/btn-portfolio.svg" alt="Portfolio d'Amine Ait Ali" width="32%"></a>
+<a href="./LICENSE"><img src="./docs/readme/btn-licence.svg" alt="Licence MIT" width="32%"></a>
+</p>
 
-**VMAX** · Amine Ait Ali · 2026
+<p align="center"><i>À porter, à partager, à recomposer librement, en gardant l'étiquette sur le flacon.</i></p>
 
-[📄 Rapport technique](./docs/rapport.tex) · [🎥 Présentation](./docs/presentation.html) · [🛠️ Backend](./backend/server.js)
-
-</div>
-
-<img src="./docs/readme/bandeau.svg" alt="Pouvoir, intensité, domination, caractère, audace, force" width="100%">
-
-<div align="center">
-
-## 🖋️ Auteur & licence
-
-*Un parfum porte toujours la signature de son nez. Ce projet aussi.*
-
-| Pyramide | Accord | Composition |
-|:---:|:---:|:---:|
-| 🍋 **Note de tête** | *Le nez* | **Amine Ait Ali**, auteur du projet |
-| 🌹 **Note de cœur** | *L'atelier* | [![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-0A0A0A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/amine-LabsCraft) [![Portfolio](https://img.shields.io/badge/Portfolio-Visiter-CC0000?style=for-the-badge&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/) |
-| 🪵 **Note de fond** | *Le sillage* | Projet sous [licence MIT](./LICENSE) |
-
-**À porter, à partager, à recomposer librement, en gardant l'étiquette sur le flacon.**
-
-</div>
+<p align="center"><a href="#haut">Remonter au bouchon</a></p>
