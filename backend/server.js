@@ -245,13 +245,15 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_revoked_expires  ON revoked_tokens(expires_at);
 `);
 
-/* Purge périodique des tokens révoqués expirés (toutes les heures) */
+/* Purge périodique des tokens révoqués expirés (toutes les heures).
+   unref() : ce minuteur ne doit pas garder le processus ouvert à lui seul
+   (sinon Jest ne rend jamais la main) ; en production, app.listen() s'en charge. */
 setInterval(() => {
   try {
     const r = db.prepare('DELETE FROM revoked_tokens WHERE expires_at < ?').run(Date.now());
     if (r.changes > 0) log.info(`Purge tokens révoqués : ${r.changes} entrées`);
   } catch {}
-}, 60 * 60 * 1000);
+}, 60 * 60 * 1000).unref();
 
 console.log('✅ BDD SQLite OK — tables + indexes + migrations');
 

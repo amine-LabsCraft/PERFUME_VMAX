@@ -10,6 +10,7 @@ jobs:
   test:
     name: Lint + Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         node: [20.x, 22.x]
@@ -49,4 +50,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: Vérifier qu'aucun secret évident n'est commité
         run: |
-          ! grep -rEi "(Amine\.5050|sk_live_|whsec_[a-zA-Z0-9]{30,})" . --include="*.js" --include="*.json" --exclude-dir=node_modules --exclude-dir=.git
+          # Motifs génériques uniquement : ne jamais écrire ici un vrai secret, même périmé.
+          # Seuls le fichier et la ligne sont affichés, car les journaux CI sont publics.
+          found=0
+          scan() {
+            local label="$1" hits rc=0; shift
+            hits=$(git grep -nIiP "$@") || rc=$?
+            if [ "$rc" -gt 1 ]; then
+              echo "::error::Contrôle « $label » impossible (git grep, code $rc)"; exit 1
+            fi
+            if [ -n "$hits" ]; then
+              echo "::error::Secret probable : $label"
+              cut -d: -f1,2 <<< "$hits"
+              found=1
+            fi
+          }
+
+          scan "clé Stripe live" '[sr]k_live_' -- '*.js' '*.json'
+          scan "clé Stripe live" '[sr]k_live_[a-z0-9]{16,}'
+          scan "secret de webhook Stripe" 'whsec_[a-z0-9]{20,}'
+          # Identifiants en clair « e-mail / mot de passe » (README, LaTeX, tableaux, code)
+          scan "e-mail suivi d'un mot de passe" \
+            '[\w.+-]+@[\w-]+(\.[\w-]+)+[\s}|/&:;,"'\''`*]+(\\texttt\{)?(?![\w.+-]+@[\w-]+\.[a-z])(?=\S*[a-z])(?=\S*\d)[^\s|&{}"'\''`]{8,}' \
+            -- ':!backend/__tests__'
+          # Mot de passe affecté en dur dans le code ou la configuration
+          scan "mot de passe en dur" \
+            '(password|passwd|pwd|mot de passe)["'\'']?\s*[:=]\s*["'\''`][^\s"'\''`$]{8,}["'\''`]' \
+            -- ':!backend/__tests__'
+
+          exit "$found"
