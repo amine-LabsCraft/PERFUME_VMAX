@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./docs/readme/hero.svg" alt="VMAX Parfums, la puissance au masculin. Flacon Noir Absolu dans une fumée rouge." width="100%">
+
 # VMAX PARFUMS
 
 ### *La puissance au masculin.*
@@ -12,9 +14,11 @@
 ![JWT](https://img.shields.io/badge/Auth-JWT_+_OAuth_+_OTP-0A0A0A?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-CC0000?style=flat-square)
 
+[![Dernière mise à jour](https://img.shields.io/github/last-commit/amine-LabsCraft/PERFUME_VMAX?style=flat-square&label=Mise%20%C3%A0%20jour&color=9a7b4f)](https://github.com/amine-LabsCraft/PERFUME_VMAX/commits/main)
+
 </div>
 
----
+<img src="./docs/readme/bandeau.svg" alt="Pouvoir, intensité, domination, caractère, audace, force" width="100%">
 
 ## 📜 Sommaire
 
@@ -36,6 +40,8 @@
 ## ✨ Aperçu
 
 VMAX est une plateforme web full-stack construite **sans framework frontend** (HTML/CSS/JS vanilla), avec un backend Node.js + Express + SQLite. Le projet incarne le positionnement *« La puissance au masculin »* à travers une expérience cinématographique : hero vidéo, pyramide olfactive interactive, quiz de recommandation, modal boutiques en temps réel, et tunnel de commande Stripe.
+
+<img src="./docs/readme/collection.svg" alt="La collection VMAX qui défile : flacons, noms et familles olfactives" width="100%">
 
 | 🛍️ Catalogue | 🔐 Auth | 🛒 Commerce | 📊 Data |
 |:---:|:---:|:---:|:---:|
@@ -140,6 +146,7 @@ Vmax_ri7a_2/
 ├── docs/                   ← Documentation
 │   ├── rapport.tex         ← Rapport technique LaTeX (~900 l.)
 │   ├── presentation.html   ← Slideshow interactif 14 slides
+│   ├── readme/             ← Visuels animés du README (SVG)
 │   └── README.md           ← Guide compilation + présentation
 │
 └── backend/
@@ -161,6 +168,8 @@ Vmax_ri7a_2/
 - **Témoignages** carrousel auto-scroll (13 avis)
 - **Modal boutiques** : 6 villes avec statut temps réel (Casablanca, Rabat, Marrakech, Khouribga, Paris, Dubai)
 - **Modaux** : authentification, panier drawer, wishlist, cookies
+
+<img src="./docs/readme/pyramide.svg" alt="Pyramide olfactive de Noir Absolu. Tête (0 à 30 min) : poivre noir, bergamote, cardamome. Cœur (30 à 180 min) : cuir fumé, oud noir, rose noire, encens. Fond (plus de 3 h) : ambre gris, vétiver, musc noir, vanille fumée, patchouli." width="100%">
 
 ### `product.html` — Fiche produit
 - Lecture du paramètre `?id=N` (1 à 22)
@@ -516,7 +525,7 @@ Si `STRIPE_SECRET_KEY` est vide ou invalide, le backend passe automatiquement en
 
 </div>
 
----
+<img src="./docs/readme/bandeau.svg" alt="Pouvoir, intensité, domination, caractère, audace, force" width="100%">
 
 <div align="center">
 
