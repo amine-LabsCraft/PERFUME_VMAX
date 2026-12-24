@@ -10,7 +10,7 @@
 ![Express](https://img.shields.io/badge/Express-4-CC0000?style=flat-square&logo=express&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT_+_OAuth_+_OTP-0A0A0A?style=flat-square)
-![License](https://img.shields.io/badge/License-Propriétaire-CC0000?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-CC0000?style=flat-square)
 
 </div>
 
@@ -395,11 +395,12 @@ FRONTEND_URL=http://localhost:3000
 ### Comptes admin garantis au démarrage
 
 ```
-amineaitali2005@gmail.com    / Amine.5050
-amineaitalioff.pro@gmail.com / Amine.5050
+amineaitali2005@gmail.com
+amineaitalioff.pro@gmail.com
 ```
 
-> Créés/mis à jour automatiquement par `ensureAdminAccounts()` (idempotent).
+> Créés ou confirmés par `ensureAdminAccounts()` (idempotent) lorsque `BOOTSTRAP_ADMINS=true`.
+> Le mot de passe se définit uniquement dans `backend/.env` (`ADMIN_BOOTSTRAP_PASSWORD`, 12 caractères minimum).
 
 ### Gestion des secrets
 
@@ -512,5 +513,23 @@ Si `STRIPE_SECRET_KEY` est vide ou invalide, le backend passe automatiquement en
 **VMAX** · Amine Ait Ali · 2026
 
 [📄 Rapport technique](./docs/rapport.tex) · [🎥 Présentation](./docs/presentation.html) · [🛠️ Backend](./backend/server.js)
+
+</div>
+
+---
+
+<div align="center">
+
+## 🖋️ Auteur & licence
+
+*Un parfum porte toujours la signature de son nez. Ce projet aussi.*
+
+| Pyramide | Accord | Composition |
+|:---:|:---:|:---:|
+| 🍋 **Note de tête** | *Le nez* | **Amine Ait Ali**, auteur du projet |
+| 🌹 **Note de cœur** | *L'atelier* | [![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-0A0A0A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/amine-LabsCraft) [![Portfolio](https://img.shields.io/badge/Portfolio-Visiter-CC0000?style=for-the-badge&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/) |
+| 🪵 **Note de fond** | *Le sillage* | Projet sous [licence MIT](./LICENSE) |
+
+**À porter, à partager, à recomposer librement, en gardant l'étiquette sur le flacon.**
 
 </div>
