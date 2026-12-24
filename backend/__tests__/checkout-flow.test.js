@@ -3,7 +3,7 @@
  *
  * Couvre les scénarios que checkout.html déclenche côté serveur :
  *   - Commande valide → 200 OK + ref + email
- *   - Total falsifié → 400 (recalcul serveur)
+ *   - Total falsifié → ajusté au prix serveur (recalcul serveur)
  *   - Produit inexistant → 400
  *   - Email invalide → 400
  *   - Champs manquants → 400
@@ -112,13 +112,16 @@ describe('🛒 Flow normal — Commande valide', () => {
    SÉCURITÉ — Validation côté serveur
    ════════════════════════════════════════════════════════════════ */
 describe('🛡 Sécurité — Validation serveur', () => {
-  test('Total falsifié rejeté (attaque de prix)', async () => {
+  test('Total falsifié ajusté au prix serveur (attaque de prix)', async () => {
     const res = await request(app).post('/api/orders').send(validPayload({
       total: 1,           // 1 MAD pour un Noir Absolu à 950 MAD
     }));
-    expect(res.status).toBe(400);
-    expect(res.body.error).toMatch(/total/i);
-    expect(res.body.expected_total).toBe(950);
+    expect(res.status).toBe(200);
+    expect(res.body.adjusted).toBe(true);
+    expect(res.body.total).toBe(950);
+
+    const order = db.prepare('SELECT subtotal, total FROM orders WHERE ref=?').get(res.body.ref);
+    expect(order).toEqual({ subtotal: 950, total: 950 });
   });
 
   test('Produit inexistant (id=9999) rejeté', async () => {

@@ -47,7 +47,7 @@ describe('POST /api/orders', () => {
   });
 
   /* === TEST CRITIQUE SEC-1.5 === */
-  test('REJETTE un total falsifié (attaque de prix)', async () => {
+  test('IGNORE un total falsifié et facture le prix serveur (attaque de prix)', async () => {
     const res = await request(app).post('/api/orders').send({
       items: [{ id: 1, qty: 1 }],   // Noir Absolu = 950 MAD
       subtotal: 1,
@@ -55,9 +55,15 @@ describe('POST /api/orders', () => {
       delivery: validDelivery,
       payment_method: 'cod',
     });
-    expect(res.status).toBe(400);
-    expect(res.body.error).toMatch(/total/i);
-    expect(res.body.expected_total).toBe(950);
+    expect(res.status).toBe(200);
+    expect(res.body.adjusted).toBe(true);
+    expect(res.body.total).toBe(950);
+
+    const order = db.prepare('SELECT subtotal, total FROM orders WHERE ref=?').get(res.body.ref);
+    expect(order).toEqual({ subtotal: 950, total: 950 });
+
+    // Cleanup
+    db.prepare('DELETE FROM orders WHERE ref=?').run(res.body.ref);
   });
 
   test('accepte une commande au total correct', async () => {
